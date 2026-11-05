@@ -1,6 +1,8 @@
 {
   "scripts": {
-    "dev": "cd frontend/library && npm run dev"
+    "dev": "cd frontend/library && npm run dev",
+    "build": "cd frontend/library && npm run build",
+    "deploy": "vercel --prod"
   },
   "dependencies": {
     "ai": "^6.0.105",

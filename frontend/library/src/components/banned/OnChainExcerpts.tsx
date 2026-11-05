@@ -31,6 +31,9 @@ export default function OnChainExcerpts({ book }: OnChainExcerptsProps) {
     let cancelled = false
 
     book.featuredParagraphs.forEach(async (para, index) => {
+      // #region agent log
+      fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'OnChainExcerpts.tsx:useEffect',message:'loading excerpt',data:{bookTitle:book.onChainTitle,chapterTitle:para.chapterTitle,paragraphIndex:para.paragraphIndex,index},timestamp:Date.now(),hypothesisId:'A,B,D'})}).catch(()=>{});
+      // #endregion
       try {
         const text = await fetchChapterParagraph(
           book.onChainTitle,
@@ -38,6 +41,9 @@ export default function OnChainExcerpts({ book }: OnChainExcerptsProps) {
           para.paragraphIndex
         )
         if (cancelled) return
+        // #region agent log
+        fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'OnChainExcerpts.tsx:resolved',message:'excerpt fetch result',data:{chapterTitle:para.chapterTitle,success:typeof text==='string',textLen:typeof text==='string'?text.length:0},timestamp:Date.now(),hypothesisId:'B,E'})}).catch(()=>{});
+        // #endregion
         setExcerpts((prev) => {
           const next = [...prev]
           next[index] = {
@@ -48,8 +54,11 @@ export default function OnChainExcerpts({ book }: OnChainExcerptsProps) {
           }
           return next
         })
-      } catch {
+      } catch (err) {
         if (cancelled) return
+        // #region agent log
+        fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'OnChainExcerpts.tsx:catch',message:'excerpt fetch threw',data:{chapterTitle:para.chapterTitle,error:err instanceof Error?err.message:String(err)},timestamp:Date.now(),hypothesisId:'A,C,E'})}).catch(()=>{});
+        // #endregion
         setExcerpts((prev) => {
           const next = [...prev]
           next[index] = {

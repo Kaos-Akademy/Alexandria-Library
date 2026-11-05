@@ -62,11 +62,15 @@ export default function EditorialSection({
         </div>
 
         {manifesto && (
-          <div className={`mx-auto mt-12 max-w-4xl rounded py-10 text-center ${styles.manifestoBg}`}>
+          <div
+            className={`mx-auto mt-12 max-w-3xl rounded px-6 py-10 text-center md:px-8 ${styles.manifestoBg}`}
+          >
             <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-red-400">
               The root of the inquisition
             </p>
-            <h3 className={`break-words font-serif text-3xl font-bold md:text-5xl ${styles.manifestoText}`}>
+            <h3
+              className={`text-balance break-words font-serif text-2xl font-bold leading-snug md:text-3xl lg:text-4xl ${styles.manifestoText}`}
+            >
               {manifesto}
             </h3>
           </div>

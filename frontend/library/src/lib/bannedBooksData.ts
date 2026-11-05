@@ -709,20 +709,20 @@ Read it for the ending: "We must cultivate our garden." After all the catastroph
 Read it because the world Voltaire describes — in which irrational power causes enormous suffering, in which official explanations of suffering are obviously false, in which the ordinary person can neither understand nor control the forces that shape their life — has not been superseded by the world we now inhabit. The names have changed. The situation is recognizable.`,
     featuredParagraphs: [
       {
-        chapterTitle: 'Chapter I',
-        paragraphIndex: 2,
+        chapterTitle: 'Chapter 1',
+        paragraphIndex: 47,
         label:
           "Pangloss's opening exposition of the 'best of all possible worlds' doctrine — Voltaire establishes the thesis he will spend the novel destroying.",
       },
       {
-        chapterTitle: 'Chapter XIX',
-        paragraphIndex: 1,
+        chapterTitle: 'Chapter 14',
+        paragraphIndex: 30,
         label:
           'The encounter with the mutilated slave in Surinam — the most devastating passage in the novel, and one of literature\'s great anti-slavery arguments.',
       },
       {
-        chapterTitle: 'Chapter XXX',
-        paragraphIndex: 8,
+        chapterTitle: 'Chapter 22',
+        paragraphIndex: 122,
         label:
           '"We must cultivate our garden" — the novel\'s famous final line, still debated by philosophers and readers.',
       },

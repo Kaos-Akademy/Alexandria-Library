@@ -80,14 +80,18 @@ export default function Nav() {
         <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="alex-gradient-text shrink-0 text-lg font-bold tracking-widest"
+            className={`alex-gradient-text shrink-0 text-lg font-bold tracking-widest ${atTop ? 'max-md:hidden' : ''}`}
             style={{ fontFamily: "'Share Tech Mono', monospace", textDecoration: 'none' }}
           >
             ALEXANDRIA
           </Link>
 
           <div
-            className="absolute left-1/2 flex max-w-[calc(100%-8rem)] -translate-x-1/2 items-center justify-center sm:max-w-none sm:px-32"
+            className={
+              atTop
+                ? 'flex min-w-0 flex-1 items-center justify-center px-2 md:absolute md:left-1/2 md:flex-none md:max-w-none md:-translate-x-1/2 md:px-32'
+                : 'pointer-events-none absolute left-1/2 flex max-w-[calc(100%-8rem)] -translate-x-1/2 items-center justify-center opacity-0 md:max-w-none md:px-32'
+            }
             style={{
               opacity: atTop ? 1 : 0,
               pointerEvents: atTop ? 'auto' : 'none',
@@ -95,7 +99,7 @@ export default function Nav() {
             }}
           >
             <p
-              className="text-center text-[11px] font-medium leading-snug tracking-wide sm:text-sm sm:whitespace-nowrap"
+              className="text-center text-xs font-medium leading-snug tracking-wide md:text-sm md:whitespace-nowrap"
               style={{
                 fontFamily: "'Playfair Display', serif",
                 fontStyle: 'italic',

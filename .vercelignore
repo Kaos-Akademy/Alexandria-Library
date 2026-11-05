@@ -1,0 +1,34 @@
+# Local book cache (15GB+)
+/books/
+
+# Binaries and offline tooling (root only — do not use bare `scripts/`; it matches src/flow/scripts/)
+/bin/
+/gutenberg
+/tasks/
+/.tmp_book_lists/
+/imports/
+/scripts/
+/cmd/
+/services/
+/contracts/
+/transactions/
+/stitch_*/
+
+# Dependencies and build artifacts
+node_modules/
+.next/
+dist/
+out/
+build/
+
+# Dev / IDE / logs
+.git/
+.cursor/
+/logs/
+*.log
+.vercel/
+
+# Secrets and local env
+.env
+.env.*
+*.pkey

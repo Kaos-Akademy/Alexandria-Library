@@ -73,16 +73,70 @@ export const getGenresWithBooks = async (): Promise<Array<{ genre: string; books
     return results;
 };
 
+const ROMAN_TO_NUMBER: Record<string, number> = {
+    I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10,
+    XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20,
+    XXI: 21, XXII: 22, XXIII: 23, XXIV: 24, XXV: 25, XXVI: 26, XXVII: 27, XXVIII: 28, XXIX: 29, XXX: 30,
+    XXXI: 31, XXXII: 32, XXXIII: 33, XXXIV: 34, XXXV: 35, XXXVI: 36, XXXVII: 37, XXXVIII: 38, XXXIX: 39, XL: 40,
+}
+
+function resolveChapterTitle(chapterTitles: string[], requestedTitle: string): string | null {
+    const trimmed = requestedTitle.trim()
+    const exact = chapterTitles.find((t) => t.toLowerCase() === trimmed.toLowerCase())
+    if (exact) return exact
+
+    const match = trimmed.match(/^(.+?)\s+([IVXLCDM]+|\d+)$/i)
+    if (match) {
+        const prefix = match[1]
+        const numPart = match[2].toUpperCase()
+        const num = ROMAN_TO_NUMBER[numPart] ?? (/^\d+$/.test(numPart) ? parseInt(numPart, 10) : null)
+        if (num != null) {
+            const arabic = `${prefix} ${num}`
+            const byArabic = chapterTitles.find((t) => t.toLowerCase() === arabic.toLowerCase())
+            if (byArabic) return byArabic
+            const byTrailing = chapterTitles.find((t) => {
+                const m = t.match(/(\d+)\s*$/)
+                return m != null && parseInt(m[1], 10) === num
+            })
+            if (byTrailing) return byTrailing
+        }
+    }
+
+    return findChapterByTitleOrIndex(chapterTitles, requestedTitle)
+}
+
+async function resolveOnChainChapterTitle(bookTitle: string, chapterTitle: string): Promise<string> {
+    const rawTitles = await fetchChapterTitles(bookTitle)
+    if (!Array.isArray(rawTitles)) return chapterTitle
+    const chapterTitles = rawTitles.filter((t): t is string => typeof t === 'string' && t.length > 0)
+    if (chapterTitles.length === 0) return chapterTitle
+    return resolveChapterTitle(chapterTitles, chapterTitle) ?? chapterTitle
+}
+
 export const fetchChapterParagraph = async (bookTitle: string, chapterTitle: string, paragraphIndex: number) => {
-    const response = await fcl.query({
-        cadence: getChapterParagraph(),
-        args: (arg, t) => [
-            arg(bookTitle, t.String),
-            arg(chapterTitle, t.String),
-            arg(String(paragraphIndex), t.Int),
-        ],
-    });
-    return response;
+    const resolvedTitle = await resolveOnChainChapterTitle(bookTitle, chapterTitle)
+    // #region agent log
+    fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'flow/actions.ts:fetchChapterParagraph:entry',message:'fetchChapterParagraph called',data:{bookTitle,chapterTitle,resolvedTitle,paragraphIndex},timestamp:Date.now(),hypothesisId:'A,D',runId:'post-fix'})}).catch(()=>{});
+    // #endregion
+    try {
+        const response = await fcl.query({
+            cadence: getChapterParagraph(),
+            args: (arg, t) => [
+                arg(bookTitle, t.String),
+                arg(resolvedTitle, t.String),
+                arg(String(paragraphIndex), t.Int),
+            ],
+        });
+        // #region agent log
+        fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'flow/actions.ts:fetchChapterParagraph:success',message:'fetchChapterParagraph succeeded',data:{bookTitle,chapterTitle,resolvedTitle,paragraphIndex,responseType:typeof response,textPreview:typeof response==='string'?response.slice(0,80):null},timestamp:Date.now(),hypothesisId:'B,E',runId:'post-fix'})}).catch(()=>{});
+        // #endregion
+        return response;
+    } catch (error) {
+        // #region agent log
+        fetch('http://127.0.0.1:7531/ingest/991d1fab-99c7-48eb-98bf-916e79936834',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'a03d56'},body:JSON.stringify({sessionId:'a03d56',location:'flow/actions.ts:fetchChapterParagraph:error',message:'fetchChapterParagraph failed',data:{bookTitle,chapterTitle,resolvedTitle,paragraphIndex,errorMessage:error instanceof Error?error.message:String(error)},timestamp:Date.now(),hypothesisId:'A,C,E',runId:'post-fix'})}).catch(()=>{});
+        // #endregion
+        throw error;
+    }
 };
 
 /** One paragraph per script — fallback when getBookChapter is empty or fails. */
