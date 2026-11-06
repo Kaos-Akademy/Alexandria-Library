@@ -1,0 +1,14 @@
+// get_documents_by_author.cdc
+// Return all V2 document IDs attributed to a given author.
+// Author string must match exactly what was passed during addDocument.
+//
+// Usage:
+//   flow scripts execute scripts/v2/get_documents_by_author.cdc \
+//     --args-json '[{"type":"String","value":"Albert Einstein"}]'
+
+import "AlexandriaV2"
+
+access(all)
+fun main(author: String): [String] {
+    return AlexandriaV2.getDocumentsByAuthor(author: author)
+}

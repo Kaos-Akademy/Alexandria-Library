@@ -6,6 +6,12 @@
 				"mainnet": "fed1adffd14ea9d0"
 			}
 		},
+		"AlexandriaV2": {
+			"source": "contracts/AlexandriaV2.cdc",
+			"aliases": {
+				"mainnet": "fed1adffd14ea9d0"
+			}
+		},
 		"Donations_Alexandria": {
 			"source": "contracts/donations.cdc",
 			"aliases": {
@@ -5032,7 +5038,7 @@
 				"EchoNoah"
 			],
 			"mainnet-Prime-librarian": [
-				"Alexandria"
+				"AlexandriaV2"
 			]
 		}
 	}
