@@ -24,7 +24,7 @@ transaction(
     }
 
     execute {
-        self.adminRef.addDocument(
+        self.adminRef.addDocumentOnly(
             id: id,
             title: title,
             authors: authors,

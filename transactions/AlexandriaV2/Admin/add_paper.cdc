@@ -1,7 +1,7 @@
 // add_paper.cdc
 // Add a scientific paper with full PaperMetadata.
-// Citations listed in the `citations` array are automatically wired into
-// the on-chain CitationIndex (both forward and inverted indexes).
+// Citations in `citations` are stored on PaperMetadata but are NOT wired into
+// CitationIndex in this transaction — call Admin/add_citation for each link.
 //
 // Usage example (arXiv paper):
 //   id:            "2301.07041"
@@ -54,7 +54,7 @@ transaction(
             version: version
         )
 
-        self.adminRef.addDocument(
+        self.adminRef.addDocumentOnly(
             id: id,
             title: title,
             authors: authors,

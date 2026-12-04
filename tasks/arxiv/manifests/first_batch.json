@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "1706.03762",
+      "status": "uploaded",
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "year": 2017,
+      "language": "en",
+      "keywords": [
+        "cs.CL",
+        "nlp",
+        "machine-learning",
+        "deep-learning"
+      ],
+      "arxiv_category": "cs.CL",
+      "citations": [
+        "1409.0473"
+      ],
+      "version": "v7",
+      "tx_id": "9afd8856dd35cbdcb416c8b7f7aac79a3291540237f3e8c28c4df0ed26d3a7a6"
+    },
+    {
+      "id": "1810.04805",
+      "status": "uploaded",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": [
+        "Jacob Devlin",
+        "Ming-Wei Chang",
+        "Kenton Lee",
+        "Kristina Toutanova"
+      ],
+      "abstract": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications. BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+      "year": 2018,
+      "language": "en",
+      "keywords": [
+        "cs.CL",
+        "nlp",
+        "machine-learning",
+        "deep-learning"
+      ],
+      "arxiv_category": "cs.CL",
+      "citations": [
+        "1706.03762"
+      ],
+      "version": "v2",
+      "tx_id": "9c377d385d740652cf3728d02b997a7365efef47ce302c8c6b6a676775ec58ee"
+    },
+    {
+      "id": "2005.14165",
+      "status": "failed",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": [
+        "Tom B. Brown",
+        "Benjamin Mann",
+        "Nick Ryder",
+        "Melanie Subbiah",
+        "Jared Kaplan",
+        "Prafulla Dhariwal",
+        "Arvind Neelakantan",
+        "Pranav Shyam",
+        "Girish Sastry",
+        "Amanda Askell",
+        "Sandhini Agarwal",
+        "Ariel Herbert-Voss",
+        "Gretchen Krueger",
+        "Tom Henighan",
+        "Rewon Child",
+        "Aditya Ramesh",
+        "Daniel M. Ziegler",
+        "Jeffrey Wu",
+        "Clemens Winter",
+        "Christopher Hesse",
+        "Mark Chen",
+        "Eric Sigler",
+        "Mateusz Litwin",
+        "Scott Gray",
+        "Benjamin Chess",
+        "Jack Clark",
+        "Christopher Berner",
+        "Sam McCandlish",
+        "Alec Radford",
+        "Ilya Sutskever",
+        "Dario Amodei"
+      ],
+      "abstract": "Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning on a specific task. While typically task-agnostic in architecture, this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples. By contrast, humans can generally perform a new language task from only a few examples or from simple instructions - something which current NLP systems still largely struggle to do. Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model. GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic. At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora. Finally, we find that GPT-3 can generate samples of news articles which human evaluators have difficulty distinguishing from articles written by humans. We discuss broader societal impacts of this finding and of GPT-3 in general.",
+      "year": 2020,
+      "language": "en",
+      "keywords": [
+        "cs.CL",
+        "nlp",
+        "machine-learning",
+        "deep-learning"
+      ],
+      "arxiv_category": "cs.CL",
+      "citations": [
+        "1810.04805",
+        "1706.03762"
+      ],
+      "version": "v4",
+      "error": "add_to_index author=\"Rewon Child\": context deadline exceeded"
+    },
+    {
+      "id": "1512.03385",
+      "status": "uploaded",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "abstract": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions. We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth. On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers---8x deeper than VGG nets but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set. This result won the 1st place on the ILSVRC 2015 classification task. We also present analysis on CIFAR-10 with 100 and 1000 layers. The depth of representations is of central importance for many visual recognition tasks. Solely due to our extremely deep representations, we obtain a 28% relative improvement on the COCO object detection dataset. Deep residual nets are foundations of our submissions to ILSVRC \u0026 COCO 2015 competitions, where we also won the 1st places on the tasks of ImageNet detection, ImageNet localization, COCO detection, and COCO segmentation.",
+      "year": 2015,
+      "language": "en",
+      "keywords": [
+        "cs.CV",
+        "computer-vision",
+        "deep-learning",
+        "machine-learning"
+      ],
+      "arxiv_category": "cs.CV",
+      "version": "v1",
+      "tx_id": "54b316e8b4ee331acd784432e2e8edfe5e6c3a2358b44561b66596c20b97912a"
+    },
+    {
+      "id": "1409.0473",
+      "status": "uploaded",
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "authors": [
+        "Dzmitry Bahdanau",
+        "Kyunghyun Cho",
+        "Yoshua Bengio"
+      ],
+      "abstract": "Neural machine translation is a recently proposed approach to machine translation. Unlike the traditional statistical machine translation, the neural machine translation aims at building a single neural network that can be jointly tuned to maximize the translation performance. The models proposed recently for neural machine translation often belong to a family of encoder-decoders and consists of an encoder that encodes a source sentence into a fixed-length vector from which a decoder generates a translation. In this paper, we conjecture that the use of a fixed-length vector is a bottleneck in improving the performance of this basic encoder-decoder architecture, and propose to extend this by allowing a model to automatically (soft-)search for parts of a source sentence that are relevant to predicting a target word, without having to form these parts as a hard segment explicitly. With this new approach, we achieve a translation performance comparable to the existing state-of-the-art phrase-based system on the task of English-to-French translation. Furthermore, qualitative analysis reveals that the (soft-)alignments found by the model agree well with our intuition.",
+      "year": 2014,
+      "language": "en",
+      "keywords": [
+        "cs.CL",
+        "nlp",
+        "machine-learning",
+        "deep-learning"
+      ],
+      "arxiv_category": "cs.CL",
+      "version": "v7",
+      "tx_id": "0318ea1ac687b22e1a029337608268e16377b97f0acd0e434869d0dfab8e48b6"
+    },
+    {
+      "id": "1301.3666",
+      "status": "ready",
+      "title": "Zero-Shot Learning Through Cross-Modal Transfer",
+      "authors": [
+        "Richard Socher",
+        "Milind Ganjoo",
+        "Hamsa Sridhar",
+        "Osbert Bastani",
+        "Christopher D. Manning",
+        "Andrew Y. Ng"
+      ],
+      "abstract": "This work introduces a model that can recognize objects in images even if no training data is available for the objects. The only necessary knowledge about the unseen categories comes from unsupervised large text corpora. In our zero-shot framework distributional information in language can be seen as spanning a semantic basis for understanding what objects look like. Most previous zero-shot learning models can only differentiate between unseen classes. In contrast, our model can both obtain state of the art performance on classes that have thousands of training images and obtain reasonable performance on unseen classes. This is achieved by first using outlier detection in the semantic space and then two separate recognition models. Furthermore, our model does not require any manually defined semantic features for either words or images.",
+      "year": 2013,
+      "language": "en",
+      "keywords": [
+        "cs.CV",
+        "computer-vision",
+        "deep-learning",
+        "machine-learning"
+      ],
+      "arxiv_category": "cs.CV",
+      "version": "v2"
+    },
+    {
+      "id": "2010.11929",
+      "status": "ready",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": [
+        "Alexey Dosovitskiy",
+        "Lucas Beyer",
+        "Alexander Kolesnikov",
+        "Dirk Weissenborn",
+        "Xiaohua Zhai",
+        "Thomas Unterthiner",
+        "Mostafa Dehghani",
+        "Matthias Minderer",
+        "Georg Heigold",
+        "Sylvain Gelly",
+        "Jakob Uszkoreit",
+        "Neil Houlsby"
+      ],
+      "abstract": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place. We show that this reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks. When pre-trained on large amounts of data and transferred to multiple mid-sized or small image recognition benchmarks (ImageNet, CIFAR-100, VTAB, etc.), Vision Transformer (ViT) attains excellent results compared to state-of-the-art convolutional networks while requiring substantially fewer computational resources to train.",
+      "year": 2020,
+      "language": "en",
+      "keywords": [
+        "cs.CV",
+        "computer-vision",
+        "deep-learning",
+        "machine-learning"
+      ],
+      "arxiv_category": "cs.CV",
+      "citations": [
+        "1706.03762",
+        "1512.03385"
+      ],
+      "version": "v2"
+    },
+    {
+      "id": "1502.03167",
+      "status": "ready",
+      "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "authors": [
+        "Sergey Ioffe",
+        "Christian Szegedy"
+      ],
+      "abstract": "Training Deep Neural Networks is complicated by the fact that the distribution of each layer's inputs changes during training, as the parameters of the previous layers change. This slows down the training by requiring lower learning rates and careful parameter initialization, and makes it notoriously hard to train models with saturating nonlinearities. We refer to this phenomenon as internal covariate shift, and address the problem by normalizing layer inputs. Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch. Batch Normalization allows us to use much higher learning rates and be less careful about initialization. It also acts as a regularizer, in some cases eliminating the need for Dropout. Applied to a state-of-the-art image classification model, Batch Normalization achieves the same accuracy with 14 times fewer training steps, and beats the original model by a significant margin. Using an ensemble of batch-normalized networks, we improve upon the best published result on ImageNet classification: reaching 4.9% top-5 validation error (and 4.8% test error), exceeding the accuracy of human raters.",
+      "year": 2015,
+      "language": "en",
+      "keywords": [
+        "cs.LG",
+        "machine-learning",
+        "deep-learning",
+        "artificial-intelligence"
+      ],
+      "arxiv_category": "cs.LG",
+      "version": "v3"
+    },
+    {
+      "id": "astro-ph/9805200",
+      "status": "ready",
+      "title": "The High-Z Supernova Search: Measuring Cosmic Deceleration and Global Cur vature of the Universe Using Type Ia Supernovae",
+      "authors": [
+        "Brian P. Schmidt",
+        "Nicholas B. Suntzeff",
+        "M. M. Phillips",
+        "Robert A. Schommer",
+        "Alejandro Clocchiatti",
+        "Robert P. Kirshner",
+        "Peter Garnavich",
+        "Peter Challis",
+        "B. Leibundgut",
+        "J. Spyromilio",
+        "Adam G. Riess",
+        "Alexei V. Filippenko",
+        "Mario Hamuy",
+        "R. Chris Smith",
+        "Craig Hogan",
+        "Christopher Stubbs",
+        "Alan Diercks",
+        "David Reiss",
+        "Ron Gilliland",
+        "John Tonry",
+        "Jose Maza",
+        "A. Dressler",
+        "J. Walsh",
+        "R. Ciardullo"
+      ],
+      "abstract": "The High-Z Supernova Search is an international collaboration to discover and monitor type Ia supernovae (SN Ia) at $z \u003e 0.2$ with the aim of measuring cosmic deceleration and global curvature. Our collaboration has pursued a basic understanding of supernovae in the nearby Universe, discovering and observing a large sample of objects, and developing methods to measure accurate distances with SN Ia. This paper describes the extension of this program to $z \\geq 0.2$, outlining our search techniques and follow-up program. We have devised high-throughput filters which provide accurate two-color restframe $B$ and $V$ light curves of SN Ia, enabling us to produce precise, extinction-corrected luminosity distances in the range $0.25 \u003c z \u003c 0.55$. Sources of systematic error from K-corrections, extinction, selection effects, and evolution are investigated, and their effects estimated. We present photometric and spectral observations of SN 1995K, our program's first supernova, and use the data to obtain a precise measurement of the luminosity distance to the $z=0.479$ host galaxy. This object, when combined with a nearby sample of SN, yields an estimate for the matter density of the Universe of $Ω_M = -0.2^{+1.0}_{-0.8}$ if $Ω_Λ= 0$. For a spatially flat universe composed of normal matter and a cosmological constant, we find $Ω_M = 0.4^{+0.5}_{-0.4}$, $Ω_Λ= 0.6^{+0.4}_{-0.5}$. We demonstrate that with a sample of $\\sim 30$ objects, we should be able to determine relative luminosity distances over the range $0 \u003c z\u003c 0.5$ with sufficient precision to measure $Ω_M$ with an uncertainty of $\\pm 0.2$.",
+      "year": 1998,
+      "language": "en",
+      "keywords": [
+        "astro-ph",
+        "astrophysics",
+        "cosmology"
+      ],
+      "arxiv_category": "astro-ph",
+      "citations": [
+        "astro-ph/9712212",
+        "astro-ph/9710037",
+        "astro-ph/9709233",
+        "astro-ph/9708120",
+        "astro-ph/9708036",
+        "astro-ph/9707260",
+        "astro-ph/9705163",
+        "astro-ph/9704192",
+        "astro-ph/9702157",
+        "astro-ph/9611047",
+        "astro-ph/9609063",
+        "astro-ph/9609062",
+        "astro-ph/9810291",
+        "astro-ph/9608192",
+        "astro-ph/9608140",
+        "astro-ph/9607084",
+        "astro-ph/9605178",
+        "astro-ph/9604143",
+        "astro-ph/9511130",
+        "astro-ph/9511108",
+        "astro-ph/9505022",
+        "astro-ph/9505023"
+      ],
+      "version": "v1"
+    },
+    {
+      "id": "1207.7214",
+      "status": "ready",
+      "title": "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC",
+      "authors": [
+        "The ATLAS Collaboration"
+      ],
+      "abstract": "A search for the Standard Model Higgs boson in proton-proton collisions with the ATLAS detector at the LHC is presented. The datasets used correspond to integrated luminosities of approximately 4.8 fb^-1 collected at sqrt(s) = 7 TeV in 2011 and 5.8 fb^-1 at sqrt(s) = 8 TeV in 2012. Individual searches in the channels H-\u003eZZ^(*)-\u003ellll, H-\u003egamma gamma and H-\u003eWW-\u003ee nu mu nu in the 8 TeV data are combined with previously published results of searches for H-\u003eZZ^(*), WW^(*), bbbar and tau^+tau^- in the 7 TeV data and results from improved analyses of the H-\u003eZZ^(*)-\u003ellll and H-\u003egamma gamma channels in the 7 TeV data. Clear evidence for the production of a neutral boson with a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV is presented. This observation, which has a significance of 5.9 standard deviations, corresponding to a background fluctuation probability of 1.7x10^-9, is compatible with the production and decay of the Standard Model Higgs boson.",
+      "year": 2012,
+      "language": "en",
+      "keywords": [
+        "hep-ex",
+        "particle-physics",
+        "high-energy-physics"
+      ],
+      "arxiv_category": "hep-ex",
+      "version": "v2"
+    }
+  ]
+}

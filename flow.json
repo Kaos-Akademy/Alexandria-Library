@@ -6,10 +6,33 @@
 				"mainnet": "fed1adffd14ea9d0"
 			}
 		},
+		"AlexandriaIndex": {
+			"source": "contracts/AlexandriaIndex.cdc",
+			"aliases": {
+				"emulator": "f8d6e0586b0a20c7",
+				"mainnet": "544cb99cda05301a",
+				"testnet": "d4173bb50822af7a"
+			}
+		},
 		"AlexandriaV2": {
 			"source": "contracts/AlexandriaV2.cdc",
 			"aliases": {
-				"mainnet": "fed1adffd14ea9d0"
+				"mainnet": "544cb99cda05301a"
+			}
+		},
+		"AlexandriaV3": {
+			"source": "contracts/AlexandriaV3.cdc",
+			"aliases": {
+				"emulator": "f8d6e0586b0a20c7",
+				"testnet": "d4173bb50822af7a"
+			}
+		},
+		"AlexandriaV3_1": {
+			"source": "contracts/AlexandriaV3_1.cdc",
+			"aliases": {
+				"emulator": "f8d6e0586b0a20c7",
+				"mainnet": "544cb99cda05301a",
+				"testnet": "d4173bb50822af7a"
 			}
 		},
 		"Donations_Alexandria": {
@@ -24,7 +47,8 @@
 				"mainnet": "6d96bf7d95a8b595"
 			}
 		},
-		"Librarian": "contracts/Librarian.cdc"
+		"Librarian": "contracts/Librarian.cdc",
+		"ProbeDeploy": "./contracts/_probe_deploy.cdc"
 	},
 	"dependencies": {
 		"Burner": {
@@ -92,6 +116,7 @@
 			"hash": "26e8430d6be7d348702c5977cb21adce2ad0c2bb22d8515e63f09e67caee042a",
 			"block_height": 143393759,
 			"aliases": {
+				"emulator": "f8d6e0586b0a20c7",
 				"mainnet": "8d0e87b65159ae63"
 			}
 		},
@@ -150,6 +175,7 @@
 			"hash": "868d9b11e9fdeb6ecd4d14c2815fa59b5de18a43fac6697a6c8b52711716b25f",
 			"block_height": 143393759,
 			"aliases": {
+				"emulator": "f8d6e0586b0a20c7",
 				"mainnet": "8d0e87b65159ae63"
 			}
 		},
@@ -5018,27 +5044,47 @@
 				"index": 99,
 				"location": "Prime-librarian.pkey"
 			}
+		},
+		"testnet-V3": {
+			"address": "d4173bb50822af7a",
+			"key": {
+				"type": "file",
+				"location": "testnet-V3.pkey"
+			}
 		}
 	},
 	"deployments": {
 		"emulator": {
 			"emulator-account": [
 				"Donations_Alexandria",
-				"Alexandria"
+				"Alexandria",
+				"AlexandriaV2",
+				"AlexandriaV3",
+				"AlexandriaV3_1",
+				"AlexandriaIndex"
 			],
 			"emulator-alice": [],
 			"emulator-bob": []
 		},
 		"mainnet": {
 			"mainnet-Alexandria-II": [
-				"Alexandria"
+				"Alexandria",
+				"AlexandriaV2",
+				"AlexandriaV3_1",
+				"AlexandriaIndex"
 			],
 			"mainnet-Librarian": [
 				"Librarian",
 				"EchoNoah"
 			],
-			"mainnet-Prime-librarian": [
-				"AlexandriaV2"
+			"mainnet-Prime-librarian": []
+		},
+		"testnet": {
+			"testnet-V3": [
+				"AlexandriaV3",
+				"AlexandriaV3_1",
+				"AlexandriaIndex",
+				"ProbeDeploy"
 			]
 		}
 	}

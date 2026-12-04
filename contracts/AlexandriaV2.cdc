@@ -33,6 +33,7 @@ contract AlexandriaV2 {
     access(all) event ParagraphRemoved(documentId: String, sectionTitle: String)
     access(all) event CitationAdded(fromId: String, toId: String)
     access(all) event CitationRemoved(fromId: String, toId: String)
+    access(all) event IndexedInBucket(indexKind: String, value: String, id: String, bucket: String)
 
     // Storage paths — ONLY static constants live in the contract; no growing data
     access(all) let AdminStoragePath: StoragePath
@@ -591,7 +592,8 @@ contract AlexandriaV2 {
         /// Add a new document to the library.
         /// metadata should be one of: PaperMetadata, LegalMetadata, MedicalMetadata,
         /// HistoricalMetadata, ArticleMetadata, StandardMetadata — or nil for generic docs.
-        /// Citations from the metadata struct are automatically wired into CitationIndex.
+        /// Documents are stored 1-to-1 at account storage paths.
+        /// CitationIndex links must be added via addCitation (ingestion pipeline).
         access(AdminActions)
         fun addDocument(
             id: String,
@@ -604,68 +606,96 @@ contract AlexandriaV2 {
             keywords: [String],
             metadata: AnyStruct?
         ) {
-            // FIX: pre conditions are view-context in Cadence 1.0; documentExists
-            // accesses account.storage (not view). Move all checks to function body.
             assert(id.length > 0, message: "Document ID cannot be empty")
             assert(title.length > 0, message: "Title cannot be empty")
             assert(authors.length > 0, message: "Must have at least one author")
             assert(!AlexandriaV2.documentExists(id: id), message: "Document already exists: \(id)")
 
-            // 1. Create the document resource
             let doc <- create Document(id, title, authors, contentType, summary, year, language, keywords)
-
-            // 2. Attach type-specific metadata
             if metadata != nil {
                 doc.extra["meta"] = metadata
             }
 
-            // 3. Derive a StoragePath-safe identifier and save to account storage
             let sanitized = AlexandriaV2.sanitizeId(id)
             let identifier = AlexandriaV2.docIdentifier(contentType: contentType, sanitizedId: sanitized)
             AlexandriaV2.account.storage.save(<- doc, to: StoragePath(identifier: identifier)!)
 
-            // 4. Register in DocumentCatalog
             AlexandriaV2.getCatalog().register(id: id, contentType: contentType)
 
-            // 5. Update content-type shard index
             AlexandriaV2.borrowOrCreateTitleList(
                 identifier: AlexandriaV2.typeIndexIdentifier(contentType: contentType)
             ).appendTitle(id)
 
-            // 6. Update per-author shard indexes (papers, legal docs have many authors)
             for author in authors {
                 AlexandriaV2.borrowOrCreateTitleList(
                     identifier: AlexandriaV2.authorIndexIdentifier(author: author)
                 ).appendTitle(id)
             }
 
-            // 7. Update keyword shard indexes
             for keyword in keywords {
                 AlexandriaV2.borrowOrCreateTitleList(
                     identifier: AlexandriaV2.keywordIndexIdentifier(keyword: keyword)
                 ).appendTitle(id)
             }
 
-            // 8. Auto-wire citations from metadata into the CitationIndex
-            let citIdx = AlexandriaV2.getCitationIndex()
-            var citationList: [String] = []
+            emit DocumentAdded(id: id, title: title, contentType: contentType)
+        }
 
-            if let paperMeta = metadata as? AlexandriaV2.PaperMetadata {
-                citationList = paperMeta.citations
-            } else if let legalMeta = metadata as? AlexandriaV2.LegalMetadata {
-                citationList = legalMeta.citations
-            } else if let medMeta = metadata as? AlexandriaV2.MedicalMetadata {
-                citationList = medMeta.citations
-            } else if let articleMeta = metadata as? AlexandriaV2.ArticleMetadata {
-                citationList = articleMeta.citations
+        /// Ingestion path: save document + catalog only (index via addToIndex in separate txs).
+        access(AdminActions)
+        fun addDocumentOnly(
+            id: String,
+            title: String,
+            authors: [String],
+            contentType: String,
+            summary: String,
+            year: UInt16?,
+            language: String,
+            keywords: [String],
+            metadata: AnyStruct?
+        ) {
+            assert(id.length > 0, message: "Document ID cannot be empty")
+            assert(title.length > 0, message: "Title cannot be empty")
+            assert(authors.length > 0, message: "Must have at least one author")
+            assert(!AlexandriaV2.documentExists(id: id), message: "Document already exists: \(id)")
+
+            let doc <- create Document(id, title, authors, contentType, summary, year, language, keywords)
+            if metadata != nil {
+                doc.extra["meta"] = metadata
             }
 
-            for citedId in citationList {
-                citIdx.addCitation(fromId: id, toId: citedId)
-                emit CitationAdded(fromId: id, toId: citedId)
-            }
+            let sanitized = AlexandriaV2.sanitizeId(id)
+            let identifier = AlexandriaV2.docIdentifier(contentType: contentType, sanitizedId: sanitized)
+            AlexandriaV2.account.storage.save(<- doc, to: StoragePath(identifier: identifier)!)
+
+            AlexandriaV2.getCatalog().register(id: id, contentType: contentType)
 
             emit DocumentAdded(id: id, title: title, contentType: contentType)
+        }
+
+        /// Append document id to one bucketed type / author / keyword TitleList shard (one shard per tx).
+        access(AdminActions)
+        fun addToIndex(id: String, indexType: String, value: String) {
+            assert(AlexandriaV2.documentExists(id: id), message: "Document does not exist: \(id)")
+            assert(value.length > 0, message: "Index value cannot be empty")
+
+            let bucket = AlexandriaV2.indexBucket(id: id)
+            if indexType == "type" {
+                let shardId = AlexandriaV2.typeBucketIndexIdentifier(contentType: value, bucket: bucket)
+                AlexandriaV2.borrowOrCreateTitleList(identifier: shardId).appendTitle(id)
+                AlexandriaV2.ensureBucketRegistered(indexKind: "type", value: value, bucket: bucket)
+            } else if indexType == "author" {
+                let shardId = AlexandriaV2.authorBucketIndexIdentifier(author: value, bucket: bucket)
+                AlexandriaV2.borrowOrCreateTitleList(identifier: shardId).appendTitle(id)
+                AlexandriaV2.ensureBucketRegistered(indexKind: "author", value: value, bucket: bucket)
+            } else if indexType == "keyword" {
+                let shardId = AlexandriaV2.keywordBucketIndexIdentifier(keyword: value, bucket: bucket)
+                AlexandriaV2.borrowOrCreateTitleList(identifier: shardId).appendTitle(id)
+                AlexandriaV2.ensureBucketRegistered(indexKind: "keyword", value: value, bucket: bucket)
+            } else {
+                panic("AlexandriaV2: invalid indexType: ".concat(indexType))
+            }
+            emit IndexedInBucket(indexKind: indexType, value: value, id: id, bucket: bucket)
         }
 
         // Register a section name on a document (guides Librarians on expected content)
@@ -721,7 +751,6 @@ contract AlexandriaV2 {
         // Remove a document entirely (removes from storage, catalog, and type index)
         access(AdminActions)
         fun removeDocument(id: String) {
-            // FIX: pre condition → assert (documentExists accesses storage; not view-compatible)
             assert(AlexandriaV2.documentExists(id: id), message: "Document does not exist: \(id)")
             let contentType = AlexandriaV2.getCatalog().getContentType(id: id)!
             let sanitized = AlexandriaV2.sanitizeId(id)
@@ -796,10 +825,6 @@ contract AlexandriaV2 {
 
     access(all)
     fun getDocumentsByType(contentType: String): [String] {
-        // FIX: use explicit if let — the nil-check-then-force-unwrap pattern on StoragePath?
-        // combined with optional chaining is not accepted by the Cadence language server.
-        // FIX: use shard.getTitles() not shard.titles — accessing an array field through
-        // a &TitleList reference gives &[String]; a function return is a value copy [String].
         if let path = StoragePath(identifier: self.typeIndexIdentifier(contentType: contentType)) {
             if let shard = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
                 return shard.getTitles()
@@ -821,6 +846,46 @@ contract AlexandriaV2 {
     access(all)
     fun getDocumentsByKeyword(keyword: String): [String] {
         if let path = StoragePath(identifier: self.keywordIndexIdentifier(keyword: keyword)) {
+            if let shard = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
+                return shard.getTitles()
+            }
+        }
+        return []
+    }
+
+    access(all)
+    fun getIndexBuckets(indexKind: String, value: String): [String] {
+        if let path = StoragePath(identifier: self.bucketRegistryIdentifier(indexKind: indexKind, value: value)) {
+            if let reg = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
+                return reg.getTitles()
+            }
+        }
+        return []
+    }
+
+    access(all)
+    fun getDocumentsByTypeBucketed(contentType: String, bucket: String): [String] {
+        if let path = StoragePath(identifier: self.typeBucketIndexIdentifier(contentType: contentType, bucket: bucket)) {
+            if let shard = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
+                return shard.getTitles()
+            }
+        }
+        return []
+    }
+
+    access(all)
+    fun getDocumentsByAuthorBucketed(author: String, bucket: String): [String] {
+        if let path = StoragePath(identifier: self.authorBucketIndexIdentifier(author: author, bucket: bucket)) {
+            if let shard = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
+                return shard.getTitles()
+            }
+        }
+        return []
+    }
+
+    access(all)
+    fun getDocumentsByKeywordBucketed(keyword: String, bucket: String): [String] {
+        if let path = StoragePath(identifier: self.keywordBucketIndexIdentifier(keyword: keyword, bucket: bucket)) {
             if let shard = AlexandriaV2.account.storage.borrow<&AlexandriaV2.TitleList>(from: path) {
                 return shard.getTitles()
             }
@@ -925,7 +990,6 @@ contract AlexandriaV2 {
     }
 
     access(self) fun borrowDocumentLibrarian(id: String): auth(LibrarianActions) &Document {
-        // FIX: pre condition → assert (not view-compatible)
         assert(self.documentExists(id: id), message: "Document does not exist: \(id)")
         let contentType = self.getCatalog().getContentType(id: id)!
         let sanitized = self.sanitizeId(id)
@@ -936,7 +1000,6 @@ contract AlexandriaV2 {
     }
 
     access(self) fun borrowDocumentAdmin(id: String): auth(AdminActions) &Document {
-        // FIX: pre condition → assert (not view-compatible)
         assert(self.documentExists(id: id), message: "Document does not exist: \(id)")
         let contentType = self.getCatalog().getContentType(id: id)!
         let sanitized = self.sanitizeId(id)
@@ -996,6 +1059,48 @@ contract AlexandriaV2 {
         return "AlexandriaV2_\(AlexandriaV2.account.address)_KeywordIdx_\(self.sanitizeId(keyword))"
     }
 
+    access(self) fun indexBucket(id: String): String {
+        let sanitized = self.sanitizeId(id)
+        if sanitized.length <= 2 {
+            return sanitized
+        }
+        let bytes = sanitized.utf8.slice(from: 0, upTo: 2)
+        return String.fromUTF8(bytes) ?? sanitized
+    }
+
+    access(self) fun typeBucketIndexIdentifier(contentType: String, bucket: String): String {
+        return "AlexandriaV2_\(AlexandriaV2.account.address)_TypeBIdx_\(self.sanitizeId(contentType))_b\(bucket)"
+    }
+
+    access(self) fun authorBucketIndexIdentifier(author: String, bucket: String): String {
+        return "AlexandriaV2_\(AlexandriaV2.account.address)_AuthorBIdx_\(self.sanitizeId(author))_b\(bucket)"
+    }
+
+    access(self) fun keywordBucketIndexIdentifier(keyword: String, bucket: String): String {
+        return "AlexandriaV2_\(AlexandriaV2.account.address)_KeywordBIdx_\(self.sanitizeId(keyword))_b\(bucket)"
+    }
+
+    access(self) fun bucketRegistryIdentifier(indexKind: String, value: String): String {
+        return "AlexandriaV2_\(AlexandriaV2.account.address)_BucketReg_\(self.sanitizeId(indexKind))_\(self.sanitizeId(value))"
+    }
+
+    access(self) fun ensureBucketRegistered(indexKind: String, value: String, bucket: String) {
+        let reg = self.borrowOrCreateTitleList(
+            identifier: self.bucketRegistryIdentifier(indexKind: indexKind, value: value)
+        )
+        let buckets = reg.getTitles()
+        var found = false
+        for b in buckets {
+            if b == bucket {
+                found = true
+                break
+            }
+        }
+        if !found {
+            reg.appendTitle(bucket)
+        }
+    }
+
     // init
     init() {
         // Path literals — zero runtime cost (no string interpolation, no storage writes).
@@ -1003,12 +1108,12 @@ contract AlexandriaV2 {
         // which exceeds Flow mainnet's 9,999-CU deployment limit.
         // All resources are created lazily on first use in getCatalog() /
         // getCitationIndex(), and Admin is created via setup() after deployment.
-        self.AdminStoragePath          = /storage/AlexandriaV2_fed1adffd14ea9d0_Admin
-        self.LibrarianStoragePath      = /storage/AlexandriaV2_fed1adffd14ea9d0_Librarian
-        self.CatalogStoragePath        = /storage/AlexandriaV2_fed1adffd14ea9d0_Catalog
-        self.CitationIndexStoragePath  = /storage/AlexandriaV2_fed1adffd14ea9d0_CitationIndex
-        self.UserPreferenceStoragePath = /storage/AlexandriaV2_fed1adffd14ea9d0_UserPreferences
-        self.UserPreferencePublicPath  = /public/AlexandriaV2_fed1adffd14ea9d0_UserPreferences_Public
+        self.AdminStoragePath          = /storage/AlexandriaV2_544cb99cda05301a_Admin
+        self.LibrarianStoragePath      = /storage/AlexandriaV2_544cb99cda05301a_Librarian
+        self.CatalogStoragePath        = /storage/AlexandriaV2_544cb99cda05301a_Catalog
+        self.CitationIndexStoragePath  = /storage/AlexandriaV2_544cb99cda05301a_CitationIndex
+        self.UserPreferenceStoragePath = /storage/AlexandriaV2_544cb99cda05301a_UserPreferences
+        self.UserPreferencePublicPath  = /public/AlexandriaV2_544cb99cda05301a_UserPreferences_Public
         emit ContractInitialized()
     }
 

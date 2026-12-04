@@ -200,7 +200,12 @@ func contractAliasesForSigner(aliases contractAliases, signerAddress flow.Addres
 	if aliases == nil {
 		aliases = contractAliases{}
 	}
-	aliases["Alexandria"] = withHexPrefix(signerAddress.Hex())
+	signerHex := withHexPrefix(signerAddress.Hex())
+	aliases["Alexandria"] = signerHex
+	aliases["AlexandriaV2"] = signerHex
+	aliases["AlexandriaV3"] = signerHex
+	aliases["AlexandriaV3_1"] = signerHex
+	aliases["AlexandriaIndex"] = signerHex
 	return aliases
 }
 
