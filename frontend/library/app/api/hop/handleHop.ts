@@ -1,11 +1,12 @@
 import type { PaymentRequired } from '@x402/core/types'
-import type { AssessPaymentOk } from '../../../hedera/payment'
 import {
   hopInferenceCostTinybars,
   hopPriceTinybars,
   tinybarsToHbarString,
 } from '../../../hedera/payment'
 import type { TransactionEntry } from '../../../hedera/ledger'
+import type { SourceReceipt } from '../catalog/types'
+import { runPaidGate, type PaidGateDeps } from '../catalog/paidGate'
 
 export const HOP_ID_MAX_BYTES = 100
 
@@ -32,30 +33,18 @@ export type HopSuccessBody = {
   passage: string
   citation: HopCitation
   flowDocId: string
+  sources: SourceReceipt[]
   earnSequence: string
   spendSequence: string
   settlementTransactionId: string
   inferenceTransactionId: string
 }
 
-export type HopDeps = {
+export type HopDeps = PaidGateDeps & {
   operatorId: string
   priceTinybars: number
   inferenceCostTinybars: number
-  getPaymentRequired: () => Promise<PaymentRequired>
-  settlePayment: (
-    paymentHeader: string
-  ) => Promise<
-    | { ok: true; transactionId: string; payer: string }
-    | { ok: false; reason: string }
-  >
-  verifyMirror: (
-    transactionId: string
-  ) => Promise<
-    | { ok: true; payment: AssessPaymentOk }
-    | { ok: false; reason: string }
-  >
-  findEarn: (hopId: string) => Promise<unknown | null>
+  lookupDocumentTxId: (docId: string) => Promise<string | null>
   fetchBook: (
     bookTitle: string,
     chapterTitleOrIndex?: string
@@ -68,6 +57,7 @@ export type HopDeps = {
     title: string
     authors: string[]
     paperId: string
+    contentType: string
   } | null>
   generate: (input: {
     excerpt: string
@@ -140,40 +130,27 @@ export async function handleHop(
   }
 
   const { hopId } = body
-  const paymentHeader = context?.paymentHeader?.trim()
-  const settledTransactionId = body.settledTransactionId?.trim()
 
-  let transactionId: string
-
-  if (paymentHeader) {
-    const settled = await deps.settlePayment(paymentHeader)
-    if (!settled.ok) {
-      return paymentRequired402(deps, settled.reason)
-    }
-    transactionId = settled.transactionId
-  } else if (settledTransactionId) {
-    transactionId = settledTransactionId
-  } else {
-    return paymentRequired402(deps)
-  }
-
-  const verified = await deps.verifyMirror(transactionId)
-  if (!verified.ok) {
-    return paymentRequired402(deps, verified.reason)
-  }
-
-  const existing = await deps.findEarn(hopId)
-  if (existing) {
+  const gate = await runPaidGate(deps, {
+    jobId: hopId,
+    paymentHeader: context?.paymentHeader,
+    settledTransactionId: body.settledTransactionId,
+  })
+  if (!gate.ok) {
+    if (gate.status === 402) return { status: 402, body: gate.body }
     return {
       status: 409,
-      body: { hopId, alreadyDelivered: true },
+      body: { hopId: gate.body.jobId, alreadyDelivered: true },
     }
   }
+
+  const { transactionId, payerAccountId: payer } = gate
 
   let excerpt: string
   let flowDocId: string
   let author: string
   let title: string
+  let contentType: string
 
   if (body.corpus === 'book') {
     const book = await deps.fetchBook(
@@ -194,6 +171,7 @@ export async function handleHop(
     flowDocId = book.bookTitle
     author = book.author ?? 'Unknown'
     title = book.bookTitle
+    contentType = 'book'
   } else {
     const paper = await deps.fetchPaper(
       body.paperId!.trim(),
@@ -213,7 +191,10 @@ export async function handleHop(
     flowDocId = paper.paperId
     author = paper.authors[0] ?? 'Unknown'
     title = paper.title
+    contentType = paper.contentType
   }
+
+  const txId = await deps.lookupDocumentTxId(flowDocId)
 
   const generated = await deps.generate({ excerpt, flowDocId, author, title })
 
@@ -223,8 +204,7 @@ export async function handleHop(
   }
 
   const now = new Date().toISOString()
-  const payer = verified.payment.payerAccountId
-  const earnTinybars = verified.payment.amountTinybars
+  const earnTinybars = gate.amountTinybars
 
   const earnEntry: TransactionEntry = {
     type: 'earn',
@@ -235,6 +215,7 @@ export async function handleHop(
     hbar: tinybarsToHbarString(earnTinybars),
     counterparty: payer,
     flowDocId,
+    docIds: [flowDocId],
   }
 
   const spendEntry: TransactionEntry = {
@@ -263,6 +244,14 @@ export async function handleHop(
       spendSequence,
       settlementTransactionId: transactionId,
       inferenceTransactionId: inferencePaid.transactionId,
+      sources: [
+        {
+          docId: flowDocId,
+          title,
+          contentType,
+          txId,
+        },
+      ],
     },
   }
 }

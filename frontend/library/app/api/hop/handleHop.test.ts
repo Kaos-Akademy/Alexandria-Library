@@ -119,6 +119,7 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
       void earn
       return { earnSequence: '101', spendSequence: '102' }
     },
+    lookupDocumentTxId: async () => null,
     ...overrides,
   }
 
@@ -262,6 +263,7 @@ describe('handleHop', () => {
           paperId: 'arxiv:1234',
           title: 'Paper',
           authors: ['Einstein'],
+          contentType: 'paper',
           excerpt: 'E=mc^2',
         }
       },

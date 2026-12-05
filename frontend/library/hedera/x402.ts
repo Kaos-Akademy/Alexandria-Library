@@ -59,12 +59,14 @@ export type HopSettlementFail = {
 }
 
 export async function createHopPaymentRequired(
-  resourceUrl: string
+  resourceUrl: string,
+  amountTinybars: number = hopPriceTinybars(),
+  description = 'Alexandria paid hop — Hedera x402 exact scheme (native HBAR)'
 ): Promise<PaymentRequired> {
   loadLibraryEnv()
   const operatorId = requireEnv('HEDERA_OPERATOR_ID')
   const network = hederaCaip2Network()
-  const amount = String(hopPriceTinybars())
+  const amount = String(amountTinybars)
   const server = await getResourceServer()
 
   const accepts = await server.buildPaymentRequirementsFromOptions(
@@ -85,8 +87,7 @@ export async function createHopPaymentRequired(
     accepts,
     {
       url: resourceUrl,
-      description:
-        'Alexandria paid hop — Hedera x402 exact scheme (native HBAR)',
+      description,
       mimeType: 'application/json',
     },
     'Payment required — Hedera x402 exact scheme'

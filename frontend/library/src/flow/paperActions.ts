@@ -370,3 +370,26 @@ export async function fetchPaperSummaryForLibrarian(paperId: string) {
     citedBy: citedBySummaries,
   }
 }
+
+/** Keyword-bucket search when Convex catalog is unavailable (no full-text scan). */
+export async function fetchPaperIdsForKeywordSearch(
+  keyword: string,
+  limit: number
+): Promise<string[]> {
+  const q = keyword.trim()
+  if (!q || limit <= 0) return []
+  const state = await initCatalogState(q)
+  const ids: string[] = []
+  for (
+    let bucketIndex = 0;
+    bucketIndex < state.buckets.length && ids.length < limit;
+    bucketIndex++
+  ) {
+    const bucket = state.buckets[bucketIndex]
+    const chunk = await listIdsForBucket(state, bucket, 0, limit - ids.length)
+    for (const id of chunk) {
+      if (!ids.includes(id)) ids.push(id)
+    }
+  }
+  return ids.slice(0, limit)
+}

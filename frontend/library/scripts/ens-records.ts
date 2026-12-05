@@ -28,7 +28,8 @@ export function buildAgentContext(input: {
     `Pay HBAR via x402 scheme exact on ${input.networkCaip2} (payTo ${input.operatorId}).`,
     `MCP Streamable HTTP: ${productionMcpUrl(origin)}`,
     `Web: ${productionWebUrl(origin)}`,
-    'MCP getSourcedPassage: unpaid calls return a tool error (not HTTP 402); error text is x402 PaymentRequired JSON. Retry the MCP HTTP request with PAYMENT-SIGNATURE or X-PAYMENT after signing.',
+    'MCP tools (paid via x402 exact HBAR): resolve, record, getSourcedPassage, checkClaim, brief.',
+    'Unpaid MCP calls return a tool error (not HTTP 402); error text is x402 PaymentRequired JSON. Retry the MCP HTTP request with PAYMENT-SIGNATURE or X-PAYMENT after signing.',
     'ENS keys: agent-endpoint[mcp], agent-endpoint[web], agent-context.',
   ].join(' ')
 }

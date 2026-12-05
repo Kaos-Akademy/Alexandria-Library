@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'Banned Books', href: '/banned-books', badge: true },
   { label: 'Library', href: '/library' },
   { label: 'Papers', href: '/papers' },
+  { label: 'Agents', href: '/agents' },
   { label: 'Micro-Learning', href: '/learn' },
   { label: 'Contribute', href: '/contribute' },
 ]

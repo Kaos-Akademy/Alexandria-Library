@@ -6,26 +6,10 @@ import {
   fetchPaperDocument,
   fetchPaperSection,
 } from '@/flow/paperActions'
-import {
-  findEarnByHopId,
-  hopInferencePayeeAccountId,
-  verifyHopPayment,
-} from '../../../hedera/payment'
+import { hopInferencePayeeAccountId } from '../../../hedera/payment'
 import { payHopInference } from '../../../hedera/inference-pay'
-import { writeLedgerEntryPair } from '../../../hedera/ledger'
-import {
-  createHopPaymentRequired,
-  settleHopPayment,
-} from '../../../hedera/x402'
-import {
-  loadLibraryEnv,
-  requireEnv,
-} from '../../../hedera/env'
-import {
-  defaultHopPricing,
-  type HopDeps,
-  type HopCitation,
-} from './handleHop'
+import { createHopWireExtras } from '../catalog/wire'
+import { type HopDeps, type HopCitation } from './handleHop'
 
 const citationSchema = z.object({
   passage: z.string(),
@@ -64,27 +48,23 @@ export const MCP_RESOURCE_URL =
   'https://www.alexandrialib.online/api/mcp'
 
 export function createHopDeps(resourceUrl = HOP_RESOURCE_URL): HopDeps {
-  loadLibraryEnv()
-  const operatorId = requireEnv('HEDERA_OPERATOR_ID')
-  const topicId = requireEnv('HEDERA_TOPIC_ID')
-  const { priceTinybars, inferenceCostTinybars } = defaultHopPricing()
+  const wired = createHopWireExtras(resourceUrl)
+  const {
+    operatorId,
+    priceTinybars,
+    inferenceCostTinybars,
+    lookupDocumentTxId,
+  } = wired
 
   return {
     operatorId,
     priceTinybars,
     inferenceCostTinybars,
-    getPaymentRequired: () => createHopPaymentRequired(resourceUrl),
-    settlePayment: settleHopPayment,
-    verifyMirror: async (transactionId) => {
-      const result = await verifyHopPayment(
-        transactionId,
-        operatorId,
-        priceTinybars
-      )
-      if (result.ok) return { ok: true, payment: result }
-      return { ok: false, reason: result.reason }
-    },
-    findEarn: (hopId) => findEarnByHopId(hopId, topicId),
+    getPaymentRequired: wired.getPaymentRequired,
+    settlePayment: wired.settlePayment,
+    verifyMirror: wired.verifyMirror,
+    findEarn: wired.findEarn,
+    lookupDocumentTxId,
     fetchBook: async (bookTitle, chapterTitleOrIndex) => {
       const result = await fetchBookExcerpt(bookTitle, 20, chapterTitleOrIndex)
       if (!result) return null
@@ -109,12 +89,13 @@ export function createHopDeps(resourceUrl = HOP_RESOURCE_URL): HopDeps {
         paperId: doc.id,
         title: doc.title,
         authors: doc.authors,
+        contentType: doc.contentType,
         excerpt,
       }
     },
     generate: generateHopPassage,
-    payInference: payHopInference,
+    payInference: wired.payInference,
     inferencePayeeAccountId: hopInferencePayeeAccountId(),
-    writeLedgerPair: writeLedgerEntryPair,
+    writeLedgerPair: wired.writeLedgerPair,
   }
 }

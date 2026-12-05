@@ -11,6 +11,12 @@ export type McpToolSuccess = {
     passage: string
     citation: { title: string; author: string; documentId: string }
     flowDocId: string
+    sources: Array<{
+      docId: string
+      title: string
+      contentType: string
+      txId: string | null
+    }>
     earnSequence: string
     spendSequence: string
     settlementTransactionId: string
@@ -75,6 +81,7 @@ export async function invokeGetSourcedPassage(
       passage: result.body.passage,
       citation: result.body.citation,
       flowDocId: result.body.flowDocId,
+      sources: result.body.sources,
       earnSequence: result.body.earnSequence,
       spendSequence: result.body.spendSequence,
       settlementTransactionId: result.body.settlementTransactionId,

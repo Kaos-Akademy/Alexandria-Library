@@ -5,7 +5,11 @@ import {
   GET_SOURCED_PASSAGE_TOOL,
   invokeGetSourcedPassage,
 } from './invokeGetSourcedPassage.js'
-import { createMcpServer } from './server.js'
+import { createMcpServer, type CatalogDeps } from './server.js'
+import type { ResolveDeps } from '../catalog/resolve.js'
+import type { RecordDeps } from '../catalog/record.js'
+import type { CheckClaimDeps } from '../catalog/checkClaim.js'
+import type { BriefDeps } from '../catalog/brief.js'
 
 const OPERATOR = '0.0.1'
 const PRICE = 50_000_000
@@ -60,7 +64,66 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps {
       earnSequence: '1',
       spendSequence: '2',
     }),
+    lookupDocumentTxId: async () => null,
     ...overrides,
+  }
+}
+
+function stubCatalogDeps(): CatalogDeps {
+  const gate = {
+    getPaymentRequired: async () => paymentRequiredBody,
+    settlePayment: async () => ({
+      ok: true as const,
+      transactionId: '0.0.1@1.1',
+      payer: '0.0.payer',
+    }),
+    verifyMirror: async () => ({
+      ok: true as const,
+      payment: {
+        payerAccountId: '0.0.payer',
+        amountTinybars: PRICE,
+      },
+    }),
+    findEarn: async () => null,
+    writeLedgerPair: async () => ({
+      earnSequence: '1',
+      spendSequence: '2',
+    }),
+  }
+  const shared = {
+    operatorId: OPERATOR,
+    inferencePayeeAccountId: '0.0.inf',
+    inferenceCostTinybars: INFERENCE,
+    priceTinybars: PRICE,
+    payInference: async () => ({ ok: true, transactionId: '0.0.1@2.2' }),
+    ...gate,
+  }
+  return {
+    resolve: {
+      ...shared,
+      inferenceCostTinybars: 0,
+      search: async () => [],
+    } as ResolveDeps,
+    record: {
+      ...shared,
+      inferenceCostTinybars: 0,
+      loadRecord: async () => null,
+      loadCitations: async () => [],
+    } as RecordDeps,
+    checkClaim: {
+      ...shared,
+      retrieve: async () => [],
+      generate: async () => ({
+        verdict: 'not_in_archive',
+        rationale: 'n/a',
+        citedDocIds: [],
+      }),
+    } as CheckClaimDeps,
+    brief: {
+      ...shared,
+      retrieve: async () => [],
+      generate: async () => ({ synthesis: 'n/a', citedDocIds: [] }),
+    } as BriefDeps,
   }
 }
 
@@ -94,7 +157,10 @@ describe('getSourcedPassage MCP tool', () => {
   })
 
   it('createMcpServer registers getSourcedPassage', () => {
-    const server = createMcpServer({ deps: makeDeps() })
+    const server = createMcpServer({
+      deps: makeDeps(),
+      catalogDeps: stubCatalogDeps(),
+    })
     assert.ok(server)
   })
 })

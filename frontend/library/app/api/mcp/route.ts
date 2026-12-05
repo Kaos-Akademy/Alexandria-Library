@@ -1,5 +1,11 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { createHopDeps, MCP_RESOURCE_URL } from '../hop/wire'
+import {
+  createBriefDeps,
+  createCheckClaimDeps,
+  createRecordDeps,
+  createResolveDeps,
+} from '../catalog/wire'
 import { createMcpServer } from './server'
 
 export const runtime = 'nodejs'
@@ -39,6 +45,12 @@ async function handleMcpRequest(req: Request): Promise<Response> {
   const deps = createHopDeps(MCP_RESOURCE_URL)
   const server = createMcpServer({
     deps,
+    catalogDeps: {
+      resolve: createResolveDeps(MCP_RESOURCE_URL),
+      record: createRecordDeps(MCP_RESOURCE_URL),
+      checkClaim: createCheckClaimDeps(MCP_RESOURCE_URL),
+      brief: createBriefDeps(MCP_RESOURCE_URL),
+    },
     paymentHeader: readPaymentHeader(req),
   })
   await server.connect(transport)

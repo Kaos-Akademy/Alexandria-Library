@@ -23,6 +23,7 @@ export interface TransactionEntry extends BaseLedgerEntry {
   hbar: string
   counterparty: string
   flowDocId?: string
+  docIds?: string[]
 }
 
 export interface HypothesisEntry extends BaseLedgerEntry {
