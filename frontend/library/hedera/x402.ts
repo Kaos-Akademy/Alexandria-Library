@@ -21,10 +21,15 @@ export function hederaCaip2Network(): `${string}:${string}` {
   return HEDERA_TESTNET_CAIP2
 }
 
+const X402_FACILITATOR_TESTNET = 'https://x402.org/facilitator'
+const X402_FACILITATOR_MAINNET = 'https://api.blocky402.com'
+
 export function facilitatorUrl(): string {
-  return (
-    process.env.X402_FACILITATOR_URL?.trim() || 'https://x402.org/facilitator'
-  )
+  const explicit = process.env.X402_FACILITATOR_URL?.trim()
+  if (explicit) return explicit
+  return hederaNetwork() === 'mainnet'
+    ? X402_FACILITATOR_MAINNET
+    : X402_FACILITATOR_TESTNET
 }
 
 async function getResourceServer(): Promise<x402ResourceServer> {

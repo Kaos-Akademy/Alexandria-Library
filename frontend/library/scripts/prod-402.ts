@@ -8,6 +8,11 @@ const ORIGIN = (
   process.env.PROD_ORIGIN?.trim() || 'https://www.alexandrialib.online'
 ).replace(/\/$/, '')
 
+const EXPECTED_NETWORK =
+  process.env.PROD_HEDERA_NETWORK?.trim() || 'hedera:mainnet'
+const EXPECTED_PAY_TO =
+  process.env.PROD_HEDERA_PAY_TO?.trim() || '0.0.10978614'
+
 const HOP_BODY = {
   corpus: 'book',
   hopId: `prod-402-${Date.now()}`,
@@ -25,12 +30,19 @@ async function checkHop(): Promise<void> {
   }
   const body = (await res.json()) as {
     x402Version?: number
-    accepts?: { scheme?: string; network?: string }[]
+    accepts?: { scheme?: string; network?: string; payTo?: string }[]
   }
   if (body.x402Version !== 2) throw new Error('hop 402 missing x402Version 2')
   const a = body.accepts?.[0]
-  if (a?.scheme !== 'exact' || !a.network?.includes('hedera')) {
-    throw new Error('hop 402 not hedera exact scheme')
+  if (a?.scheme !== 'exact' || a.network !== EXPECTED_NETWORK) {
+    throw new Error(
+      `hop 402 expected network ${EXPECTED_NETWORK}, got ${a?.network ?? 'missing'}`
+    )
+  }
+  if (a?.payTo !== EXPECTED_PAY_TO) {
+    throw new Error(
+      `hop 402 expected payTo ${EXPECTED_PAY_TO}, got ${a?.payTo ?? 'missing'}`
+    )
   }
 }
 

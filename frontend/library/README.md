@@ -57,7 +57,9 @@ Smoke test: `npm run mcp:public` (production, unpaid tool only).
 
 Margin ≈ `HOP_PRICE_HBAR − HOP_INFERENCE_COST_HBAR` per delivered passage (minus network fees).
 
-**Topic (testnet):** `0.0.11751354` — view messages on [HashScan](https://hashscan.io/testnet/topic/0.0.11751354).
+**Topic (production mainnet):** `0.0.10978663` — view messages on [HashScan](https://hashscan.io/mainnet/topic/0.0.10978663).
+
+**Topic (local dev testnet):** `0.0.11751354` — [HashScan testnet](https://hashscan.io/testnet/topic/0.0.11751354).
 
 ### Setup (developers)
 
@@ -92,7 +94,7 @@ import { createClientHederaSigner } from '@x402/hedera'
 import { ExactHederaScheme } from '@x402/hedera/exact/client'
 
 const signer = createClientHederaSigner(accountId, privateKey, {
-  network: 'hedera:testnet',
+  network: 'hedera:mainnet',
 })
 const http = new x402HTTPClient(
   new x402Client()
@@ -121,7 +123,7 @@ Vercel **Root Directory** should stay `frontend/library`.
 
 1. **Hedera env on Vercel (Production)** — mirror `frontend/library/.env.local`:  
    `HEDERA_OPERATOR_ID`, `HEDERA_OPERATOR_KEY`, `HEDERA_TOPIC_ID`, `HEDERA_NETWORK`,  
-   `HOP_PRICE_HBAR`, `HOP_INFERENCE_COST_HBAR`, optional `HOP_INFERENCE_PAYEE`, plus an AI key (`XAI_API_KEY` or `GOOGLE_GENERATIVE_AI_API_KEY`).  
+   `HOP_PRICE_HBAR`, `HOP_INFERENCE_COST_HBAR`, optional `HOP_INFERENCE_PAYEE`, `X402_FACILITATOR_URL=https://api.blocky402.com` on mainnet, plus an AI key (`XAI_API_KEY` or `GOOGLE_GENERATIVE_AI_API_KEY`).  
    Without these, `/api/hop` returns **503** `hop_not_configured` instead of **402**.
 
 2. **Deployment Protection** — if “Vercel Authentication” is on, browsers and `curl` get blocked; use `vercel curl https://www.alexandrialib.online/api/hop -- --request POST ...` for smoke tests. For **public MCP/agents**, add a protection bypass for `/api/hop` and `/api/mcp` (or turn off protection for those routes).
@@ -130,7 +132,7 @@ Vercel **Root Directory** should stay `frontend/library`.
 
 4. **ENS** — `npm run ens:update` (`ENS_OWNER_PRIVATE_KEY`; optional `ETH_MAINNET_RPC_URL`). Names on ENSv2 use Permissioned Resolver `setText(bytes dnsName, …)` — the script handles that. Then `npm run ens:verify`.
 
-5. **Optional prize track** — non-builder testnet wallet pays once; paste `settlementTransactionId` / HashScan link in this README.
+5. **Optional prize track** — non-builder **mainnet** wallet pays once (not operator `0.0.10978614` or payee `0.0.10978650`); paste `settlementTransactionId` / [HashScan mainnet](https://hashscan.io/mainnet) link in this README.
 
 ### Development (UI)
 

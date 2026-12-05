@@ -17,6 +17,7 @@
     "hop:verify": "tsx hedera/hop-verify.ts",
     "mcp:verify": "tsx hedera/mcp-verify.ts",
     "prod:402": "tsx scripts/prod-402.ts",
+    "prod:hop-proof": "tsx scripts/prod-hop-proof.ts",
     "ens:verify": "tsx scripts/ens-verify.ts",
     "ens:update": "tsx scripts/ens-update.ts",
     "mcp:public": "tsx scripts/mcp-public-smoke.ts"
