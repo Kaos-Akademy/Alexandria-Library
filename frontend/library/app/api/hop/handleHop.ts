@@ -1,11 +1,11 @@
 import type { PaymentRequired } from '@x402/core/types'
-import type { AssessPaymentOk } from '../../../hedera/payment.js'
+import type { AssessPaymentOk } from '../../../hedera/payment'
 import {
   hopInferenceCostTinybars,
   hopPriceTinybars,
   tinybarsToHbarString,
-} from '../../../hedera/payment.js'
-import type { TransactionEntry } from '../../../hedera/ledger.js'
+} from '../../../hedera/payment'
+import type { TransactionEntry } from '../../../hedera/ledger'
 
 export const HOP_ID_MAX_BYTES = 100
 
@@ -35,6 +35,7 @@ export type HopSuccessBody = {
   earnSequence: string
   spendSequence: string
   settlementTransactionId: string
+  inferenceTransactionId: string
 }
 
 export type HopDeps = {
@@ -74,6 +75,11 @@ export type HopDeps = {
     author: string
     title: string
   }) => Promise<{ passage: string; citation: HopCitation }>
+  payInference: (hopId: string) => Promise<
+    | { ok: true; transactionId: string }
+    | { ok: false; reason: string }
+  >
+  inferencePayeeAccountId: string
   writeLedgerPair: (
     earn: TransactionEntry,
     spend: TransactionEntry
@@ -211,6 +217,11 @@ export async function handleHop(
 
   const generated = await deps.generate({ excerpt, flowDocId, author, title })
 
+  const inferencePaid = await deps.payInference(hopId)
+  if (!inferencePaid.ok) {
+    return paymentRequired402(deps, inferencePaid.reason)
+  }
+
   const now = new Date().toISOString()
   const payer = verified.payment.payerAccountId
   const earnTinybars = verified.payment.amountTinybars
@@ -233,7 +244,7 @@ export async function handleHop(
     agentId: deps.operatorId,
     amount: deps.inferenceCostTinybars,
     hbar: tinybarsToHbarString(deps.inferenceCostTinybars),
-    counterparty: 'inference',
+    counterparty: deps.inferencePayeeAccountId,
     flowDocId,
   }
 
@@ -251,6 +262,7 @@ export async function handleHop(
       earnSequence,
       spendSequence,
       settlementTransactionId: transactionId,
+      inferenceTransactionId: inferencePaid.transactionId,
     },
   }
 }

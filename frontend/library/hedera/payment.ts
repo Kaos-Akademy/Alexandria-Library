@@ -72,6 +72,17 @@ export function hopInferenceCostTinybars(): number {
   return hbarToTinybars(hbar)
 }
 
+/** Account that receives on-chain HBAR for model inference (defaults to operator). */
+export function hopInferencePayeeAccountId(): string {
+  const explicit = process.env.HOP_INFERENCE_PAYEE?.trim()
+  if (explicit) return explicit
+  const operator = process.env.HEDERA_OPERATOR_ID?.trim()
+  if (operator) return operator
+  throw new Error(
+    'Missing HOP_INFERENCE_PAYEE or HEDERA_OPERATOR_ID — set in frontend/library/.env.local'
+  )
+}
+
 /** Normalize Hedera transaction id for mirror REST path segment. */
 export function normalizeTransactionId(txId: string): string {
   const trimmed = txId.trim()

@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@onflow/fcl', '@onflow/react-sdk'],
   outputFileTracingRoot: path.join(__dirname),
   eslint: { ignoreDuringBuilds: true },
+  serverExternalPackages: ['@modelcontextprotocol/sdk'],
+  webpack: (config) => {
+    config.resolve.extensionAlias = {
+      '.js': ['.ts', '.tsx', '.js'],
+    }
+    return config
+  },
 }
 
 export default nextConfig

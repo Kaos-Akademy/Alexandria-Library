@@ -4,6 +4,7 @@ import { HCS_MESSAGE_MAX_BYTES } from '../../../hedera/ledger.js'
 import { handleHop, type HopDeps, type HopRequestBody } from './handleHop.js'
 
 const OPERATOR = '0.0.1'
+const INFERENCE_PAYEE = '0.0.inference'
 const PRICE = 100_000_000
 const INFERENCE = 10_000_000
 const TX = '0.0.1@1.1'
@@ -33,9 +34,11 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
     fetchBook: number
     fetchPaper: number
     generate: number
+    payInference: number
     writeLedgerPair: number
   }
   order: string[]
+  spendCounterparty?: string
 } {
   const counts = {
     settle: 0,
@@ -44,9 +47,11 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
     fetchBook: 0,
     fetchPaper: 0,
     generate: 0,
+    payInference: 0,
     writeLedgerPair: 0,
   }
   const order: string[] = []
+  let spendCounterparty: string | undefined
 
   const base: HopDeps = {
     operatorId: OPERATOR,
@@ -101,15 +106,23 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
         },
       }
     },
-    writeLedgerPair: async () => {
+    payInference: async () => {
+      counts.payInference++
+      order.push('payInference')
+      return { ok: true, transactionId: '0.0.1@2.2' }
+    },
+    inferencePayeeAccountId: INFERENCE_PAYEE,
+    writeLedgerPair: async (earn, spend) => {
       counts.writeLedgerPair++
       order.push('writeLedgerPair')
+      spendCounterparty = spend.counterparty
+      void earn
       return { earnSequence: '101', spendSequence: '102' }
     },
     ...overrides,
   }
 
-  return { ...base, counts, order }
+  return { ...base, counts, order, get spendCounterparty() { return spendCounterparty } }
 }
 
 const bookBody: HopRequestBody = {
@@ -134,6 +147,7 @@ describe('handleHop', () => {
     assert.equal(deps.counts.settle, 0)
     assert.equal(deps.counts.fetchBook, 0)
     assert.equal(deps.counts.generate, 0)
+    assert.equal(deps.counts.payInference, 0)
     assert.equal(deps.counts.writeLedgerPair, 0)
   })
 
@@ -165,6 +179,7 @@ describe('handleHop', () => {
       assert.equal(r.body.transactionId, TX)
     }
     assert.equal(deps.counts.generate, 0)
+    assert.equal(deps.counts.payInference, 0)
     assert.equal(deps.counts.writeLedgerPair, 0)
   })
 
@@ -204,6 +219,7 @@ describe('handleHop', () => {
     })
     assert.equal(r.status, 409)
     assert.equal(deps.counts.generate, 0)
+    assert.equal(deps.counts.payInference, 0)
   })
 
   it('happy path: settle, mirror, fetch, generate, ledger pair', async () => {
@@ -218,8 +234,10 @@ describe('handleHop', () => {
       'findEarn',
       'fetchBook',
       'generate',
+      'payInference',
       'writeLedgerPair',
     ])
+    assert.equal(deps.spendCounterparty, INFERENCE_PAYEE)
     const earnJson = JSON.stringify({
       type: 'earn',
       hopId: 'hop-1',

@@ -18,5 +18,15 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "src/main.tsx"]
+  "exclude": [
+    "node_modules",
+    "src/main.tsx",
+    "hedera/hop-verify.ts",
+    "hedera/mcp-verify.ts",
+    "hedera/pay-verify.ts",
+    "hedera/verify.ts",
+    "hedera/setup.ts",
+    "hedera/staging-fund.ts",
+    "scripts/**"
+  ]
 }

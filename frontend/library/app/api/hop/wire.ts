@@ -6,21 +6,26 @@ import {
   fetchPaperDocument,
   fetchPaperSection,
 } from '@/flow/paperActions'
-import { findEarnByHopId, verifyHopPayment } from '../../../hedera/payment.js'
-import { writeLedgerEntryPair } from '../../../hedera/ledger.js'
+import {
+  findEarnByHopId,
+  hopInferencePayeeAccountId,
+  verifyHopPayment,
+} from '../../../hedera/payment'
+import { payHopInference } from '../../../hedera/inference-pay'
+import { writeLedgerEntryPair } from '../../../hedera/ledger'
 import {
   createHopPaymentRequired,
   settleHopPayment,
-} from '../../../hedera/x402.js'
+} from '../../../hedera/x402'
 import {
   loadLibraryEnv,
   requireEnv,
-} from '../../../hedera/env.js'
+} from '../../../hedera/env'
 import {
   defaultHopPricing,
   type HopDeps,
   type HopCitation,
-} from './handleHop.js'
+} from './handleHop'
 
 const citationSchema = z.object({
   passage: z.string(),
@@ -53,7 +58,10 @@ ${excerptSlice}`,
   return object
 }
 
-const HOP_RESOURCE_URL = 'https://alexandria-library/api/hop'
+export const HOP_RESOURCE_URL =
+  'https://www.alexandrialib.online/api/hop'
+export const MCP_RESOURCE_URL =
+  'https://www.alexandrialib.online/api/mcp'
 
 export function createHopDeps(resourceUrl = HOP_RESOURCE_URL): HopDeps {
   loadLibraryEnv()
@@ -105,6 +113,8 @@ export function createHopDeps(resourceUrl = HOP_RESOURCE_URL): HopDeps {
       }
     },
     generate: generateHopPassage,
+    payInference: payHopInference,
+    inferencePayeeAccountId: hopInferencePayeeAccountId(),
     writeLedgerPair: writeLedgerEntryPair,
   }
 }

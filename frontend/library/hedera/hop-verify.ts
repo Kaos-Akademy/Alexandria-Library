@@ -19,7 +19,12 @@ import {
   mirrorApiBase,
   requireEnv,
 } from './env.js'
-import { hopPriceTinybars } from './payment.js'
+import { waitForInferenceTransactionOnMirror } from './inference-mirror.js'
+import {
+  hopInferenceCostTinybars,
+  hopInferencePayeeAccountId,
+  hopPriceTinybars,
+} from './payment.js'
 import { getLatestTopicSequence } from './topic.js'
 import { hederaCaip2Network } from './x402.js'
 import { ensureStagingFunded } from './staging-fund.js'
@@ -155,17 +160,33 @@ async function main(): Promise<void> {
   ) as { type: string; hopId: string; amount: number }
   const spend = JSON.parse(
     Buffer.from(spendMsg.message, 'base64').toString('utf8')
-  ) as { type: string; hopId: string; amount: number }
+  ) as { type: string; hopId: string; amount: number; counterparty: string }
 
+  const payee = hopInferencePayeeAccountId()
   if (earn.type !== 'earn' || earn.hopId !== hopId) {
     throw new Error('earn message mismatch')
   }
   if (spend.type !== 'spend' || spend.hopId !== hopId) {
     throw new Error('spend message mismatch')
   }
+  if (spend.counterparty !== payee) {
+    throw new Error('spend counterparty must be inference payee')
+  }
   if (earn.amount <= spend.amount) {
     throw new Error('earn must exceed spend tinybars')
   }
+
+  const inferenceTransactionId =
+    paid.status === 200 ? paid.body.inferenceTransactionId : ''
+  if (!inferenceTransactionId) {
+    throw new Error('missing inferenceTransactionId on paid hop')
+  }
+  await waitForInferenceTransactionOnMirror({
+    inferenceTransactionId,
+    operatorId,
+    payeeAccountId: payee,
+    tinybars: hopInferenceCostTinybars(),
+  })
 
   const settlementTransactionId =
     paid.status === 200 ? paid.body.settlementTransactionId : ''

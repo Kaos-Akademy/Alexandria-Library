@@ -15,7 +15,7 @@ const MAX_TIMEOUT_SECONDS = 180
 
 let resourceServerPromise: Promise<x402ResourceServer> | null = null
 
-export function hederaCaip2Network(): string {
+export function hederaCaip2Network(): `${string}:${string}` {
   const net = hederaNetwork()
   if (net === 'mainnet') return HEDERA_MAINNET_CAIP2
   return HEDERA_TESTNET_CAIP2

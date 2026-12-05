@@ -25,9 +25,20 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   const resourceUrl = new URL(req.url).origin + '/api/hop'
-  const deps = createHopDeps(resourceUrl)
-  const result = await handleHop(body, deps, {
-    paymentHeader: readPaymentHeader(req),
-  })
-  return jsonResponse(result.status, result.body)
+  try {
+    const deps = createHopDeps(resourceUrl)
+    const result = await handleHop(body, deps, {
+      paymentHeader: readPaymentHeader(req),
+    })
+    return jsonResponse(result.status, result.body)
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+  if (message.includes('Missing ') || message.includes('must be')) {
+      return jsonResponse(503, {
+        error: 'hop_not_configured',
+        detail: message,
+      })
+    }
+    throw err
+  }
 }
