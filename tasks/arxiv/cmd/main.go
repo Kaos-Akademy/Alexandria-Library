@@ -39,12 +39,13 @@ func main() {
 
 	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 	manifestName := fs.String("manifest", "first_batch", "manifest filename (without .json)")
-	signer       := fs.String("signer", "mainnet-Alexandria-II", "flow.json account alias")
+	signer       := fs.String("signer", "mainnet-Alexandria-II", "flow.json account alias (0x544cb99cda05301a)")
 	network      := fs.String("network", "mainnet", "Flow network")
-	contract     := fs.String("contract", "AlexandriaV3_1", "transaction namespace (AlexandriaV2, AlexandriaV3, or AlexandriaV3_1)")
+	contract     := fs.String("contract", "AlexandriaV2", "Cadence contract on mainnet II (AlexandriaV2; not legacy Alexandria V1)")
 	repoRootFlag := fs.String("repo-root", "", "absolute path to repo root (defaults to cwd)")
 	limit        := fs.Int("limit", 0, "max entries to seed (papers default 15, books default 8)")
 	maxCitations := fs.Int("max-citations", arxiv.DefaultMaxCitations, "max citation edges per paper on fetch")
+	arxivID      := fs.String("arxiv-id", "", "only process this arXiv id (fetch/upload)")
 	_ = fs.Parse(os.Args[2:])
 
 	// Resolve repo root
@@ -91,7 +92,7 @@ func main() {
 
 	case "fetch":
 		fmt.Printf("Fetching manifest: %s\n\n", manifestPath)
-		if err := arxiv.FetchAll(manifestPath, *maxCitations); err != nil {
+		if err := arxiv.FetchAll(manifestPath, *maxCitations, *arxivID); err != nil {
 			fmt.Fprintf(os.Stderr, "fetch error: %v\n", err)
 			os.Exit(1)
 		}
@@ -111,7 +112,7 @@ func main() {
 		arxiv.WarnIfConvexSyncDisabled()
 		fmt.Printf("Uploading manifest: %s\n", manifestPath)
 		fmt.Printf("Network: %s  Signer: %s\n\n", *network, *signer)
-		if err := arxiv.UploadAll(manifestPath, repoRoot, *network, *signer, *contract); err != nil {
+		if err := arxiv.UploadAll(manifestPath, repoRoot, *network, *signer, *contract, *arxivID); err != nil {
 			fmt.Fprintf(os.Stderr, "upload error: %v\n", err)
 			os.Exit(1)
 		}
@@ -203,7 +204,7 @@ Flags (all optional):
   --manifest       manifest name under tasks/arxiv/manifests/ (default: first_batch)
   --signer         flow.json account alias                   (default: mainnet-Alexandria-II)
   --network        Flow network                              (default: mainnet)
-  --contract       Cadence tx folder name                    (default: AlexandriaV3_1)
+  --contract       Cadence contract on mainnet II            (default: AlexandriaV2)
   --limit          seed / seed-books cap                     (default: 15 papers / 8 books)
   --max-citations  citation cap per paper on fetch           (default: 100)
   --repo-root      absolute path to repo root                (default: cwd)

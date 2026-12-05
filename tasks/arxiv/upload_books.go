@@ -14,7 +14,7 @@ import (
 // UploadBook sends add_document and index txs for one strategy book entry.
 func UploadBook(ctx context.Context, sender *sdksender.Sender, contract string, entry ArxivEntry) (string, error) {
 	if contract == "" {
-		contract = "AlexandriaV3_1"
+		contract = "AlexandriaV2"
 	}
 	if entry.Title == "" {
 		return "", fmt.Errorf("entry %s has no title", entry.ID)
@@ -89,7 +89,7 @@ func UploadBooksAll(manifestPath, repoRoot, network, signer, contract string) er
 	EnsureConvexSyncEnv(repoRoot)
 	WarnIfConvexSyncDisabled()
 	if contract == "" {
-		contract = "AlexandriaV3_1"
+		contract = "AlexandriaV2"
 	}
 	m, err := LoadManifest(manifestPath)
 	if err != nil {

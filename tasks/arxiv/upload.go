@@ -52,7 +52,7 @@ type UploadPaperResult struct {
 // contract is the flow transactions folder name (e.g. "AlexandriaV3").
 func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string, entry ArxivEntry) (UploadPaperResult, error) {
 	if contract == "" {
-		contract = "AlexandriaV3_1"
+		contract = "AlexandriaV2"
 	}
 	if entry.Title == "" {
 		return UploadPaperResult{}, fmt.Errorf("entry %s has no title — run fetch first", entry.ID)
@@ -160,11 +160,11 @@ func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string,
 // UploadAll uploads all "ready" entries from the manifest to mainnet.
 // Saves progress after each transaction so a partial run is resumable.
 // signer is the flow.json account alias (e.g., "mainnet-Prime-librarian").
-func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
+func UploadAll(manifestPath, repoRoot, network, signer, contract, onlyID string) error {
 	EnsureConvexSyncEnv(repoRoot)
 	WarnIfConvexSyncDisabled()
 	if contract == "" {
-		contract = "AlexandriaV3_1"
+		contract = "AlexandriaV2"
 	}
 	m, err := LoadManifest(manifestPath)
 	if err != nil {
@@ -173,7 +173,7 @@ func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
 
 	ready := 0
 	for _, e := range m.Entries {
-		if ShouldUpload(e) {
+		if ShouldUpload(e) && MatchesArxivID(e, onlyID) {
 			ready++
 		}
 	}
@@ -192,7 +192,7 @@ func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
 	done := 0
 	for i := range m.Entries {
 		e := &m.Entries[i]
-		if !ShouldUpload(*e) {
+		if !ShouldUpload(*e) || !MatchesArxivID(*e, onlyID) {
 			continue
 		}
 

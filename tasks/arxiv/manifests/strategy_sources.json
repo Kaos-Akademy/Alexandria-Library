@@ -2917,6 +2917,581 @@
         "cond-mat/0205119"
       ],
       "version": "v2"
+    },
+    {
+      "id": "2011.14346",
+      "status": "uploaded",
+      "title": "Methods Matter: A Trading Agent with No Intelligence Routinely Outperforms AI-Based Traders",
+      "authors": [
+        "Dave Cliff",
+        "Michael Rollins"
+      ],
+      "abstract": "There's a long tradition of research using computational intelligence (methods from artificial intelligence (AI) and machine learning (ML)), to automatically discover, implement, and fine-tune strategies for autonomous adaptive automated trading in financial markets, with a sequence of research papers on this topic published at AI conferences such as IJCAI and in journals such as Artificial Intelligence: we show here that this strand of research has taken a number of methodological mis-steps and that actually some of the reportedly best-performing public-domain AI/ML trading strategies can routinely be out-performed by extremely simple trading strategies that involve no AI or ML at all. The results that we highlight here could easily have been revealed at the time that the relevant key papers were published, more than a decade ago, but the accepted methodology at the time of those publications involved a somewhat minimal approach to experimental evaluation of trader-agents, making claims on the basis of a few thousand test-sessions of the trader-agent in a small number of market scenarios. In this paper we present results from exhaustive testing over wide ranges of parameter values, using parallel cloud-computing facilities, where we conduct millions of tests and thereby create much richer data from which firmer conclusions can be drawn. We show that the best public-domain AI/ML traders in the published literature can be routinely outperformed by a \"sub-zero-intelligence\" trading strategy that at face value appears to be so simple as to be financially ruinous, but which interacts with the market in such a way that in practice it is more profitable than the well-known AI/ML strategies from the research literature. That such a simple strategy can outperform established AI/ML-based strategies is a sign that perhaps the AI/ML trading strategies were good answers to the wrong question.",
+      "year": 2020,
+      "language": "en",
+      "keywords": [
+        "cs.CE",
+        "computational-finance",
+        "trading",
+        "strategy-source"
+      ],
+      "arxiv_category": "cs.CE",
+      "version": "v1",
+      "tx_id": "a9cab41789d0b121b965433835505c04780446ea5a0a4e44432abd18c7dfa8de"
+    },
+    {
+      "id": "2202.11309",
+      "status": "uploaded",
+      "title": "Exploring Classic Quantitative Strategies",
+      "authors": [
+        "Jun Lu"
+      ],
+      "abstract": "The goal of this paper is to debunk and dispel the magic behind the black-box quantitative strategies. It aims to build a solid foundation on how and why the techniques work. This manuscript crystallizes this knowledge by deriving from simple intuitions, the mathematics behind the strategies. This tutorial doesn't shy away from addressing both the formal and informal aspects of quantitative strategies. By doing so, it hopes to provide readers with a deeper understanding of these techniques as well as the when, the how and the why of applying these techniques. The strategies are presented in terms of both S\\\u0026P500 and SH510300 data sets. However, the results from the tests are just examples of how the methods work; no claim is made on the suggestion of real market positions.",
+      "year": 2022,
+      "language": "en",
+      "keywords": [
+        "q-fin.GN",
+        "q-fin",
+        "strategy-source"
+      ],
+      "arxiv_category": "q-fin.GN",
+      "version": "v1",
+      "tx_id": "e143a8bcf9f388817445b9cb1b617be321e65db4b8b314fc264ab92938a690fa"
+    },
+    {
+      "id": "2412.12350",
+      "status": "uploaded",
+      "title": "A multi-factor market-neutral investment strategy for New York Stock Exchange equities",
+      "authors": [
+        "Georgios M. Gkolemis",
+        "Adwin Richie Lee",
+        "Amine Roudani"
+      ],
+      "abstract": "This report presents a systematic market-neutral, multi-factor investment strategy for New York Stock Exchange equities with the objective of delivering steady returns while minimizing correlation with the market. A robust feature set is integrated combining momentum-based indicators, fundamental factors, and analyst recommendations. Using various statistical tests for feature selection, the strategy identifies key drivers of equity performance and ranks stocks to build a balanced portfolio of long and short positions. Portfolio construction methods, including equally weighted, risk parity, and minimum variance beta-neutral approaches, were evaluated through rigorous backtesting. Risk parity demonstrated superior performance with a higher Sharpe ratio, lower beta, and smaller maximum drawdown compared to the Standard and Poor's 500 index. Risk parity's market neutrality, combined with its ability to maintain steady returns and mitigate large drawdowns, makes it a suitable approach for managing significant capital in equity markets.",
+      "year": 2024,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "version": "v1",
+      "tx_id": "c2051f3aee7df78f4075dcef2444337ee006c180928856c42ccfa3e02af1b216"
+    },
+    {
+      "id": "2003.10502",
+      "status": "uploaded",
+      "title": "A closed-form solution for optimal mean-reverting trading strategies",
+      "authors": [
+        "Alexander Lipton",
+        "Marcos Lopez de Prado"
+      ],
+      "abstract": "When prices reflect all available information, they oscillate around an equilibrium level. This oscillation is the result of the temporary market impact caused by waves of buyers and sellers. This price behavior can be approximated through an Ornstein-Uhlenbeck (O-U) process. Market makers provide liquidity in an attempt to monetize this oscillation. They enter a long position when a security is priced below its estimated equilibrium level, and they enter a short position when a security is priced above its estimated equilibrium level. They hold that position until one of three outcomes occur: (1) they achieve the targeted profit; (2) they experience a maximum tolerated loss; (3) the position is held beyond a maximum tolerated horizon. All market makers are confronted with the problem of defining profit-taking and stop-out levels. More generally, all execution traders acting on behalf of a client must determine at what levels an order must be fulfilled. Those optimal levels can be determined by maximizing the trader's Sharpe ratio in the context of O-U processes via Monte Carlo experiments. This paper develops an analytical framework and derives those optimal levels by using the method of heat potentials.",
+      "year": 2020,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading",
+        "q-fin.MF"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "citations": [
+        "1810.02390",
+        "1808.05311",
+        "1706.07021",
+        "1411.5062",
+        "1203.5957",
+        "1103.4934",
+        "1004.2947"
+      ],
+      "version": "v1",
+      "tx_id": "e20686b9250e42ca3ade64433875e98fdc3c6f8ef27e2d00b772142852d94989",
+      "citation_txs": [
+        {
+          "cited_id": "1810.02390",
+          "tx_id": "3c657168e7d54f5ddd236ee229a4a7b7c86b3bcbb93c5c61c486f8e9a7134f3f"
+        },
+        {
+          "cited_id": "1808.05311",
+          "tx_id": "630630c0ec1ca9e31b1c619728d784c2e3c7ba9a66a3c5f40d3cce2105be96dc"
+        },
+        {
+          "cited_id": "1706.07021",
+          "tx_id": "0b29e520366d37f3d305d822dde2057e2ee720aa5f335475eeae543e06b656b7"
+        },
+        {
+          "cited_id": "1411.5062",
+          "tx_id": "856e3ae594705a06e9922059562e0ef4d27f07092ccd478327c6f360ee6b7814"
+        },
+        {
+          "cited_id": "1203.5957",
+          "tx_id": "401d64152d0a87ee88fba648578b269316b505262e077d8e83f4968a3d772231"
+        },
+        {
+          "cited_id": "1103.4934",
+          "tx_id": "b1ea0231d35ccb4cd1dbd21616b0d052ed0033078ba511055ee67af37a0ef9ba"
+        },
+        {
+          "cited_id": "1004.2947",
+          "tx_id": "a509afcf0f199b5f055b530f8344e94c795fb62e872762776a2db5f8c71119ea"
+        }
+      ]
+    },
+    {
+      "id": "1909.04327",
+      "status": "uploaded",
+      "title": "Empirical investigation of state-of-the-art mean reversion strategies for equity markets",
+      "authors": [
+        "Seung-Hyun Moon",
+        "Yong-Hyuk Kim",
+        "Byung-Ro Moon"
+      ],
+      "abstract": "Recent studies have shown that online portfolio selection strategies that exploit the mean reversion property can achieve excess return from equity markets. This paper empirically investigates the performance of state-of-the-art mean reversion strategies on real market data. The aims of the study are twofold. The first is to find out why the mean reversion strategies perform extremely well on well-known benchmark datasets, and the second is to test whether or not the mean reversion strategies work well on recent market data. The mean reversion strategies used in this study are the passive aggressive mean reversion (PAMR) strategy, the on-line moving average reversion (OLMAR) strategy, and the transaction cost optimization (TCO) strategies. To test the strategies, we use the historical prices of the stocks that constitute S\\\u0026P 500 index over the period from 2000 to 2017 as well as well-known benchmark datasets. Our findings are that the well-known benchmark datasets favor mean reversion strategies, and mean reversion strategies may fail even in favorable market conditions, especially when there exist explicit or implicit transaction costs.",
+      "year": 2019,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "citations": [
+        "1212.2129",
+        "1107.0036",
+        "1301.7413"
+      ],
+      "version": "v1",
+      "tx_id": "a9bcb6fdac2337f6c4471a13c05b3d9ac4912bae9f79ffd68ad9680b7ec04402",
+      "citation_txs": [
+        {
+          "cited_id": "1212.2129",
+          "tx_id": "6a114f8fedbfb574da2273e33b0c5719402fb2762741791953947cf0bb9dec76"
+        },
+        {
+          "cited_id": "1107.0036",
+          "tx_id": "307507b8ed1c73daf4fea6c6df963508a2be49acf2c36773cb6567c16ef39657"
+        },
+        {
+          "cited_id": "1301.7413",
+          "tx_id": "f61027cb41cba66d53ca95fe26cd5e49f26ec79820518b14cc5de35f4edc4e8c"
+        }
+      ]
+    },
+    {
+      "id": "physics/0608242",
+      "status": "uploaded",
+      "title": "On the volatility of volatility",
+      "authors": [
+        "Stephen D. H. Hsu",
+        "Brian M. Murray"
+      ],
+      "abstract": "The Chicago Board Options Exchange (CBOE) Volatility Index, VIX, is calculated based on prices of out-of-the-money put and call options on the S\u0026P 500 index (SPX). Sometimes called the \"investor fear gauge,\" the VIX is a measure of the implied volatility of the SPX, and is observed to be correlated with the 30-day realized volatility of the SPX. Changes in the VIX are observed to be negatively correlated with changes in the SPX. However, no significant correlation between changes in the VIX and changes in the 30-day realized volatility of the SPX are observed. We investigate whether this indicates a mispricing of options following large VIX moves, and examine the relation to excess returns from variance swaps.",
+      "year": 2006,
+      "language": "en",
+      "keywords": [
+        "physics.soc-ph",
+        "q-fin.ST",
+        "q-fin",
+        "strategy-source",
+        "statistical-finance"
+      ],
+      "arxiv_category": "physics.soc-ph",
+      "version": "v1",
+      "tx_id": "749aba8506a984456751d826bc4301e227912daf85f118af387b9e2c02ef3021"
+    },
+    {
+      "id": "1409.7720",
+      "status": "uploaded",
+      "title": "Risk Premia: Asymmetric Tail Risks and Excess Returns",
+      "authors": [
+        "Y. Lempérière",
+        "C. Deremble",
+        "T. T. Nguyen",
+        "P. Seager",
+        "M. Potters",
+        "J. P. Bouchaud"
+      ],
+      "abstract": "We present extensive evidence that ``risk premium'' is strongly correlated with tail-risk skewness but very little with volatility. We introduce a new, intuitive definition of skewness and elicit an approximately linear relation between the Sharpe ratio of various risk premium strategies (Equity, Fama-French, FX Carry, Short Vol, Bonds, Credit) and their negative skewness. We find a clear exception to this rule: trend following has both positive skewness and positive excess returns. This is also true, albeit less markedly, of the Fama-French ``Value'' factor and of the ``Low Volatility'' strategy. This suggests that some strategies are not risk premia but genuine market anomalies. Based on our results, we propose an objective criterion to assess the quality of a risk-premium portfolio.",
+      "year": 2014,
+      "language": "en",
+      "keywords": [
+        "q-fin.GN",
+        "q-fin",
+        "strategy-source"
+      ],
+      "arxiv_category": "q-fin.GN",
+      "version": "v3",
+      "tx_id": "007f465d7409fc73a74952e67a17792dc236cc47fc5ed19beb1be6b34704a6e9"
+    },
+    {
+      "id": "2410.15195",
+      "status": "uploaded",
+      "title": "Risk Premia in the Bitcoin Market",
+      "authors": [
+        "Caio Almeida",
+        "Maria Grith",
+        "Ratmir Miftachov",
+        "Zijin Wang"
+      ],
+      "abstract": "We analyze the first and second moment risk premia in the Bitcoin market based on options and realized returns and contrast them to the premia embedded in the main US stock index market. First, Bitcoin is much more volatile and has a higher variance risk premium than the S\u0026P 500. By decomposing the return premium into different regions of the return state space, we find that while most of the S\u0026P 500 equity premium comes from mildly negative returns, the corresponding negative Bitcoin returns (between three and one standard deviations) account for only one-third of the total Bitcoin premium (BP). Further, applying a novel clustering algorithm to a collection of estimated Bitcoin option-implied risk-neutral densities, we find that risk premia vary over time as a function of two distinct market volatility regimes. The low-volatility regime implies a relatively high share of BP attributable to positive returns and a high Bitcoin Variance Risk Premium (BVRP). In high-volatility states, the BP attributable to positive and negative returns is more balanced, and the BVRP is lower. These results suggest Bitcoin investors are more concerned about variance and upside risk in a low-volatility regime.",
+      "year": 2024,
+      "language": "en",
+      "keywords": [
+        "econ.GN",
+        "economics"
+      ],
+      "arxiv_category": "econ.GN",
+      "version": "v2",
+      "tx_id": "58d627bf4598c1c2ecd5178a215a544d39aabbabccab67cd9ff4a3c204e95a1a"
+    },
+    {
+      "id": "2510.21297",
+      "status": "uploaded",
+      "title": "Jump risk premia in the presence of clustered jumps",
+      "authors": [
+        "Francis Liu",
+        "Natalie Packham",
+        "Artur Sepp"
+      ],
+      "abstract": "This paper presents an option pricing model that incorporates clustered jumps using a bivariate Hawkes process. The process captures both self- and cross-excitation of positive and negative jumps, enabling the model to generate return dynamics with asymmetric, time-varying skewness and to produce positive or negative implied volatility skews. This feature is especially relevant for assets such as cryptocurrencies, so-called ``meme'' stocks, G-7 currencies, and certain commodities, where implied volatility skews may change sign depending on prevailing sentiment. We introduce two additional parameters, namely the positive and negative jump premia, to model the market risk preferences for positive and negative jumps, inferred from options data. This enables the model to flexibly match observed skew dynamics. Using Bitcoin (BTC) options, we empirically demonstrate how inferred jump risk premia exhibit predictive power for both the cost of carry in BTC futures and the performance of delta-hedged option strategies.",
+      "year": 2025,
+      "language": "en",
+      "keywords": [
+        "q-fin.MF",
+        "q-fin",
+        "strategy-source",
+        "q-fin.PR"
+      ],
+      "arxiv_category": "q-fin.MF",
+      "version": "v1",
+      "tx_id": "221b5ed2256d00bec1c6afdd2d834ece50ed747418eb792d2d2e09bf714b3ebe"
+    },
+    {
+      "id": "2207.04887",
+      "status": "uploaded",
+      "title": "A note on VIX for postprocessing quantitative strategies",
+      "authors": [
+        "Jun Lu",
+        "Minhui Wu"
+      ],
+      "abstract": "In this note, we introduce how to use Volatility Index (VIX) for postprocessing quantitative strategies so as to increase the Sharpe ratio and reduce trading risks. The signal from this procedure is an indicator of trading or not on a daily basis. Finally, we analyze this procedure on SH510300 and SH510050 assets. The strategies are evaluated by measurements of Sharpe ratio, max drawdown, and Calmar ratio. However, there is always a risk of loss in trading. The results from the tests are just examples of how the method works; no claim is made on the suggestion of real market positions.",
+      "year": 2022,
+      "language": "en",
+      "keywords": [
+        "q-fin.ST",
+        "q-fin",
+        "strategy-source",
+        "statistical-finance"
+      ],
+      "arxiv_category": "q-fin.ST",
+      "citations": [
+        "2204.00825",
+        "2203.12456",
+        "2202.11309"
+      ],
+      "version": "v1",
+      "tx_id": "58359102632da0796bdd10a79ab05ea5cf62f9826d1b8b8eee8623bc48b81817",
+      "citation_txs": [
+        {
+          "cited_id": "2204.00825",
+          "tx_id": "2968ddba1b7f20a85f318049a032b103310bc09e7480079045959120764af4b6"
+        },
+        {
+          "cited_id": "2203.12456",
+          "tx_id": "97601c61c6d14c7d5ce8edf6f9d927cac96a0e8d893be793ebc25b63233c381e"
+        },
+        {
+          "cited_id": "2202.11309",
+          "tx_id": "ee53850ef6c1b03f52f32901009e0c72e37ac876b0dfce19c72a2c085d21e84a"
+        }
+      ]
+    },
+    {
+      "id": "1811.06766",
+      "status": "uploaded",
+      "title": "Technical Analysis and Discrete False Discovery Rate: Evidence from MSCI Indices",
+      "authors": [
+        "Georgios Sermpinis",
+        "Arman Hassanniakalager",
+        "Charalampos Stasinakis",
+        "Ioannis Psaradellis"
+      ],
+      "abstract": "We investigate the performance of dynamic portfolios constructed using more than 21,000 technical trading rules on 12 categorical and country-specific markets over the 2004-2015 study period, on rolling forward structures of different lengths. We also introduce a discrete false discovery rate (DFRD+/-) method for controlling data snooping bias. Compared to the existing methods, DFRD+/- is adaptive and more powerful, and accommodates for discrete p-values. The profitability, persistence and robustness of the technical rules are examined. Technical analysis still has short-term value in advanced, emerging and frontier markets. Financial stress, the economic environment and market development seem to affect the performance of trading rules. A cross-validation exercise highlights the importance of frequent rebalancing and the variability of profitability in trading with technical analysis.",
+      "year": 2018,
+      "language": "en",
+      "keywords": [
+        "q-fin.ST",
+        "q-fin",
+        "strategy-source",
+        "statistical-finance"
+      ],
+      "arxiv_category": "q-fin.ST",
+      "version": "v2",
+      "tx_id": "aa4841788b823171ab29ac329dd60892da0cfb7ba744c003382a8fada284f14e"
+    },
+    {
+      "id": "2602.11708",
+      "status": "uploaded",
+      "title": "Systematic Trend-Following with Adaptive Portfolio Construction: Enhancing Risk-Adjusted Alpha in Cryptocurrency Markets",
+      "authors": [
+        "Duc Bui",
+        "Thanh Nguyen"
+      ],
+      "abstract": "Cryptocurrency markets exhibit pronounced momentum effects and regime-dependent volatility, presenting both opportunities and challenges for systematic trading strategies. We propose AdaptiveTrend, a multi-component algorithmic trading framework that integrates high-frequency trend-following on 6-hour intervals with monthly adaptive portfolio construction and asymmetric long-short capital allocation. Our framework introduces three key innovations: (1) a dynamic trailing stop mechanism calibrated to intra-day volatility regimes, (2) a rolling Sharpe-ratio-based asset selection procedure with market-capitalization-aware filtering, and (3) a theoretically motivated asymmetric 70/30 long-short allocation scheme grounded in the empirical positive drift of crypto markets. Through extensive out-of-sample backtesting across 150+ cryptocurrency pairs over a 36-month evaluation window (2022-2024), AdaptiveTrend achieves an annualized Sharpe ratio of 2.41, a maximum drawdown of -12.7%, and a Calmar ratio of 3.18, significantly outperforming benchmark trend-following strategies (TSMOM, time-series momentum) and equal-weighted buy-and-hold portfolios. We further conduct rigorous robustness analyses including parameter sensitivity, transaction cost modeling, and regime-conditional performance decomposition, demonstrating the strategy's resilience across bull, bear, and sideways market conditions.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "cs.CE",
+        "computational-finance",
+        "trading",
+        "strategy-source"
+      ],
+      "arxiv_category": "cs.CE",
+      "version": "v1",
+      "tx_id": "9f48b9c54348840415565cb248b0bf52bdc6628b5fb97a28d9893c43e47f3992"
+    },
+    {
+      "id": "2103.12419",
+      "status": "uploaded",
+      "title": "Volume-Centred Range Bars: Novel Interpretable Representation of Financial Markets Designed for Machine Learning Applications",
+      "authors": [
+        "Artur Sokolovsky",
+        "Luca Arnaboldi",
+        "Jaume Bacardit",
+        "Thomas Gross"
+      ],
+      "abstract": "Financial markets are a source of non-stationary multidimensional time series which has been drawing attention for decades. Each financial instrument has its specific changing-over-time properties, making its analysis a complex task. Hence, improvement of understanding and development of more informative, generalisable market representations are essential for the successful operation in financial markets, including risk assessment, diversification, trading, and order execution. In this study, we propose a volume-price-based market representation for making financial time series more suitable for machine learning pipelines. We use a statistical approach for evaluating the representation. Through the research questions, we investigate, i) whether the proposed representation allows the more efficient design of machine learning models; ii) whether the proposed representation leads to increased performance over the price levels market pattern; iii) whether the proposed representation performs better on the liquid markets, and iv) whether SHAP feature interactions are reliable to be used in the considered setting. Our analysis shows that the proposed volume-based method allows successful classification of the financial time series patterns, and also leads to better classification performance than the price levels-based method, excelling specifically on more liquid financial instruments. Finally, we propose an approach for obtaining feature interactions directly from tree-based models and compare the outcomes to those of the SHAP method. This results in the significant similarity between the two methods, hence we claim that SHAP feature interactions are reliable to be used in the setting of financial markets.",
+      "year": 2021,
+      "language": "en",
+      "keywords": [
+        "cs.LG",
+        "machine-learning",
+        "deep-learning",
+        "artificial-intelligence",
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "cs.LG",
+      "version": "v4",
+      "tx_id": "84be98e4144a1ae957d40992381239ab52cf00bdafe62e074d0c67dc63600fc1"
+    },
+    {
+      "id": "2305.06961",
+      "status": "uploaded",
+      "title": "Copula-Based Trading of Cointegrated Cryptocurrency Pairs",
+      "authors": [
+        "Masood Tadi",
+        "Jiří Witzany"
+      ],
+      "abstract": "This research introduces a novel pairs trading strategy based on copulas for cointegrated pairs of cryptocurrencies. To identify the most suitable pairs, the study employs linear and non-linear cointegration tests along with a correlation coefficient measure and fits different copula families to generate trading signals formulated from a reference asset for analyzing the mispricing index. The strategy's performance is then evaluated by conducting back-testing for various triggers of opening positions, assessing its returns and risks. The findings indicate that the proposed method outperforms buy-and-hold trading strategies in terms of both profitability and risk-adjusted returns.",
+      "year": 2023,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading",
+        "q-fin.CP",
+        "computational-finance",
+        "q-fin.ST",
+        "statistical-finance"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "citations": [
+        "2109.10662",
+        "2003.11352",
+        "1903.06033",
+        "0911.1015"
+      ],
+      "version": "v2",
+      "tx_id": "fc435febc9efcb56d22656fc24d746cf4c8b6978b519057a62db783d4f8f26d0",
+      "citation_txs": [
+        {
+          "cited_id": "2109.10662",
+          "tx_id": "fb2af3a4e1c65013a787717329c63dd263b09f25623e22846d9a5b1df0d1c991"
+        },
+        {
+          "cited_id": "2003.11352",
+          "tx_id": "84ed69ec44eb6055ee62b182df58f3c3d8c254eb80422b5c8805b83c545be348"
+        },
+        {
+          "cited_id": "1903.06033",
+          "tx_id": "2531da612977af4804b1063fac7d1938d5b22dc7360e42e84850a0b521aa0e24"
+        },
+        {
+          "cited_id": "0911.1015",
+          "tx_id": "16f85c1ae2ebf0f8e01492e8ca1d882d1ccdfc9270d90c2d4b6b6769636ecf8e"
+        }
+      ]
+    },
+    {
+      "id": "2405.15461",
+      "status": "uploaded",
+      "title": "Optimal market-neutral currency trading on the cryptocurrency platform",
+      "authors": [
+        "Hongshen Yang",
+        "Avinash Malik"
+      ],
+      "abstract": "This research proposes a novel arbitrage approach in multivariate pair trading, termed the Optimal Trading Technique (OTT). We present a method for selectively forming a \"bucket\" of fiat currencies anchored to cryptocurrency for monitoring and exploiting trading opportunities simultaneously. To address quantitative conflicts from multiple trading signals, a novel bi-objective convex optimization formulation is designed to balance investor preferences between profitability and risk tolerance. We understand that cryptocurrencies carry significant financial risks. Therefore this process includes tunable parameters such as volatility penalties and action thresholds. In experiments conducted in the cryptocurrency market from 2020 to 2022, which encompassed a vigorous bull run followed by a bear run, the OTT achieved an annualized profit of 15.49%. Additionally, supplementary experiments detailed in the appendix extend the applicability of OTT to other major cryptocurrencies in the post-COVID period, validating the model's robustness and effectiveness in various market conditions. The arbitrage operation offers a new perspective on trading, without requiring external shorting or holding the intermediate during the arbitrage period. As a note of caution, this study acknowledges the high-risk nature of cryptocurrency investments, which can be subject to significant volatility and potential loss.",
+      "year": 2024,
+      "language": "en",
+      "keywords": [
+        "cs.CE",
+        "computational-finance",
+        "trading",
+        "strategy-source",
+        "q-fin.MF",
+        "q-fin"
+      ],
+      "arxiv_category": "cs.CE",
+      "version": "v5",
+      "tx_id": "44a508e05956786aafaa7feef3ff216bad689eb1a832789b79e3f4c064004caf"
+    },
+    {
+      "id": "2407.16103",
+      "status": "failed",
+      "title": "Reinforcement Learning Pair Trading: A Dynamic Scaling approach",
+      "authors": [
+        "Hongshen Yang",
+        "Avinash Malik"
+      ],
+      "abstract": "Cryptocurrency is a cryptography-based digital asset with extremely volatile prices. Around USD 70 billion worth of cryptocurrency is traded daily on exchanges. Trading cryptocurrency is difficult due to the inherent volatility of the crypto market. This study investigates whether Reinforcement Learning (RL) can enhance decision-making in cryptocurrency algorithmic trading compared to traditional methods. In order to address this question, we combined reinforcement learning with a statistical arbitrage trading technique, pair trading, which exploits the price difference between statistically correlated assets. We constructed RL environments and trained RL agents to determine when and how to trade pairs of cryptocurrencies. We developed new reward shaping and observation/action spaces for reinforcement learning. We performed experiments with the developed reinforcement learner on pairs of BTC-GBP and BTC-EUR data separated by 1 min intervals (n=263,520). The traditional non-RL pair trading technique achieved an annualized profit of 8.33%, while the proposed RL-based pair trading technique achieved annualized profits from 9.94% to 31.53%, depending upon the RL learner. Our results show that RL can significantly outperform manual and traditional pair trading techniques when applied to volatile markets such as~cryptocurrencies.",
+      "year": 2024,
+      "language": "en",
+      "keywords": [
+        "q-fin.CP",
+        "q-fin",
+        "strategy-source",
+        "computational-finance",
+        "q-fin.TR",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.CP",
+      "citations": [
+        "2407.09557",
+        "2405.15461",
+        "2304.00364",
+        "2211.03107",
+        "2111.09395",
+        "2209.14940",
+        "2106.00123",
+        "2011.09607",
+        "1911.10107",
+        "1812.05905"
+      ],
+      "version": "v2",
+      "error": "add_to_index keyword=\"trading\": context deadline exceeded"
+    },
+    {
+      "id": "1701.03960",
+      "status": "uploaded",
+      "title": "Optimal Trading with a Trailing Stop",
+      "authors": [
+        "Tim Leung",
+        "Hongzhong Zhang"
+      ],
+      "abstract": "Trailing stop is a popular stop-loss trading strategy by which the investor will sell the asset once its price experiences a pre-specified percentage drawdown. In this paper, we study the problem of timing buy and then sell an asset subject to a trailing stop. Under a general linear diffusion framework, we study an optimal double stopping problem with a random path-dependent maturity. Specifically, we first derive the optimal liquidation strategy prior to a given trailing stop, and prove the optimality of using a sell limit order in conjunction with the trailing stop. Our analytic results for the liquidation problem is then used to solve for the optimal strategy to acquire the asset and simultaneously initiate the trailing stop. The method of solution also lends itself to an efficient numerical method for computing the the optimal acquisition and liquidation regions. For illustration, we implement an example and conduct a sensitivity analysis under the exponential Ornstein-Uhlenbeck model.",
+      "year": 2017,
+      "language": "en",
+      "keywords": [
+        "q-fin.MF",
+        "q-fin",
+        "strategy-source"
+      ],
+      "arxiv_category": "q-fin.MF",
+      "version": "v2",
+      "tx_id": "6157be624aa5725d5aac607ef3c54b09e6e3480ca869b54c9be4432e7f5e5c16"
+    },
+    {
+      "id": "1605.03559",
+      "status": "uploaded",
+      "title": "Survey on log-normally distributed market-technical trend data",
+      "authors": [
+        "René Kempen",
+        "Stanislaus Maier-Paape"
+      ],
+      "abstract": "In this survey, a short introduction in the recent discovery of log-normally distributed market-technical trend data will be given. The results of the statistical evaluation of typical market-technical trend variables will be presented. It will be shown that the log-normal assumption fits better to empirical trend data than to daily returns of stock prices. This enables to mathematically evaluate trading systems depending on such variables. In this manner, a basic approach to an anti cyclic trading system will be given as an example.",
+      "year": 2016,
+      "language": "en",
+      "keywords": [
+        "q-fin.ST",
+        "q-fin",
+        "strategy-source",
+        "statistical-finance"
+      ],
+      "arxiv_category": "q-fin.ST",
+      "version": "v1",
+      "tx_id": "acf44ffce42d1296361d276bce5edf3901ccae755a807b9101ffd7f7abba7edf"
+    },
+    {
+      "id": "2601.03927",
+      "status": "ready",
+      "title": "A comprehensive review and analysis of different modeling approaches for financial index tracking problem",
+      "authors": [
+        "Vrinda Dhingra",
+        "Amita Sharma",
+        "Anubha Goel"
+      ],
+      "abstract": "Index tracking, also known as passive investing, has gained significant traction in financial markets due to its cost-effective and efficient approach to replicating the performance of a specific market index. This review paper provides a comprehensive overview of the various modeling approaches and strategies developed for index tracking, highlighting the strengths and limitations of each approach. We categorize the index tracking models into three broad frameworks: optimization-based models, statistical-based models and machine learning based data-driven approach. A comprehensive empirical study conducted on the S\\\u0026P 500 dataset demonstrates that the tracking error volatility model under the optimization-based framework delivers the most precise index tracking, the convex co-integration model, under the statistical-based framework achieves the strongest return-risk balance, and the deep neural network with fixed noise model within the data-driven framework provides a competitive performance with notably low turnover and high computational efficiency. By combining a critical review of the existing literature with comparative empirical analysis, this paper aims to provide insights into the evolving landscape of index tracking and its practical implications for investors and fund managers.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1"
+    },
+    {
+      "id": "2601.17021",
+      "status": "ready",
+      "title": "Regret-Driven Portfolios: LLM-Guided Smart Clustering for Optimal Allocation",
+      "authors": [
+        "Muhammad Abro",
+        "Hassan Jaleel"
+      ],
+      "abstract": "We attempt to mitigate the persistent tradeoff between risk and return in medium- to long-term portfolio management. This paper proposes a novel LLM-guided no-regret portfolio allocation framework that integrates online learning dynamics, market sentiment indicators, and large language model (LLM)-based hedging to construct high-Sharpe ratio portfolios tailored for risk-averse investors and institutional fund managers. Our approach builds on a follow-the-leader approach, enriched with sentiment-based trade filtering and LLM-driven downside protection. Empirical results demonstrate that our method outperforms a SPY buy-and-hold baseline by 69% in annualized returns and 119% in Sharpe ratio.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1"
+    },
+    {
+      "id": "2607.20093",
+      "status": "ready",
+      "title": "Retail Trader's Ruin: An Anatomy of Popular Signal Failure",
+      "authors": [
+        "Adam Darmanin"
+      ],
+      "abstract": "We test whether five widely promoted retail signal families - trend, oscillator, candlestick, volume, and calendar rules - deliver a positive, economically meaningful, net-of-cost, and survivable edge. Practical viability is the conjunction of three predeclared gates: statistical edge after multiplicity correction, economic viability after trading costs, and finite-bankroll survival under leverage. Exposure-matched benchmarks, stationary-bootstrap confidence intervals, hierarchical Benjamini-Yekutieli control, one-sided claim-exclusion tests, and equivalence tests distinguish positive evidence, statistically refuted materiality, and unresolved cases. Four of six candidates - oscillator, volume, calendar, and candlestick - are REFUTED, ruled out on statistical and/or economic materiality grounds; trend and a momentum calibration benchmark are INCONCLUSIVE, with confidence intervals too wide at this sample size to resolve the claim; none is SUPPORTED. Cross-sectional tests use point-in-time membership and delisting corrections. The momentum benchmark itself does not clear the statistical gate and is classified INCONCLUSIVE, not REFUTED - the critical validity signature that a genuinely uncertain positive control is never falsely falsified by this design. Under FINRA- and ESMA-anchored leverage and margin scenarios, survival is not the binding constraint for any tested family at the US headline scenario, though it becomes discriminating for trend and oscillator under the higher-leverage EU CFD scenario. The results reject specific promoted deployability claims where confidence bounds rule out the declared effect threshold and classify the remaining cases as unresolved rather than treating non-significance as proof.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.ST",
+        "q-fin",
+        "strategy-source",
+        "statistical-finance",
+        "q-fin.RM",
+        "q-fin.TR",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.ST",
+      "version": "v1"
     }
   ]
 }

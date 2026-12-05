@@ -77,6 +77,7 @@ var categoryKeywords = map[string][]string{
 	"cs.DS":    {"algorithms", "data-structures"},
 	"cs.IT":    {"information-theory"},
 	"cs.RO":    {"robotics", "machine-learning"},
+	"cs.CE":    {"computational-finance", "trading", "strategy-source"},
 	"astro-ph": {"astrophysics", "cosmology"},
 	"hep-ex":   {"particle-physics", "high-energy-physics"},
 	"hep-ph":   {"particle-physics", "theoretical-physics"},
@@ -354,9 +355,10 @@ func FetchPaper(id string, maxCitations int) (ArxivEntry, error) {
 }
 
 // FetchAll fetches metadata for all "pending" entries in the manifest.
+// When onlyID is non-empty, only that arXiv id is fetched.
 // Saves progress to disk after each successful fetch (so a partial run is resumable).
 // Obeys a 1-second inter-request delay to respect both APIs' rate limits.
-func FetchAll(manifestPath string, maxCitations int) error {
+func FetchAll(manifestPath string, maxCitations int, onlyID string) error {
 	if maxCitations <= 0 {
 		maxCitations = DefaultMaxCitations
 	}
@@ -367,16 +369,19 @@ func FetchAll(manifestPath string, maxCitations int) error {
 
 	pending := 0
 	for _, e := range m.Entries {
-		if ShouldFetch(e) {
+		if ShouldFetch(e) && MatchesArxivID(e, onlyID) {
 			pending++
 		}
+	}
+	if onlyID != "" && pending == 0 {
+		return fmt.Errorf("no pending entry with id %q in manifest", onlyID)
 	}
 	fmt.Printf("Fetching metadata for %d pending papers...\n", pending)
 
 	done := 0
 	for i := range m.Entries {
 		e := &m.Entries[i]
-		if !ShouldFetch(*e) {
+		if !ShouldFetch(*e) || !MatchesArxivID(*e, onlyID) {
 			continue
 		}
 

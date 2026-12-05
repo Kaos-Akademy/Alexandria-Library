@@ -102,6 +102,15 @@ func ShouldUpload(e ArxivEntry) bool {
 	return strings.EqualFold(strings.TrimSpace(e.Status), "ready")
 }
 
+// MatchesArxivID returns true when onlyID is empty or equals the entry id.
+func MatchesArxivID(e ArxivEntry, onlyID string) bool {
+	onlyID = strings.TrimSpace(onlyID)
+	if onlyID == "" {
+		return true
+	}
+	return e.ID == onlyID
+}
+
 // ResetFetchFailures sets failed entries with no metadata back to pending for re-fetch.
 func ResetFetchFailures(manifestPath string) (int, error) {
 	m, err := LoadManifest(manifestPath)
