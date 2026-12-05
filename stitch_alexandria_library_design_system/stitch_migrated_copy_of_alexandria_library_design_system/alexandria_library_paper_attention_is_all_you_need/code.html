@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Alexandria Library — Paper · Attention Is All You Need</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#13131a",
+            "primary-fixed-dim": "#4ae183",
+            "on-surface": "#e4e1ec",
+            "surface-container-low": "#1b1b22",
+            "on-primary": "#003919",
+            "surface": "#13131a",
+            "on-tertiary-container": "#8b110a",
+            "surface-container-high": "#2a2931",
+            "inverse-primary": "#006d37",
+            "on-secondary-fixed": "#320047",
+            "inverse-surface": "#e4e1ec",
+            "on-error": "#690005",
+            "surface-container": "#1f1f26",
+            "inverse-on-surface": "#303038",
+            "on-secondary": "#500a6c",
+            "surface-tint": "#4ae183",
+            "secondary-fixed": "#f8d8ff",
+            "on-tertiary": "#690001",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#005228",
+            "tertiary": "#ffbfb5",
+            "surface-container-highest": "#34343c",
+            "primary-fixed": "#6bfe9c",
+            "outline-variant": "#3d4a3e",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdad5",
+            "primary-container": "#2ecc71",
+            "secondary-container": "#6b2c87",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#410000",
+            "on-background": "#e4e1ec",
+            "on-secondary-container": "#e49eff",
+            "outline": "#869486",
+            "primary": "#54e98a",
+            "surface-variant": "#34343c",
+            "on-surface-variant": "#bbcbbb",
+            "on-primary-container": "#005027",
+            "on-error-container": "#ffdad6",
+            "secondary": "#ebb2ff",
+            "on-tertiary-fixed-variant": "#8e130c",
+            "on-primary-fixed": "#00210c",
+            "tertiary-container": "#ff9687",
+            "on-secondary-fixed-variant": "#692984",
+            "secondary-fixed-dim": "#ebb2ff",
+            "surface-bright": "#393840",
+            "background": "#13131a",
+            "surface-container-lowest": "#0e0e15"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-2xl": "3rem",
+            "content-reading-max": "680px",
+            "space-lg": "1.5rem",
+            "space-4xl": "6rem",
+            "space-3xl": "4rem",
+            "gutter-tablet": "1.5rem",
+            "content-catalog-max": "1280px",
+            "gutter-desktop": "2rem",
+            "space-xs": "0.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.75rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem"
+          },
+          fontFamily: {
+            "title-editorial": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "code-badge": ["Space Mono"],
+            "body-ui-sm": ["Inter"],
+            "body-ui": ["Inter"],
+            "body-reader-excerpt": ["Newsreader"],
+            "code-meta": ["Space Mono"],
+            "display-hero": ["Playfair Display"],
+            "label-ui": ["Inter"],
+            "body-reader": ["Newsreader"],
+            "headline-sm": ["Playfair Display"]
+          },
+          fontSize: {
+            "title-editorial": ["19px", { lineHeight: "26px", fontWeight: "600" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "0em", fontWeight: "700" }],
+            "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-md": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+            "code-badge": ["11px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }],
+            "body-ui-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-ui": ["15px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-reader-excerpt": ["16px", { lineHeight: "28px", fontWeight: "400" }],
+            "code-meta": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "400" }],
+            "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-ui": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-reader": ["18px", { lineHeight: "32px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "headline-sm": ["22px", { lineHeight: "30px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f8f7f3] text-[#111118] font-body-ui text-body-ui antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- STICKY 60PX LIGHT NAVIGATION BAR -->
+  <header class="sticky top-0 w-full z-50 h-[60px] bg-white border-b border-[#e5e4dc]">
+    <div class="h-full max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <a class="flex items-center gap-2" data-path="home" href="#">
+          <span class="material-symbols-outlined text-[#2ecc71] text-[24px]">local_library</span>
+          <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-[#2ecc71] via-[#9b59b6] to-[#ebb2ff] bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center h-full gap-7">
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="home" href="#">Home</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center gap-1.5 border-b-2 border-transparent" data-path="banned-books" href="#">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c0392b]"></span>
+          <span>Banned Books</span>
+        </a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="library" href="#">Library</a>
+        <a aria-current="page" class="font-label-ui text-label-ui uppercase tracking-wider text-[#111118] font-semibold h-full inline-flex items-center border-b-2 border-[#2ecc71]" data-path="papers" href="#">Papers</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="micro-learning" href="#">Micro-Learning</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="contribute" href="#">Contribute</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <button class="font-code-badge text-code-badge px-3.5 py-2 rounded bg-white text-[#111118] hover:border-[#2ecc71] hover:text-[#1e7e48] border border-[#d4d4d8] transition-colors uppercase tracking-wider inline-flex items-center gap-1.5" type="button">
+          <span class="material-symbols-outlined text-[#1e7e48] text-[15px]">account_balance_wallet</span>
+          <span>Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full bg-[#f8f7f3]">
+    <!-- BREADCRUMB -->
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-6 pb-2">
+      <nav aria-label="Breadcrumb" class="font-code-meta text-[12px] text-[#71717a] flex items-center gap-2">
+        <a href="#" class="text-[#1e7e48] hover:text-[#111118] transition-colors">Papers</a>
+        <span>/</span>
+        <span class="text-[#111118] font-bold">1706.03762</span>
+      </nav>
+    </div>
+
+    <!-- HERO (READING WIDTH ~680PX, NO WALLET HERO CTA) -->
+    <section class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-6 pb-10 border-b border-[#e5e4dc]">
+      <div class="max-w-[680px]">
+        <p class="font-code-meta text-[12px] text-[#1e7e48] font-bold tracking-wide mb-3">
+          arXiv 1706.03762 · 2017 · cs.CL · On-chain
+        </p>
+        <h1 class="font-headline-lg text-[40px] leading-[1.18] font-bold text-[#111118] tracking-tight mb-4 text-balance">
+          Attention Is All You Need
+        </h1>
+        <p class="font-body-ui text-[15px] leading-[1.55] text-[#52525b] mb-6">
+          Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
+        </p>
+        <p class="font-body-reader text-[18px] leading-[1.72] text-[#1f1f26] mb-6 text-pretty">
+          The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded bg-white border border-[#e2e1dc] font-body-ui-sm text-[12px] text-[#52525b]">Transformers</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-[#e2e1dc] font-body-ui-sm text-[12px] text-[#52525b]">Self-Attention</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-[#e2e1dc] font-body-ui-sm text-[12px] text-[#52525b]">Sequence Transduction</span>
+            <span class="px-2.5 py-1 rounded bg-white border border-[#e2e1dc] font-body-ui-sm text-[12px] text-[#52525b]">Encoder-Decoder</span>
+          </div>
+          <a href="#" class="font-code-meta text-[12px] text-[#1e7e48] hover:text-[#111118] inline-flex items-center gap-1.5 transition-colors">
+            <span>View on Flow</span>
+            <span class="text-[#52525b]">0x544c…301a</span>
+            <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PRIMARY PANE: CITATION GRAPH (ABOVE ARTICLE BODY) -->
+    <!-- ============================================================ -->
+    <section class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-10 border-b border-[#e5e4dc]">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="font-headline-md text-[26px] font-bold text-[#111118]">Citation graph</h2>
+          <span class="px-2.5 py-1 rounded bg-white border border-[#e2e1dc] font-code-meta text-[12px] text-[#111118] font-bold tabular-nums">Cites 12</span>
+          <span class="px-2.5 py-1 rounded bg-[#e8f8ef] border border-[#2ecc71]/40 font-code-meta text-[12px] text-[#1e7e48] font-bold tabular-nums">Cited by 4</span>
+        </div>
+        <span class="font-code-meta text-[12px] text-[#71717a]">Verified on Flow · AlexPapersGraph</span>
+      </div>
+
+      <!-- TWO EQUAL COLUMNS: CITES (LEFT) & CITED BY (RIGHT) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start mb-8">
+        <!-- LEFT COLUMN: CITES -->
+        <div class="bg-white border border-[#e2e1dc] rounded-lg overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#e5e4dc] bg-[#fcfbf8] flex items-center justify-between">
+            <span class="font-label-ui text-[12px] uppercase tracking-wider font-bold text-[#111118]">Cites</span>
+            <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums">Showing 6 of 12</span>
+          </div>
+          <div class="divide-y divide-[#f0efe9]">
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Neural Machine Translation by Jointly Learning to Align and Translate
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Dzmitry Bahdanau · 2014</span>
+                <span class="font-code-meta text-[#1e7e48]">1409.0473</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Sequence to Sequence Learning with Neural Networks
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Ilya Sutskever · 2014</span>
+                <span class="font-code-meta text-[#1e7e48]">1409.3215</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Effective Approaches to Attention-based Neural Machine Translation
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Minh-Thang Luong · 2015</span>
+                <span class="font-code-meta text-[#1e7e48]">1508.04025</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Deep Residual Learning for Image Recognition
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Kaiming He · 2015</span>
+                <span class="font-code-meta text-[#1e7e48]">1512.03385</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Layer Normalization
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Jimmy Lei Ba · 2016</span>
+                <span class="font-code-meta text-[#1e7e48]">1607.06450</span>
+              </div>
+            </a>
+
+            <!-- MUTED ROW: NOT IN ARCHIVE YET -->
+            <div class="px-5 py-3.5 bg-[#fcfbf8] text-[#71717a]">
+              <div class="font-body-ui text-[14px] italic text-[#71717a] mb-1">
+                Not in archive yet
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#71717a]">External reference</span>
+                <span class="font-code-meta text-[#71717a]">1608.05859</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CITED BY -->
+        <div class="bg-white border border-[#e2e1dc] rounded-lg overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#e5e4dc] bg-[#fcfbf8] flex items-center justify-between">
+            <span class="font-label-ui text-[12px] uppercase tracking-wider font-bold text-[#111118]">Cited by</span>
+            <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums">4 of 4</span>
+          </div>
+          <div class="divide-y divide-[#f0efe9]">
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                BERT: Pre-training of Deep Bidirectional Transformers
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Jacob Devlin · 2018</span>
+                <span class="font-code-meta text-[#1e7e48]">1810.04805</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                XLNet: Generalized Autoregressive Pretraining for Language Understanding
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Zhilin Yang · 2019</span>
+                <span class="font-code-meta text-[#1e7e48]">1906.08237</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                Language Models are Few-Shot Learners
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Tom B. Brown · 2020</span>
+                <span class="font-code-meta text-[#1e7e48]">2005.14165</span>
+              </div>
+            </a>
+
+            <a href="#" class="block px-5 py-3.5 hover:bg-[#f8f7f3] transition-colors group">
+              <div class="font-headline-sm text-[16px] leading-[1.35] font-semibold text-[#111118] group-hover:text-[#1e7e48] transition-colors mb-1">
+                An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body-ui-sm text-[#52525b]">Alexey Dosovitskiy · 2020</span>
+                <span class="font-code-meta text-[#1e7e48]">2010.11929</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMPLE LINEAGE UNDER THE COLUMNS (SOURCES LEFT -> CURRENT CENTER -> DESCENDANTS RIGHT) -->
+      <div class="bg-white border border-[#e2e1dc] rounded-lg p-6">
+        <div class="flex items-center justify-between mb-5">
+          <span class="font-label-ui text-[12px] uppercase tracking-wider font-bold text-[#111118]">Citation lineage</span>
+          <a href="#" class="font-code-meta text-[12px] text-[#1e7e48] hover:text-[#111118] font-bold transition-colors">Show all</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
+          <!-- SOURCES (LEFT) -->
+          <div class="space-y-2">
+            <div class="font-code-meta text-[11px] uppercase tracking-wider text-[#71717a] mb-2">Sources</div>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Align and Translate · <span class="font-code-meta text-[11px] text-[#52525b]">1409.0473</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Seq2Seq Learning · <span class="font-code-meta text-[11px] text-[#52525b]">1409.3215</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Luong Attention · <span class="font-code-meta text-[11px] text-[#52525b]">1508.04025</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Deep Residual Learning · <span class="font-code-meta text-[11px] text-[#52525b]">1512.03385</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Layer Normalization · <span class="font-code-meta text-[11px] text-[#52525b]">1607.06450</span>
+            </a>
+          </div>
+
+          <!-- CURRENT PAPER (CENTER WITH EMERALD OUTLINE) -->
+          <div class="flex flex-col items-center justify-center px-2">
+            <div class="px-5 py-4 rounded-lg bg-white border-2 border-[#2ecc71] text-center max-w-[260px]">
+              <div class="font-code-meta text-[11px] text-[#1e7e48] font-bold uppercase tracking-wider mb-1">1706.03762</div>
+              <div class="font-headline-sm text-[17px] leading-[1.3] font-bold text-[#111118]">Attention Is All You Need</div>
+              <div class="font-body-ui-sm text-[12px] text-[#52525b] mt-1">Vaswani et al. · 2017</div>
+            </div>
+          </div>
+
+          <!-- DESCENDANTS (RIGHT) -->
+          <div class="space-y-2">
+            <div class="font-code-meta text-[11px] uppercase tracking-wider text-[#71717a] mb-2">Descendants</div>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              BERT · <span class="font-code-meta text-[11px] text-[#52525b]">1810.04805</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              XLNet · <span class="font-code-meta text-[11px] text-[#52525b]">1906.08237</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Few-Shot Learners (GPT-3) · <span class="font-code-meta text-[11px] text-[#52525b]">2005.14165</span>
+            </a>
+            <a href="#" class="block px-3.5 py-2 rounded border border-[#e2e1dc] hover:border-[#2ecc71] bg-[#f8f7f3] text-[13px] font-medium text-[#111118] transition-colors">
+              Vision Transformer (ViT) · <span class="font-code-meta text-[11px] text-[#52525b]">2010.11929</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CONTENTS & IN-PAGE ARTICLE BODY -->
+    <!-- ============================================================ -->
+    <section class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-12 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10 items-start">
+        <!-- CONTENTS SECTION LIST -->
+        <aside class="lg:sticky lg:top-[84px] space-y-3">
+          <h2 class="font-label-ui text-[12px] uppercase tracking-wider font-bold text-[#111118]">Contents</h2>
+          <nav class="space-y-1.5 font-body-ui-sm text-[14px]">
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">1 Introduction</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">2 Background</a>
+            <a href="#section-3" class="block py-1 pl-2.5 border-l-2 border-[#2ecc71] text-[#111118] font-semibold">3 Model Architecture</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">4 Why Self-Attention</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">5 Training</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">6 Results</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118]">7 Conclusion</a>
+          </nav>
+        </aside>
+
+        <!-- NEWSREADER ARTICLE BODY (~680PX READING COLUMN) -->
+        <article id="section-3" class="max-w-[680px] space-y-6">
+          <div class="border-b border-[#e5e4dc] pb-3">
+            <h2 class="font-headline-md text-[28px] font-bold text-[#111118]">3 Model Architecture</h2>
+          </div>
+
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            Most competitive neural sequence transduction models have an encoder-decoder structure. Here, the encoder maps an input sequence of symbol representations (x₁, …, xₙ) to a sequence of continuous representations z = (z₁, …, zₙ). Given z, the decoder then generates an output sequence (y₁, …, yₘ) of symbols one element at a time. At each step the model is auto-regressive, consuming the previously generated symbols as additional input when generating the next.
+          </p>
+
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder.
+          </p>
+
+          <h3 class="font-headline-sm text-[21px] font-bold text-[#111118] pt-2">3.1 Encoder and Decoder Stacks</h3>
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection around each of the two sub-layers, followed by layer normalization. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension d_model = 512.
+          </p>
+
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.
+          </p>
+
+          <h3 class="font-headline-sm text-[21px] font-bold text-[#111118] pt-2">3.2 Attention</h3>
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
+          </p>
+
+          <p class="font-body-reader text-[18px] leading-[1.78] text-[#1f1f26] text-pretty">
+            We compute the dot products of the query with all keys, divide each by √dₖ, and apply a softmax function to obtain the weights on the values. Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK ALEXANDRIA FOOTER (MATCHING CATALOG) -->
+  <footer class="w-full bg-surface-dim">
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-space-3xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-2xl pb-space-2xl">
+        <div class="md:col-span-2 space-y-space-md">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[24px]">local_library</span>
+            <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-primary via-secondary to-tertiary-container bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+          </div>
+          <p class="font-body-reader-excerpt text-body-reader-excerpt text-on-surface-variant max-w-sm italic">
+            Knowledge belongs to everyone, forever.
+          </p>
+          <div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded bg-surface-container-lowest">
+            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+            <span class="font-code-badge text-code-badge uppercase text-primary tracking-wider">Built on Flow blockchain</span>
+            <span class="font-code-meta text-code-meta text-on-surface-variant">• Mainnet Verifiable</span>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Archive Access</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Universal Catalog</li>
+            <li class="text-primary font-semibold transition-colors cursor-pointer">Papers</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Censorship Chronicle</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Jurisdiction Map</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Permanent Node Registry</li>
+          </ul>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Preservation &amp; Protocol</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Deposit Manuscript</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">IPFS &amp; Arweave Mirrored</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Cadence Smart Contracts</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Tribunal Filings Log</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md">
+        <div class="font-code-meta text-code-meta text-on-surface-variant">© 2024 Alexandria Protocol. Immutable Cultural Commons.</div>
+        <div class="flex items-center gap-space-lg font-code-meta text-code-meta text-on-surface-variant">
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Zero Censorship</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Decentralized Storage</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Flow Epoch #842</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Alexandria Library — Scientific Papers Catalog (Mobile)</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#13131a",
+            "primary-fixed-dim": "#4ae183",
+            "on-surface": "#e4e1ec",
+            "surface-container-low": "#1b1b22",
+            "on-primary": "#003919",
+            "surface": "#13131a",
+            "on-tertiary-container": "#8b110a",
+            "surface-container-high": "#2a2931",
+            "inverse-primary": "#006d37",
+            "on-secondary-fixed": "#320047",
+            "inverse-surface": "#e4e1ec",
+            "on-error": "#690005",
+            "surface-container": "#1f1f26",
+            "inverse-on-surface": "#303038",
+            "on-secondary": "#500a6c",
+            "surface-tint": "#4ae183",
+            "secondary-fixed": "#f8d8ff",
+            "on-tertiary": "#690001",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#005228",
+            "tertiary": "#ffbfb5",
+            "surface-container-highest": "#34343c",
+            "primary-fixed": "#6bfe9c",
+            "outline-variant": "#3d4a3e",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdad5",
+            "primary-container": "#2ecc71",
+            "secondary-container": "#6b2c87",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#410000",
+            "on-background": "#e4e1ec",
+            "on-secondary-container": "#e49eff",
+            "outline": "#869486",
+            "primary": "#54e98a",
+            "surface-variant": "#34343c",
+            "on-surface-variant": "#bbcbbb",
+            "on-primary-container": "#005027",
+            "on-error-container": "#ffdad6",
+            "secondary": "#ebb2ff",
+            "on-tertiary-fixed-variant": "#8e130c",
+            "on-primary-fixed": "#00210c",
+            "tertiary-container": "#ff9687",
+            "on-secondary-fixed-variant": "#692984",
+            "secondary-fixed-dim": "#ebb2ff",
+            "surface-bright": "#393840",
+            "background": "#13131a",
+            "surface-container-lowest": "#0e0e15"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-2xl": "3rem",
+            "content-reading-max": "680px",
+            "space-lg": "1.5rem",
+            "space-4xl": "6rem",
+            "space-3xl": "4rem",
+            "gutter-tablet": "1.5rem",
+            "content-catalog-max": "1280px",
+            "gutter-desktop": "2rem",
+            "space-xs": "0.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.75rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem"
+          },
+          fontFamily: {
+            "title-editorial": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "code-badge": ["Space Mono"],
+            "body-ui-sm": ["Inter"],
+            "body-ui": ["Inter"],
+            "body-reader-excerpt": ["Newsreader"],
+            "code-meta": ["Space Mono"],
+            "display-hero": ["Playfair Display"],
+            "label-ui": ["Inter"],
+            "body-reader": ["Newsreader"],
+            "headline-sm": ["Playfair Display"]
+          },
+          fontSize: {
+            "title-editorial": ["19px", { lineHeight: "26px", fontWeight: "600" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "0em", fontWeight: "700" }],
+            "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-md": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+            "code-badge": ["11px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }],
+            "body-ui-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-ui": ["15px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-reader-excerpt": ["16px", { lineHeight: "28px", fontWeight: "400" }],
+            "code-meta": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "400" }],
+            "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-ui": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-reader": ["18px", { lineHeight: "32px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "headline-sm": ["22px", { lineHeight: "30px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f8f7f3] text-[#111118] font-body-ui text-body-ui antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- STICKY 60PX MOBILE NAV: ALEXANDRIA + HAMBURGER ONLY -->
+  <header class="sticky top-0 w-full z-50 h-[60px] bg-white border-b border-[#e5e4dc]">
+    <div class="h-full px-4 flex items-center justify-between">
+      <a class="flex items-center gap-2 min-h-[44px]" data-path="home" href="#">
+        <span class="material-symbols-outlined text-[#2ecc71] text-[24px]">local_library</span>
+        <span class="font-[&#39;Share_Tech_Mono&#39;] text-[20px] tracking-wider font-bold bg-gradient-to-r from-[#2ecc71] via-[#9b59b6] to-[#ebb2ff] bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+      </a>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded border border-[#e2e1dc] bg-white text-[#111118] hover:border-[#2ecc71] transition-colors">
+        <span class="material-symbols-outlined text-[22px]" id="menu-icon">menu</span>
+      </button>
+    </div>
+
+    <!-- COLLAPSIBLE MOBILE DRAWER (PAPERS ACTIVE) -->
+    <nav id="mobile-drawer" class="hidden bg-white border-b border-[#e5e4dc] px-4 py-3 space-y-1">
+      <a href="#" class="min-h-[44px] px-3 rounded flex items-center font-label-ui text-[13px] uppercase tracking-wider text-[#52525b] hover:text-[#111118]">Home</a>
+      <a href="#" class="min-h-[44px] px-3 rounded flex items-center gap-2 font-label-ui text-[13px] uppercase tracking-wider text-[#52525b] hover:text-[#111118]">
+        <span class="w-2 h-2 rounded-full bg-[#c0392b]"></span>
+        <span>Banned Books</span>
+      </a>
+      <a href="#" class="min-h-[44px] px-3 rounded flex items-center font-label-ui text-[13px] uppercase tracking-wider text-[#52525b] hover:text-[#111118]">Library</a>
+      <a href="#" aria-current="page" class="min-h-[44px] px-3 rounded flex items-center justify-between font-label-ui text-[13px] uppercase tracking-wider text-[#111118] font-bold bg-[#f8f7f3] border-l-2 border-[#2ecc71]">
+        <span>Papers</span>
+        <span class="font-code-meta text-[11px] text-[#1e7e48] font-bold">CURRENT</span>
+      </a>
+      <a href="#" class="min-h-[44px] px-3 rounded flex items-center font-label-ui text-[13px] uppercase tracking-wider text-[#52525b] hover:text-[#111118]">Micro-Learning</a>
+      <a href="#" class="min-h-[44px] px-3 rounded flex items-center font-label-ui text-[13px] uppercase tracking-wider text-[#52525b] hover:text-[#111118]">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full bg-[#f8f7f3]">
+    <!-- PAGE HEADER -->
+    <section class="w-full border-b border-[#e5e4dc] bg-[#f8f7f3] px-4 pt-7 pb-6">
+      <p class="font-code-meta text-[10px] uppercase tracking-[0.04em] text-[#1e7e48] font-bold mb-2 whitespace-nowrap">
+        ON-CHAIN · ALEXANDRIAV3_1 · 0x544cb99cda05301a
+      </p>
+      <h1 class="font-headline-lg-mobile text-[32px] leading-[1.15] font-bold text-[#111118] tracking-tight mb-2">
+        Scientific papers
+      </h1>
+      <p class="font-body-ui text-[15px] leading-[1.5] text-[#52525b] text-pretty">
+        Permanent arXiv corpus. Free to read. Citations verified on Flow.
+      </p>
+    </section>
+
+    <!-- TOOLBAR: FULL-WIDTH SEARCH + HORIZONTALLY SCROLLING CHIPS + COUNT -->
+    <section class="px-4 pt-5 pb-4 space-y-3">
+      <!-- Full-width Search Input (44px tap) -->
+      <div class="w-full min-h-[44px] bg-white border border-[#e2e1dc] focus-within:border-[#2ecc71] rounded px-3 flex items-center gap-2 transition-colors">
+        <span class="material-symbols-outlined text-[#71717a] text-[20px]">search</span>
+        <input id="paper-search" type="text" placeholder="Search title, author, or arXiv id..." class="w-full min-h-[44px] bg-transparent outline-none font-body-ui text-[14px] text-[#111118] placeholder-[#71717a]">
+      </div>
+
+      <!-- Horizontally Scrolling Category Chips (44px taps) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" id="category-chips">
+        <button data-cat="All" class="cat-chip active shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] font-bold bg-[#2ecc71] text-[#003919] border border-[#2ecc71] transition-colors" type="button">All</button>
+        <button data-cat="cs.AI" class="cat-chip shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] bg-white text-[#3f3f46] border border-[#e2e1dc] hover:border-[#2ecc71] transition-colors" type="button">cs.AI</button>
+        <button data-cat="cs.CE" class="cat-chip shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] bg-white text-[#3f3f46] border border-[#e2e1dc] hover:border-[#2ecc71] transition-colors" type="button">cs.CE</button>
+        <button data-cat="q-fin" class="cat-chip shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] bg-white text-[#3f3f46] border border-[#e2e1dc] hover:border-[#2ecc71] transition-colors" type="button">q-fin</button>
+        <button data-cat="astro-ph" class="cat-chip shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] bg-white text-[#3f3f46] border border-[#e2e1dc] hover:border-[#2ecc71] transition-colors" type="button">astro-ph</button>
+        <button data-cat="math" class="cat-chip shrink-0 min-h-[44px] px-4 rounded font-code-meta text-[12px] bg-white text-[#3f3f46] border border-[#e2e1dc] hover:border-[#2ecc71] transition-colors" type="button">math</button>
+      </div>
+
+      <!-- Count Row -->
+      <div class="flex items-center justify-between pt-1">
+        <span class="font-code-meta text-[11px] uppercase tracking-wider text-[#71717a]">Route: /papers</span>
+        <span class="font-code-meta text-[13px] text-[#52525b] tabular-nums" id="paper-count">12 papers</span>
+      </div>
+    </section>
+
+    <!-- SINGLE-COLUMN PAPER CARDS -->
+    <section class="px-4 pb-12">
+      <div class="grid grid-cols-1 gap-4" id="papers-grid">
+
+        <!-- PAPER 1 -->
+        <article data-category="cs.AI" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1706.03762</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.AI</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Attention Is All You Need
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit · 2017
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Transformers</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Self-Attention</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Sequence Modeling</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 42 · Cited by 8</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 2 -->
+        <article data-category="cs.AI" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1512.03385</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.AI</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Deep Residual Learning for Image Recognition
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun · 2015
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">ResNet</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Computer Vision</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Skip Connections</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 54 · Cited by 19</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 3 -->
+        <article data-category="cs.AI" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">2005.14165</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.AI</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Language Models are Few-Shot Learners
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah · 2020
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            Scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">In-Context Learning</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Scaling Laws</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Few-Shot</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 68 · Cited by 14</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 4 -->
+        <article data-category="cs.AI" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1810.04805</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.AI</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            BERT: Pre-training of Deep Bidirectional Transformers
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova · 2018
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            We introduce a new language representation model called BERT, designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Pre-training</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Masked LM</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Bidirectional</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 47 · Cited by 11</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 5 -->
+        <article data-category="cs.CE" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">2103.00020</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.CE</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Learning Transferable Visual Models From Natural Language Supervision
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh · 2021
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            State-of-the-art computer vision systems are trained to predict a fixed set of predetermined object categories. We demonstrate that learning directly from raw text about images is a promising alternative.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">CLIP</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Multimodal</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Zero-Shot</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 61 · Cited by 9</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 6 -->
+        <article data-category="cs.CE" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1409.0473</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">cs.CE</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Neural Machine Translation by Jointly Learning to Align and Translate
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio · 2014
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            Neural machine translation is a recently proposed approach to machine translation. We conjecture that the use of a fixed-length vector is a bottleneck and extend this by allowing a model to search.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Alignment</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Seq2Seq</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Translation</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 31 · Cited by 12</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 7 -->
+        <article data-category="q-fin" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1904.04232</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">q-fin</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Deep Hedging
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Hans Buehler, Lukas Gonon, Josef Teichmann, Ben Wood · 2019
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            We present a framework for hedging a portfolio of derivatives in the presence of market frictions such as transaction costs, market impact, liquidity constraints and risk limits using modern deep reinforcement learning.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Derivatives</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Market Frictions</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Stochastic Control</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 38 · Cited by 6</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 8 -->
+        <article data-category="q-fin" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1602.07360</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">q-fin</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Optimal Execution with Limit and Market Orders
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Álvaro Cartea, Sebastian Jaimungal · 2015
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            We study how an investor liquidates a large position using both market and limit orders in an order-driven market while controlling inventory risk and adverse selection.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Order Book</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Liquidity</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Microstructure</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 29 · Cited by 5</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 9 -->
+        <article data-category="astro-ph" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1602.03837</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">astro-ph</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Observation of Gravitational Waves from a Binary Black Hole Merger
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            LIGO Scientific Collaboration, Virgo Collaboration · 2016
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            On September 14, 2015 at 09:50:45 UTC the two detectors of the Laser Interferometer Gravitational-Wave Observatory simultaneously observed a transient gravitational-wave signal.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Gravitational Waves</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">LIGO</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">General Relativity</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 95 · Cited by 24</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 10 -->
+        <article data-category="astro-ph" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1906.01738</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">astro-ph</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            First M87 Event Horizon Telescope Results: Shadow of the Supermassive Black Hole
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            The Event Horizon Telescope Collaboration · 2019
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            We present horizon-scale 1.3 mm VLBI observations of the supermassive black hole candidate at the center of the giant elliptical galaxy M87, revealing an asymmetric bright emission ring.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">VLBI</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Black Hole</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">M87*</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 82 · Cited by 17</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 11 -->
+        <article data-category="math" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">0211159</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">math</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            The Entropy Formula for the Ricci Flow and its Geometric Applications
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Grisha Perelman · 2002
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            We present a monotonic expression for the Ricci flow, valid in all dimensions and without curvature assumptions, and give a proof of the no local collapsing theorem.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Ricci Flow</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Poincaré Conjecture</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Geometry</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 44 · Cited by 15</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PAPER 12 -->
+        <article data-category="math" class="paper-card bg-white border border-[#e2e1dc] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-code-meta text-[12px] font-bold text-[#1e7e48] tracking-wide">1301.3781</span>
+            <span class="font-code-meta text-[11px] text-[#52525b] bg-[#f8f7f3] border border-[#e5e4dc] px-2 py-0.5 rounded">math</span>
+          </div>
+          <h2 class="font-headline-sm text-[20px] leading-[1.3] font-bold text-[#111118] text-balance">
+            Bounded Gaps Between Primes
+          </h2>
+          <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+            Yitang Zhang · 2013
+          </p>
+          <p class="font-body-ui text-[14px] leading-[1.55] text-[#3f3f46] line-clamp-2">
+            It is proved that the limit inferior of the difference between consecutive primes is finite, establishing an explicit upper bound on infinitely many prime pairs.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Number Theory</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Prime Gaps</span>
+            <span class="px-2 py-0.5 rounded bg-[#f8f7f3] border border-[#e5e4dc] font-body-ui-sm text-[11px] text-[#52525b]">Sieve Methods</span>
+          </div>
+          <div class="pt-2 border-t border-[#f0efe9] flex items-center justify-between font-code-meta text-[12px] text-[#52525b] tabular-nums">
+            <span>Cites 36 · Cited by 11</span>
+            <a href="#" class="min-h-[44px] px-2 inline-flex items-center gap-1 text-[#1e7e48] font-bold">
+              <span>Read</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- LOAD MORE (44px TAP) -->
+      <div class="mt-6">
+        <button id="load-more-btn" type="button" class="w-full min-h-[44px] px-6 rounded bg-white border border-[#d4d4d8] hover:border-[#2ecc71] text-[#111118] font-body-ui text-[14px] font-semibold transition-colors">
+          Load more
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK ALEXANDRIA FOOTER (STACKED FOR MOBILE) -->
+  <footer class="w-full bg-surface-dim">
+    <div class="px-4 py-10 space-y-8">
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[24px]">local_library</span>
+          <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-primary via-secondary to-tertiary-container bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+        </div>
+        <p class="font-body-reader-excerpt text-body-reader-excerpt text-on-surface-variant italic">
+          Knowledge belongs to everyone, forever.
+        </p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-lowest">
+          <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+          <span class="font-code-badge text-code-badge uppercase text-primary tracking-wider">Built on Flow blockchain</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Archive Access</span>
+        <ul class="space-y-1 font-body-ui-sm text-body-ui-sm">
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Universal Catalog</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-primary font-semibold">Papers</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Censorship Chronicle</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Jurisdiction Map</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Permanent Node Registry</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Preservation &amp; Protocol</span>
+        <ul class="space-y-1 font-body-ui-sm text-body-ui-sm">
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Deposit Manuscript</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">IPFS &amp; Arweave Mirrored</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Cadence Smart Contracts</a></li>
+          <li><a href="#" class="min-h-[44px] flex items-center text-on-surface-variant hover:text-on-surface">Tribunal Filings Log</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-6 border-t border-surface-container space-y-2 font-code-meta text-code-meta text-on-surface-variant">
+        <div>© 2024 Alexandria Protocol. Immutable Cultural Commons.</div>
+        <div>Zero Censorship · Decentralized Storage · Flow Epoch #842</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE FILTERING & MOBILE DRAWER SCRIPT -->
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuIcon = document.getElementById('menu-icon');
+      const drawer = document.getElementById('mobile-drawer');
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+      }
+
+      const searchInput = document.getElementById('paper-search');
+      const chips = document.querySelectorAll('.cat-chip');
+      const cards = document.querySelectorAll('.paper-card');
+      const countEl = document.getElementById('paper-count');
+      let activeCat = 'All';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const catMatch = activeCat === 'All' || cat === activeCat;
+          const queryMatch = !query || text.includes(query);
+
+          if (catMatch && queryMatch) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countEl.textContent = visible === 1 ? '1 paper' : visible + ' papers';
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCat = chip.getAttribute('data-cat');
+          chips.forEach((c) => {
+            c.classList.remove('bg-[#2ecc71]', 'text-[#003919]', 'font-bold', 'border-[#2ecc71]');
+            c.classList.add('bg-white', 'text-[#3f3f46]', 'border-[#e2e1dc]');
+          });
+          chip.classList.remove('bg-white', 'text-[#3f3f46]', 'border-[#e2e1dc]');
+          chip.classList.add('bg-[#2ecc71]', 'text-[#003919]', 'font-bold', 'border-[#2ecc71]');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

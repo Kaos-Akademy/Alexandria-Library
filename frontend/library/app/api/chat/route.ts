@@ -18,6 +18,7 @@ import {
   fetchBookExcerpt,
   fetchChapterTitles,
 } from '@/flow/actions'
+import { fetchPaperSummaryForLibrarian } from '@/flow/paperActions'
 
 export const maxDuration = 30
 
@@ -281,6 +282,34 @@ const getBookExcerptTool = tool({
   },
 })
 
+const getPaperDocumentTool = tool({
+  description:
+    'Query Alexandria V3.1 on-chain for a scientific paper (arXiv id) on Flow mainnet account 0x544cb99cda05301a. Returns title, authors, abstract, excerpt, keywords, and citation summaries (cites / cited-by). Use when the user asks about arXiv papers, scientific literature, citations, or the papers corpus.',
+  inputSchema: z.object({
+    paperId: z
+      .string()
+      .describe('Paper document id / arXiv id (e.g. 1706.03762)'),
+  }),
+  execute: async ({ paperId }) => {
+    console.log('[Chat] getPaperDocument tool called:', paperId)
+    try {
+      const result = await fetchPaperSummaryForLibrarian(paperId.trim())
+      if (!result) {
+        return {
+          success: false,
+          error: 'Paper not found in Alexandria V3.1 archive',
+          paper: null,
+        }
+      }
+      return { success: true, paper: result }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      console.error('[Chat] getPaperDocument failed:', msg)
+      return { success: false, error: msg, paper: null }
+    }
+  },
+})
+
 const getGenresTool = tool({
   description:
     'Query the Alexandria Library on-chain for all genres. Use when the user asks what genres exist, what categories, or to list genres.',
@@ -449,6 +478,7 @@ ${identityBlock}${memoryBlock}`
       getGenres: getGenresTool,
       getChapterTitles: getChapterTitlesTool,
       getBookExcerpt: getBookExcerptTool,
+      getPaperDocument: getPaperDocumentTool,
     },
       stopWhen: stepCountIs(5),
     })

@@ -1,9 +1,7 @@
-// Returns the citation graph for a document ID.
-// cites:   IDs this paper cites (outbound)
-// citedBy: IDs that cite this paper (inbound)
-// depth:   BFS forward traversal — each element is one hop level
+import { ALEXANDRIA_V3_1_ADDRESS } from '@/lib/alexandriaV3_1'
+
 export const getCitationGraph = () => `
-import AlexandriaV2 from 0xfed1adffd14ea9d0
+import AlexandriaV2 from ${ALEXANDRIA_V3_1_ADDRESS}
 
 access(all) struct CitationGraph {
     access(all) let id: String

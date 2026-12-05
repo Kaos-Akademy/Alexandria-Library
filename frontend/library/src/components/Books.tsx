@@ -154,13 +154,22 @@ export default function Books() {
           <p className="text-sm text-gray-600">
             Browse the full on-chain collection by genre, author, or title.
           </p>
-          <Link
-            href="/banned-books"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800 hover:text-amber-900 underline shrink-0"
-          >
-            Banned books collection
-            <span aria-hidden>→</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <Link
+              href="/papers"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-800 hover:text-emerald-900 underline"
+            >
+              Scientific papers
+              <span aria-hidden>→</span>
+            </Link>
+            <Link
+              href="/banned-books"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-800 hover:text-amber-900 underline"
+            >
+              Banned books collection
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4">

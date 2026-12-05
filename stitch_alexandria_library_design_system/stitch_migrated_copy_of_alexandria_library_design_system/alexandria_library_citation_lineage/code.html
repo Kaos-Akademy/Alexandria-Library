@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Alexandria Library — Citation Lineage</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#13131a",
+            "primary-fixed-dim": "#4ae183",
+            "on-surface": "#e4e1ec",
+            "surface-container-low": "#1b1b22",
+            "on-primary": "#003919",
+            "surface": "#13131a",
+            "on-tertiary-container": "#8b110a",
+            "surface-container-high": "#2a2931",
+            "inverse-primary": "#006d37",
+            "on-secondary-fixed": "#320047",
+            "inverse-surface": "#e4e1ec",
+            "on-error": "#690005",
+            "surface-container": "#1f1f26",
+            "inverse-on-surface": "#303038",
+            "on-secondary": "#500a6c",
+            "surface-tint": "#4ae183",
+            "secondary-fixed": "#f8d8ff",
+            "on-tertiary": "#690001",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#005228",
+            "tertiary": "#ffbfb5",
+            "surface-container-highest": "#34343c",
+            "primary-fixed": "#6bfe9c",
+            "outline-variant": "#3d4a3e",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdad5",
+            "primary-container": "#2ecc71",
+            "secondary-container": "#6b2c87",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#410000",
+            "on-background": "#e4e1ec",
+            "on-secondary-container": "#e49eff",
+            "outline": "#869486",
+            "primary": "#54e98a",
+            "surface-variant": "#34343c",
+            "on-surface-variant": "#bbcbbb",
+            "on-primary-container": "#005027",
+            "on-error-container": "#ffdad6",
+            "secondary": "#ebb2ff",
+            "on-tertiary-fixed-variant": "#8e130c",
+            "on-primary-fixed": "#00210c",
+            "tertiary-container": "#ff9687",
+            "on-secondary-fixed-variant": "#692984",
+            "secondary-fixed-dim": "#ebb2ff",
+            "surface-bright": "#393840",
+            "background": "#13131a",
+            "surface-container-lowest": "#0e0e15"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-2xl": "3rem",
+            "content-reading-max": "680px",
+            "space-lg": "1.5rem",
+            "space-4xl": "6rem",
+            "space-3xl": "4rem",
+            "gutter-tablet": "1.5rem",
+            "content-catalog-max": "1280px",
+            "gutter-desktop": "2rem",
+            "space-xs": "0.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.75rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem"
+          },
+          fontFamily: {
+            "title-editorial": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "code-badge": ["Space Mono"],
+            "body-ui-sm": ["Inter"],
+            "body-ui": ["Inter"],
+            "body-reader-excerpt": ["Newsreader"],
+            "code-meta": ["Space Mono"],
+            "display-hero": ["Playfair Display"],
+            "label-ui": ["Inter"],
+            "body-reader": ["Newsreader"],
+            "headline-sm": ["Playfair Display"]
+          },
+          fontSize: {
+            "title-editorial": ["19px", { lineHeight: "26px", fontWeight: "600" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "0em", fontWeight: "700" }],
+            "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-md": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+            "code-badge": ["11px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }],
+            "body-ui-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-ui": ["15px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-reader-excerpt": ["16px", { lineHeight: "28px", fontWeight: "400" }],
+            "code-meta": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "400" }],
+            "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-ui": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-reader": ["18px", { lineHeight: "32px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "headline-sm": ["22px", { lineHeight: "30px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f8f7f3] text-[#111118] font-body-ui text-body-ui antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- STICKY 60PX LIGHT NAVIGATION BAR -->
+  <header class="sticky top-0 w-full z-50 h-[60px] bg-white border-b border-[#e5e4dc]">
+    <div class="h-full max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <a class="flex items-center gap-2" data-path="home" href="#">
+          <span class="material-symbols-outlined text-[#2ecc71] text-[24px]">local_library</span>
+          <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-[#2ecc71] via-[#9b59b6] to-[#ebb2ff] bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center h-full gap-7">
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="home" href="#">Home</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center gap-1.5 border-b-2 border-transparent" data-path="banned-books" href="#">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c0392b]"></span>
+          <span>Banned Books</span>
+        </a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="library" href="#">Library</a>
+        <a aria-current="page" class="font-label-ui text-label-ui uppercase tracking-wider text-[#111118] font-semibold h-full inline-flex items-center border-b-2 border-[#2ecc71]" data-path="papers" href="#">Papers</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="micro-learning" href="#">Micro-Learning</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="contribute" href="#">Contribute</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <button class="font-code-badge text-code-badge px-3.5 py-2 rounded bg-white text-[#111118] hover:border-[#2ecc71] hover:text-[#1e7e48] border border-[#d4d4d8] transition-colors uppercase tracking-wider inline-flex items-center gap-1.5" type="button">
+          <span class="material-symbols-outlined text-[#1e7e48] text-[15px]">account_balance_wallet</span>
+          <span>Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full bg-[#f8f7f3]">
+    <!-- BREADCRUMB -->
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-6 pb-2">
+      <nav aria-label="Breadcrumb" class="font-code-meta text-[12px] text-[#71717a] flex items-center gap-2">
+        <a href="#" class="text-[#1e7e48] hover:text-[#111118] transition-colors">Papers</a>
+        <span>/</span>
+        <a href="#" class="text-[#1e7e48] hover:text-[#111118] transition-colors">1706.03762</a>
+        <span>/</span>
+        <span class="text-[#111118] font-bold">Lineage</span>
+      </nav>
+    </div>
+
+    <!-- FOCUSED CITATION LINEAGE MODULE -->
+    <section class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-8 pb-16">
+      <div class="bg-white border border-[#e2e1dc] rounded-lg p-8 md:p-10">
+        <!-- MODULE HEADER + SEGMENTED CONTROL -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#e5e4dc]">
+          <div class="space-y-1.5">
+            <h1 class="font-headline-lg text-[32px] leading-[1.2] font-bold text-[#111118]">Lineage</h1>
+            <p class="font-body-ui text-[15px] text-[#52525b]">
+              One hop left (sources), one hop right (descendants). On-chain edges only.
+            </p>
+          </div>
+
+          <!-- Segmented control: 1 hop | 2 hops (1 selected) -->
+          <div class="inline-flex p-1 bg-[#f8f7f3] border border-[#e2e1dc] rounded" role="group" aria-label="Citation depth">
+            <button id="hop-1-btn" type="button" class="px-3.5 py-1.5 rounded text-[12px] font-code-meta font-bold bg-[#2ecc71] text-[#003919] transition-colors">
+              1 hop
+            </button>
+            <button id="hop-2-btn" type="button" class="px-3.5 py-1.5 rounded text-[12px] font-code-meta text-[#52525b] hover:text-[#111118] transition-colors">
+              2 hops
+            </button>
+          </div>
+        </div>
+
+        <!-- THREE COLUMNS: SOURCES · CURRENT PAPER · DESCENDANTS -->
+        <div class="pt-8 grid grid-cols-1 lg:grid-cols-[1fr_56px_auto_56px_1fr] items-center gap-y-6">
+
+          <!-- COLUMN 1: SOURCES (LEFT) -->
+          <div class="space-y-3">
+            <div class="font-code-meta text-[11px] uppercase tracking-wider text-[#71717a] pb-1">
+              Sources · Cites
+            </div>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Align and Translate
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2014</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1409.0473</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Sequence to Sequence Learning
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2014</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1409.3215</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Effective Approaches to Attention
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2015</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1508.04025</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Deep Residual Learning
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2015</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1512.03385</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Layer Normalization
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2016</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1607.06450</div>
+            </a>
+          </div>
+
+          <!-- THIN CONNECTOR LINES: SOURCES -> CENTER -->
+          <div class="hidden lg:flex items-center justify-center h-full">
+            <svg class="w-14 h-[340px]" viewBox="0 0 56 340" fill="none" aria-hidden="true">
+              <path d="M0 44 H28 V170 H56" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M0 107 H28 V170" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M0 170 H56" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M0 233 H28 V170" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M0 296 H28 V170" stroke="#d4d2c8" stroke-width="1"></path>
+            </svg>
+          </div>
+
+          <!-- COLUMN 2: CURRENT PAPER (CENTER, LARGER, EMERALD BORDER, NOT A LINK) -->
+          <div class="flex items-center justify-center">
+            <div class="w-full lg:w-[300px] bg-white border-2 border-[#2ecc71] rounded-lg p-7 text-center">
+              <div class="font-code-meta text-[12px] text-[#1e7e48] font-bold tracking-wide mb-2">
+                arXiv 1706.03762
+              </div>
+              <h2 class="font-headline-md text-[26px] leading-[1.25] font-bold text-[#111118] mb-2 text-balance">
+                Attention Is All You Need
+              </h2>
+              <p class="font-body-ui-sm text-[13px] text-[#52525b]">
+                Vaswani et al. · 2017
+              </p>
+            </div>
+          </div>
+
+          <!-- THIN CONNECTOR LINES: CENTER -> DESCENDANTS -->
+          <div class="hidden lg:flex items-center justify-center h-full">
+            <svg class="w-14 h-[280px]" viewBox="0 0 56 280" fill="none" aria-hidden="true">
+              <path d="M0 140 H28 V44 H56" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M28 140 V108 H56" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M28 140 V172 H56" stroke="#d4d2c8" stroke-width="1"></path>
+              <path d="M28 140 V236 H56" stroke="#d4d2c8" stroke-width="1" stroke-dasharray="4 4"></path>
+            </svg>
+          </div>
+
+          <!-- COLUMN 3: DESCENDANTS (RIGHT) -->
+          <div class="space-y-3">
+            <div class="font-code-meta text-[11px] uppercase tracking-wider text-[#71717a] pb-1">
+              Descendants · Cited by
+            </div>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  XLNet: Autoregressive Pretraining
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2019</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">1906.08237</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  Language Models are Few-Shot Learners
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2020</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">2005.14165</div>
+            </a>
+
+            <a href="#" class="group block bg-white border border-[#e2e1dc] hover:border-[#2ecc71] rounded-lg px-4 py-3 transition-colors">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-body-ui text-[14px] font-semibold text-[#111118] group-hover:text-[#1e7e48] underline decoration-[#d4d4d8] group-hover:decoration-[#2ecc71] underline-offset-2 transition-colors">
+                  An Image is Worth 16x16 Words
+                </span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2020</span>
+              </div>
+              <div class="font-code-meta text-[11px] text-[#1e7e48] mt-1">2010.11929</div>
+            </a>
+
+            <!-- DASHED / MUTED DESCENDANT: NOT IN ARCHIVE YET -->
+            <div class="bg-[#fcfbf8] border border-dashed border-[#c8c6bc] rounded-lg px-4 py-3 text-[#71717a]">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-code-meta text-[12px] text-[#52525b]">1810.04805 · Not in archive yet</span>
+                <span class="font-code-meta text-[11px] text-[#71717a] tabular-nums shrink-0">2018</span>
+              </div>
+              <div class="font-body-ui-sm text-[12px] italic text-[#71717a] mt-1">Awaiting Flow snapshot</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK ALEXANDRIA FOOTER (MATCHING CATALOG) -->
+  <footer class="w-full bg-surface-dim">
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-space-3xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-2xl pb-space-2xl">
+        <div class="md:col-span-2 space-y-space-md">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[24px]">local_library</span>
+            <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-primary via-secondary to-tertiary-container bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+          </div>
+          <p class="font-body-reader-excerpt text-body-reader-excerpt text-on-surface-variant max-w-sm italic">
+            Knowledge belongs to everyone, forever.
+          </p>
+          <div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded bg-surface-container-lowest">
+            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+            <span class="font-code-badge text-code-badge uppercase text-primary tracking-wider">Built on Flow blockchain</span>
+            <span class="font-code-meta text-code-meta text-on-surface-variant">• Mainnet Verifiable</span>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Archive Access</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Universal Catalog</li>
+            <li class="text-primary font-semibold transition-colors cursor-pointer">Papers</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Censorship Chronicle</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Jurisdiction Map</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Permanent Node Registry</li>
+          </ul>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Preservation &amp; Protocol</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Deposit Manuscript</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">IPFS &amp; Arweave Mirrored</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Cadence Smart Contracts</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Tribunal Filings Log</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md">
+        <div class="font-code-meta text-code-meta text-on-surface-variant">© 2024 Alexandria Protocol. Immutable Cultural Commons.</div>
+        <div class="flex items-center gap-space-lg font-code-meta text-code-meta text-on-surface-variant">
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Zero Censorship</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Decentralized Storage</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Flow Epoch #842</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEGMENTED CONTROL INTERACTION -->
+  <script>
+    (function () {
+      const hop1 = document.getElementById('hop-1-btn');
+      const hop2 = document.getElementById('hop-2-btn');
+
+      function selectHop(active, inactive) {
+        active.classList.add('bg-[#2ecc71]', 'text-[#003919]', 'font-bold');
+        active.classList.remove('text-[#52525b]');
+        inactive.classList.remove('bg-[#2ecc71]', 'text-[#003919]', 'font-bold');
+        inactive.classList.add('text-[#52525b]');
+      }
+
+      hop1.addEventListener('click', () => selectHop(hop1, hop2));
+      hop2.addEventListener('click', () => selectHop(hop2, hop1));
+    })();
+  </script>
+
+
+</body></html>

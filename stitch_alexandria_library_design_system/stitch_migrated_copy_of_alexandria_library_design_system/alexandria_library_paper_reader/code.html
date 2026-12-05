@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Alexandria Library — Paper Reader</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#13131a",
+            "primary-fixed-dim": "#4ae183",
+            "on-surface": "#e4e1ec",
+            "surface-container-low": "#1b1b22",
+            "on-primary": "#003919",
+            "surface": "#13131a",
+            "on-tertiary-container": "#8b110a",
+            "surface-container-high": "#2a2931",
+            "inverse-primary": "#006d37",
+            "on-secondary-fixed": "#320047",
+            "inverse-surface": "#e4e1ec",
+            "on-error": "#690005",
+            "surface-container": "#1f1f26",
+            "inverse-on-surface": "#303038",
+            "on-secondary": "#500a6c",
+            "surface-tint": "#4ae183",
+            "secondary-fixed": "#f8d8ff",
+            "on-tertiary": "#690001",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#005228",
+            "tertiary": "#ffbfb5",
+            "surface-container-highest": "#34343c",
+            "primary-fixed": "#6bfe9c",
+            "outline-variant": "#3d4a3e",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdad5",
+            "primary-container": "#2ecc71",
+            "secondary-container": "#6b2c87",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#410000",
+            "on-background": "#e4e1ec",
+            "on-secondary-container": "#e49eff",
+            "outline": "#869486",
+            "primary": "#54e98a",
+            "surface-variant": "#34343c",
+            "on-surface-variant": "#bbcbbb",
+            "on-primary-container": "#005027",
+            "on-error-container": "#ffdad6",
+            "secondary": "#ebb2ff",
+            "on-tertiary-fixed-variant": "#8e130c",
+            "on-primary-fixed": "#00210c",
+            "tertiary-container": "#ff9687",
+            "on-secondary-fixed-variant": "#692984",
+            "secondary-fixed-dim": "#ebb2ff",
+            "surface-bright": "#393840",
+            "background": "#13131a",
+            "surface-container-lowest": "#0e0e15"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-2xl": "3rem",
+            "content-reading-max": "680px",
+            "space-lg": "1.5rem",
+            "space-4xl": "6rem",
+            "space-3xl": "4rem",
+            "gutter-tablet": "1.5rem",
+            "content-catalog-max": "1280px",
+            "gutter-desktop": "2rem",
+            "space-xs": "0.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.75rem",
+            "space-2xs": "0.25rem",
+            "gutter-mobile": "1rem"
+          },
+          fontFamily: {
+            "title-editorial": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-hero-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "code-badge": ["Space Mono"],
+            "body-ui-sm": ["Inter"],
+            "body-ui": ["Inter"],
+            "body-reader-excerpt": ["Newsreader"],
+            "code-meta": ["Space Mono"],
+            "display-hero": ["Playfair Display"],
+            "label-ui": ["Inter"],
+            "body-reader": ["Newsreader"],
+            "headline-sm": ["Playfair Display"]
+          },
+          fontSize: {
+            "title-editorial": ["19px", { lineHeight: "26px", fontWeight: "600" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "0em", fontWeight: "700" }],
+            "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-md": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+            "code-badge": ["11px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700" }],
+            "body-ui-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-ui": ["15px", { lineHeight: "22px", fontWeight: "400" }],
+            "body-reader-excerpt": ["16px", { lineHeight: "28px", fontWeight: "400" }],
+            "code-meta": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "400" }],
+            "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-ui": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-reader": ["18px", { lineHeight: "32px", letterSpacing: "0.005em", fontWeight: "400" }],
+            "headline-sm": ["22px", { lineHeight: "30px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f8f7f3] text-[#111118] font-body-ui text-body-ui antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- STICKY 60PX LIGHT NAVIGATION BAR -->
+  <header class="sticky top-0 w-full z-50 h-[60px] bg-white border-b border-[#e5e4dc]">
+    <div class="h-full max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <a class="flex items-center gap-2" data-path="home" href="#">
+          <span class="material-symbols-outlined text-[#2ecc71] text-[24px]">local_library</span>
+          <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-[#2ecc71] via-[#9b59b6] to-[#ebb2ff] bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center h-full gap-7">
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="home" href="#">Home</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center gap-1.5 border-b-2 border-transparent" data-path="banned-books" href="#">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#c0392b]"></span>
+          <span>Banned Books</span>
+        </a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="library" href="#">Library</a>
+        <a aria-current="page" class="font-label-ui text-label-ui uppercase tracking-wider text-[#111118] font-semibold h-full inline-flex items-center border-b-2 border-[#2ecc71]" data-path="papers" href="#">Papers</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="micro-learning" href="#">Micro-Learning</a>
+        <a class="font-label-ui text-label-ui uppercase tracking-wider text-[#52525b] hover:text-[#111118] transition-colors h-full inline-flex items-center border-b-2 border-transparent" data-path="contribute" href="#">Contribute</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm">
+        <button class="font-code-badge text-code-badge px-3.5 py-2 rounded bg-white text-[#111118] hover:border-[#2ecc71] hover:text-[#1e7e48] border border-[#d4d4d8] transition-colors uppercase tracking-wider inline-flex items-center gap-1.5" type="button">
+          <span class="material-symbols-outlined text-[#1e7e48] text-[15px]">account_balance_wallet</span>
+          <span>Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full bg-[#f8f7f3]">
+    <!-- BREADCRUMB & COMPACT PAPER HEADER -->
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-6 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" class="font-code-meta text-[12px] text-[#71717a] flex items-center gap-2">
+          <a href="#" class="text-[#1e7e48] hover:text-[#111118] transition-colors">Papers</a>
+          <span>/</span>
+          <a href="#" class="text-[#1e7e48] hover:text-[#111118] transition-colors">1706.03762</a>
+          <span>/</span>
+          <span class="text-[#111118] font-bold">Attention Is All You Need</span>
+        </nav>
+        <span class="font-code-meta text-[12px] text-[#52525b]">Vaswani et al. · 2017</span>
+      </div>
+    </div>
+
+    <!-- COLLAPSED CITATION GRAPH THIN BAR -->
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pb-8">
+      <div class="bg-white border border-[#e2e1dc] rounded px-4 py-2.5 flex items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 font-code-meta text-[12px] text-[#52525b] tabular-nums">
+          <span class="font-bold text-[#111118]">Citation graph</span>
+          <span>·</span>
+          <span>Cites 12</span>
+          <span>·</span>
+          <span>Cited by 4</span>
+        </div>
+        <button type="button" class="font-code-meta text-[12px] font-bold text-[#1e7e48] hover:text-[#111118] inline-flex items-center gap-1 transition-colors">
+          <span>Expand</span>
+          <span class="material-symbols-outlined text-[15px]">expand_more</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- READING ROOM TWO-COLUMN LAYOUT: LEFT RAIL CONTENTS + 680PX MAIN COLUMN -->
+    <section class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12 items-start">
+
+        <!-- LEFT RAIL CONTENTS (EMERALD MARKER ON 3 MODEL ARCHITECTURE) -->
+        <aside class="lg:sticky lg:top-[84px] space-y-3">
+          <h2 class="font-label-ui text-[12px] uppercase tracking-wider font-bold text-[#111118]">Contents</h2>
+          <nav class="space-y-1.5 font-body-ui-sm text-[14px]">
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">1 Introduction</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">2 Background</a>
+            <a href="#section-3" aria-current="location" class="block py-1 pl-3 border-l-2 border-[#2ecc71] text-[#111118] font-semibold">3 Model Architecture</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">4 Why Self-Attention</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">5 Training</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">6 Results</a>
+            <a href="#" class="block py-1 text-[#52525b] hover:text-[#111118] transition-colors">7 Conclusion</a>
+          </nav>
+        </aside>
+
+        <!-- MAIN READING COLUMN (MAX 680PX, NEWSREADER 19PX, PLAYFAIR SECTION TITLE) -->
+        <article id="section-3" class="max-w-[680px] space-y-6">
+          <header class="border-b border-[#e5e4dc] pb-5 space-y-2">
+            <p class="font-code-meta text-[12px] text-[#1e7e48] font-bold tracking-wide">
+              On-chain section · AlexandriaV3_1
+            </p>
+            <h1 class="font-headline-lg text-[36px] leading-[1.2] font-bold text-[#111118]">
+              3 Model Architecture
+            </h1>
+          </header>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            Most competitive neural sequence transduction models have an encoder-decoder structure. Here, the encoder maps an input sequence of symbol representations (x₁, …, xₙ) to a sequence of continuous representations z = (z₁, …, zₙ). Given z, the decoder then generates an output sequence (y₁, …, yₘ) of symbols one element at a time. At each step the model is auto-regressive, consuming the previously generated symbols as additional input when generating the next.
+          </p>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder.
+          </p>
+
+          <h2 class="font-headline-sm text-[22px] font-bold text-[#111118] pt-3">
+            3.1 Encoder and Decoder Stacks
+          </h2>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection around each of the two sub-layers, followed by layer normalization. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension d_model = 512.
+          </p>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.
+          </p>
+
+          <h2 class="font-headline-sm text-[22px] font-bold text-[#111118] pt-3">
+            3.2 Attention
+          </h2>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
+          </p>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            We call our particular attention “Scaled Dot-Product Attention”. The input consists of queries and keys of dimension dₖ, and values of dimension dᵥ. We compute the dot products of the query with all keys, divide each by √dₖ, and apply a softmax function to obtain the weights on the values. Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.
+          </p>
+
+          <h2 class="font-headline-sm text-[22px] font-bold text-[#111118] pt-3">
+            3.3 Position-wise Feed-Forward Networks
+          </h2>
+
+          <p class="font-body-reader text-[19px] leading-[1.78] text-[#1f1f26] text-pretty">
+            In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between, with dimensionality d_model = 512 and inner-layer dimensionality d_ff = 2048.
+          </p>
+
+          <!-- SECTION NAVIGATION FOOTER -->
+          <div class="pt-8 mt-8 border-t border-[#e5e4dc] flex items-center justify-between font-body-ui text-[14px]">
+            <a href="#" class="text-[#52525b] hover:text-[#111118] inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span>2 Background</span>
+            </a>
+            <a href="#" class="text-[#1e7e48] hover:text-[#111118] font-semibold inline-flex items-center gap-1.5 transition-colors">
+              <span>4 Why Self-Attention</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK ALEXANDRIA FOOTER -->
+  <footer class="w-full bg-surface-dim">
+    <div class="max-w-[1280px] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop py-space-3xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-2xl pb-space-2xl">
+        <div class="md:col-span-2 space-y-space-md">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[24px]">local_library</span>
+            <span class="font-[&#39;Share_Tech_Mono&#39;] text-[22px] tracking-wider font-bold bg-gradient-to-r from-primary via-secondary to-tertiary-container bg-clip-text text-transparent uppercase">ALEXANDRIA</span>
+          </div>
+          <p class="font-body-reader-excerpt text-body-reader-excerpt text-on-surface-variant max-w-sm italic">
+            Knowledge belongs to everyone, forever.
+          </p>
+          <div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded bg-surface-container-lowest">
+            <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+            <span class="font-code-badge text-code-badge uppercase text-primary tracking-wider">Built on Flow blockchain</span>
+            <span class="font-code-meta text-code-meta text-on-surface-variant">• Mainnet Verifiable</span>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Archive Access</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Universal Catalog</li>
+            <li class="text-primary font-semibold transition-colors cursor-pointer">Papers</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Censorship Chronicle</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Jurisdiction Map</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Permanent Node Registry</li>
+          </ul>
+        </div>
+        <div class="space-y-space-sm">
+          <span class="font-label-ui text-label-ui uppercase tracking-wider text-on-surface font-semibold block">Preservation &amp; Protocol</span>
+          <ul class="space-y-space-2xs font-body-ui-sm text-body-ui-sm">
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Deposit Manuscript</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">IPFS &amp; Arweave Mirrored</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Cadence Smart Contracts</li>
+            <li class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Tribunal Filings Log</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-space-xl flex flex-col sm:flex-row items-center justify-between gap-space-md">
+        <div class="font-code-meta text-code-meta text-on-surface-variant">© 2024 Alexandria Protocol. Immutable Cultural Commons.</div>
+        <div class="flex items-center gap-space-lg font-code-meta text-code-meta text-on-surface-variant">
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Zero Censorship</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Decentralized Storage</span>
+          <span class="hover:text-on-surface transition-colors cursor-pointer">Flow Epoch #842</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>
