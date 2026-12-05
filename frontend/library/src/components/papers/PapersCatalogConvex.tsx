@@ -80,6 +80,9 @@ export default function PapersCatalogConvex({ onFallback }: { onFallback: () => 
     search: search || undefined,
   })
 
+  const syncStatus = useQuery(api.papers.catalogSyncStatus)
+  const [syncBannerDismissed, setSyncBannerDismissed] = useState(false)
+
   useEffect(() => {
     if (!page?.items) return
     if (offset === 0) {
@@ -135,6 +138,35 @@ export default function PapersCatalogConvex({ onFallback }: { onFallback: () => 
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pt-6 pb-5 md:px-6 lg:px-8">
+        {syncStatus &&
+          !syncBannerDismissed &&
+          (!syncStatus.healthy ||
+            syncStatus.missingInConvex.length > 0 ||
+            (syncStatus.manifestSealedCount > syncStatus.convexDocCount &&
+              syncStatus.manifestSealedCount > 0)) && (
+            <div
+              className="mb-5 flex flex-col gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-[14px] text-amber-950 sm:flex-row sm:items-center sm:justify-between"
+              role="status"
+            >
+              <p>
+                Catalog index may be out of date
+                {syncStatus.missingInConvex.length > 0
+                  ? `: ${syncStatus.missingInConvex.length}${syncStatus.missingInConvexTruncated ? '+' : ''} sealed works missing from Convex.`
+                  : syncStatus.manifestSealedCount > syncStatus.convexDocCount
+                    ? `: manifest has ${syncStatus.manifestSealedCount} sealed rows but Convex lists ${syncStatus.convexDocCount}.`
+                    : ': run sync after uploads.'}{' '}
+                Use <code className="font-['Space_Mono'] text-[12px]">npm run sync:papers</code> from{' '}
+                <code className="font-['Space_Mono'] text-[12px]">frontend/library</code>.
+              </p>
+              <button
+                type="button"
+                className="shrink-0 font-['Space_Mono'] text-[12px] font-bold text-amber-900 underline"
+                onClick={() => setSyncBannerDismissed(true)}
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-1 flex-col gap-3 md:flex-row md:items-center">
             <div className="flex w-full items-center gap-2 rounded border border-[#e2e1dc] bg-white px-3 py-2 transition-colors focus-within:border-[#2ecc71] md:w-[340px]">

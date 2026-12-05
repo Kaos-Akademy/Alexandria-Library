@@ -161,6 +161,8 @@ func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string,
 // Saves progress after each transaction so a partial run is resumable.
 // signer is the flow.json account alias (e.g., "mainnet-Prime-librarian").
 func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
+	EnsureConvexSyncEnv(repoRoot)
+	WarnIfConvexSyncDisabled()
 	if contract == "" {
 		contract = "AlexandriaV3_1"
 	}

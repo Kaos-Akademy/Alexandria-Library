@@ -34,6 +34,11 @@ type SyncBody = {
     toId: string
     txId: string
   }>
+  reconcile?: {
+    manifestSealedIds: string[]
+    onChainPaperIds?: string[]
+    lastSyncRun?: string
+  }
 }
 
 http.route({
@@ -56,7 +61,7 @@ http.route({
       return new Response('Unauthorized', { status: 401 })
     }
 
-    const acceptedDocs: typeof body.documents = []
+    const acceptedDocs: NonNullable<SyncBody['documents']> = []
     const acceptedEdges: NonNullable<SyncBody['edges']> = []
 
     for (const doc of body.documents ?? []) {
@@ -112,15 +117,34 @@ http.route({
       })
     )
 
-    await ctx.runMutation(internal.ingest.ingestBatch, {
-      documents: docsPayload,
-      edges: edgesPayload,
-    })
+    if (docsPayload.length > 0 || edgesPayload.length > 0) {
+      await ctx.runMutation(internal.ingest.ingestBatch, {
+        documents: docsPayload,
+        edges: edgesPayload,
+      })
+    }
+
+    let health: {
+      healthy: boolean
+      manifestSealedCount: number
+      convexDocCount: number
+      missingInConvexCount: number
+      notOnChainCount: number
+    } | null = null
+
+    if (body.reconcile) {
+      health = await ctx.runMutation(internal.ingest.recordSyncHealth, {
+        manifestSealedIds: body.reconcile.manifestSealedIds,
+        onChainPaperIds: body.reconcile.onChainPaperIds,
+        lastSyncRun: body.reconcile.lastSyncRun ?? 'http',
+      })
+    }
 
     return Response.json({
       ok: true,
       documents: docsPayload.length,
       edges: edgesPayload.length,
+      health,
     })
   }),
 })

@@ -162,3 +162,42 @@ export const statsSnapshot = query({
     return map
   },
 })
+
+export const catalogSyncStatus = query({
+  args: {},
+  handler: async (ctx) => {
+    const row = await ctx.db
+      .query('catalogSyncHealth')
+      .withIndex('by_key', (q) => q.eq('key', 'catalog'))
+      .unique()
+    if (!row) {
+      const docs = await ctx.db.query('documents').collect()
+      return {
+        healthy: true,
+        updatedAt: null as string | null,
+        manifestSealedCount: 0,
+        convexDocCount: docs.length,
+        onChainPaperCount: null as number | null,
+        missingInConvex: [] as string[],
+        missingInConvexTruncated: false,
+        orphanInConvex: [] as string[],
+        notOnChain: [] as string[],
+        notOnChainTruncated: false,
+        lastSyncRun: null as string | null,
+      }
+    }
+    return {
+      healthy: row.healthy,
+      updatedAt: row.updatedAt,
+      manifestSealedCount: row.manifestSealedCount,
+      convexDocCount: row.convexDocCount,
+      onChainPaperCount: row.onChainPaperCount,
+      missingInConvex: row.missingInConvex,
+      missingInConvexTruncated: row.missingInConvexTruncated,
+      orphanInConvex: row.orphanInConvex,
+      notOnChain: row.notOnChain,
+      notOnChainTruncated: row.notOnChainTruncated,
+      lastSyncRun: row.lastSyncRun,
+    }
+  },
+})

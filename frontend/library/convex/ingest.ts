@@ -185,3 +185,74 @@ export const ingestBatch = internalMutation({
     }
   },
 })
+
+const CAP = 50
+
+function capIds(ids: string[]): { list: string[]; truncated: boolean } {
+  if (ids.length <= CAP) return { list: ids, truncated: false }
+  return { list: ids.slice(0, CAP), truncated: true }
+}
+
+export const recordSyncHealth = internalMutation({
+  args: {
+    manifestSealedIds: v.array(v.string()),
+    onChainPaperIds: v.optional(v.array(v.string())),
+    lastSyncRun: v.string(),
+  },
+  handler: async (ctx, { manifestSealedIds, onChainPaperIds, lastSyncRun }) => {
+    const allDocs = await ctx.db.query('documents').collect()
+    const convexIds = new Set(allDocs.map((d) => d.docId))
+    const manifestSet = new Set(manifestSealedIds)
+
+    const missingInConvex = manifestSealedIds.filter((id) => !convexIds.has(id))
+    const orphanInConvex = [...convexIds].filter((id) => !manifestSet.has(id))
+
+    let notOnChain: string[] = []
+    if (onChainPaperIds !== undefined) {
+      const onChain = new Set(onChainPaperIds)
+      notOnChain = manifestSealedIds.filter((id) => !onChain.has(id))
+    }
+
+    const missingC = capIds(missingInConvex)
+    const orphanC = capIds(orphanInConvex)
+    const notOnChainC = capIds(notOnChain)
+
+    const healthy = missingInConvex.length === 0 && notOnChain.length === 0
+
+    const now = new Date().toISOString()
+    const row = {
+      key: 'catalog',
+      updatedAt: now,
+      manifestSealedCount: manifestSealedIds.length,
+      convexDocCount: allDocs.length,
+      onChainPaperCount:
+        onChainPaperIds !== undefined ? onChainPaperIds.length : null,
+      missingInConvex: missingC.list,
+      missingInConvexTruncated: missingC.truncated,
+      orphanInConvex: orphanC.list,
+      orphanInConvexTruncated: orphanC.truncated,
+      notOnChain: notOnChainC.list,
+      notOnChainTruncated: notOnChainC.truncated,
+      healthy,
+      lastSyncRun,
+    }
+
+    const existing = await ctx.db
+      .query('catalogSyncHealth')
+      .withIndex('by_key', (q) => q.eq('key', 'catalog'))
+      .unique()
+    if (existing) {
+      await ctx.db.patch(existing._id, row)
+    } else {
+      await ctx.db.insert('catalogSyncHealth', row)
+    }
+
+    return {
+      healthy,
+      manifestSealedCount: manifestSealedIds.length,
+      convexDocCount: allDocs.length,
+      missingInConvexCount: missingInConvex.length,
+      notOnChainCount: notOnChain.length,
+    }
+  },
+})

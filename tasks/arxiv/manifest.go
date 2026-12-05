@@ -102,6 +102,31 @@ func ShouldUpload(e ArxivEntry) bool {
 	return strings.EqualFold(strings.TrimSpace(e.Status), "ready")
 }
 
+// ResetFetchFailures sets failed entries with no metadata back to pending for re-fetch.
+func ResetFetchFailures(manifestPath string) (int, error) {
+	m, err := LoadManifest(manifestPath)
+	if err != nil {
+		return 0, err
+	}
+	n := 0
+	for i := range m.Entries {
+		e := &m.Entries[i]
+		if !strings.EqualFold(strings.TrimSpace(e.Status), "failed") {
+			continue
+		}
+		if strings.TrimSpace(e.Title) != "" {
+			continue
+		}
+		e.Status = "pending"
+		e.Error = ""
+		n++
+	}
+	if n == 0 {
+		return 0, nil
+	}
+	return n, SaveManifest(manifestPath, m)
+}
+
 // ResetFailed flips every failed entry back to ready (clears error and tx_id).
 func ResetFailed(manifestPath string) (int, error) {
 	m, err := LoadManifest(manifestPath)

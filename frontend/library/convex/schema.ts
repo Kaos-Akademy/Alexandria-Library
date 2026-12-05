@@ -43,4 +43,20 @@ export default defineSchema({
     total: v.number(),
     updatedAt: v.string(),
   }).index('by_key', ['key']),
+
+  catalogSyncHealth: defineTable({
+    key: v.string(),
+    updatedAt: v.string(),
+    manifestSealedCount: v.number(),
+    convexDocCount: v.number(),
+    onChainPaperCount: v.union(v.number(), v.null()),
+    missingInConvex: v.array(v.string()),
+    missingInConvexTruncated: v.boolean(),
+    orphanInConvex: v.array(v.string()),
+    orphanInConvexTruncated: v.boolean(),
+    notOnChain: v.array(v.string()),
+    notOnChainTruncated: v.boolean(),
+    healthy: v.boolean(),
+    lastSyncRun: v.string(),
+  }).index('by_key', ['key']),
 })

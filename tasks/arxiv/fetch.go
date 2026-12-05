@@ -208,7 +208,9 @@ func getWithRetry(url string, attempts int) ([]byte, error) {
 			return body, nil
 		}
 		last = err
-		if i+1 < attempts {
+		if i+1 < attempts && strings.Contains(last.Error(), "429") {
+			time.Sleep(time.Duration(i+1) * 5 * time.Second)
+		} else if i+1 < attempts {
 			time.Sleep(time.Duration(i+1) * 2 * time.Second)
 		}
 	}
@@ -221,7 +223,7 @@ func getWithRetry(url string, attempts int) ([]byte, error) {
 // id can be a new-style ID ("1706.03762") or legacy ("astro-ph/9805200").
 func FetchArxiv(id string) (arxivEntry, error) {
 	url := "https://export.arxiv.org/api/query?id_list=" + id + "&max_results=1"
-	body, err := get(url)
+	body, err := getWithRetry(url, 6)
 	if err != nil {
 		return arxivEntry{}, err
 	}
@@ -252,7 +254,7 @@ func FetchCitations(arxivID string, limit int) ([]string, error) {
 		"https://api.semanticscholar.org/graph/v1/paper/arXiv:%s?fields=references.externalIds",
 		arxivID,
 	)
-	body, err := get(url)
+	body, err := getWithRetry(url, 4)
 	if err != nil {
 		// 404 means Semantic Scholar doesn't have this paper — not fatal
 		if strings.Contains(err.Error(), "status 404") {
@@ -400,7 +402,7 @@ func FetchAll(manifestPath string, maxCitations int) error {
 		// Rate-limit: arXiv asks for ≤3 req/sec; Semantic Scholar ~1 req/sec.
 		// We make 2 requests per paper (arXiv + S2), so 1s sleep keeps us safe.
 		if done < pending {
-			time.Sleep(1500 * time.Millisecond)
+			time.Sleep(3500 * time.Millisecond)
 		}
 	}
 

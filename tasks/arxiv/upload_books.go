@@ -86,6 +86,8 @@ func UploadBook(ctx context.Context, sender *sdksender.Sender, contract string, 
 
 // UploadBooksAll uploads all ready book entries from a manifest.
 func UploadBooksAll(manifestPath, repoRoot, network, signer, contract string) error {
+	EnsureConvexSyncEnv(repoRoot)
+	WarnIfConvexSyncDisabled()
 	if contract == "" {
 		contract = "AlexandriaV3_1"
 	}

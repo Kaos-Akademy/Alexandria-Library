@@ -29,12 +29,14 @@ var (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintf(os.Stderr, "usage: %s <upload|pipeline|pipeline-manifest|resplit-cache> [flags]\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "usage: %s <upload|upload-v3|pipeline|pipeline-manifest|resplit-cache> [flags]\n", os.Args[0])
 		os.Exit(1)
 	}
 	switch os.Args[1] {
 	case "upload":
 		uploadCmd(os.Args[2:])
+	case "upload-v3":
+		uploadV3Cmd(os.Args[2:])
 	case "pipeline":
 		pipelineCmd(os.Args[2:])
 	case "pipeline-manifest":
@@ -42,7 +44,31 @@ func main() {
 	case "resplit-cache":
 		resplitCacheCmd(os.Args[2:])
 	default:
-		fmt.Fprintf(os.Stderr, "unknown command %q (supported: upload, pipeline, pipeline-manifest, resplit-cache)\n", os.Args[1])
+		fmt.Fprintf(os.Stderr, "unknown command %q (supported: upload, upload-v3, pipeline, pipeline-manifest, resplit-cache)\n", os.Args[1])
+		os.Exit(1)
+	}
+}
+
+func uploadV3Cmd(args []string) {
+	fs := flag.NewFlagSet("upload-v3", flag.ExitOnError)
+	manifestPath := fs.String("manifest", "tasks/gutenberg/manifests/pd_defi_strategy.json", "PD strategy manifest JSON")
+	network := fs.String("network", "mainnet", "Flow network")
+	signer := fs.String("signer", "mainnet-Alexandria-II", "Overflow signer account")
+	cacheDir := fs.String("cache", "books/pg-cache", "cache root with section files")
+	onlyID := fs.Int("only-id", 0, "if set, only this gutenberg_id")
+	fs.Parse(args)
+
+	repoRoot, err := filepath.Abs(".")
+	if err != nil {
+		color.Red("repo root: %v", err)
+		os.Exit(1)
+	}
+	absManifest := *manifestPath
+	if !filepath.IsAbs(absManifest) {
+		absManifest = filepath.Join(repoRoot, *manifestPath)
+	}
+	if err := gutenberg.UploadPDManifestV3(absManifest, repoRoot, *network, *signer, *cacheDir, *onlyID); err != nil {
+		color.Red("%v", err)
 		os.Exit(1)
 	}
 }
@@ -434,7 +460,7 @@ func pipelineManifestCmd(args []string) {
 		if _, statErr := os.Stat(raw); statErr != nil {
 			if *fetch {
 				color.Yellow("  fetching %s …", raw)
-				if err := gutenberg.DownloadGutenbergPlainText(e.GutenbergID, raw); err != nil {
+				if err := gutenberg.DownloadManifestSource(e, raw); err != nil {
 					color.Red("  download failed: %v", err)
 					os.Exit(1)
 				}

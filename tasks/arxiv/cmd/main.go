@@ -64,6 +64,7 @@ func main() {
 	}
 
 	manifestPath := arxiv.ManifestPath(repoRoot, *manifestName)
+	syncAllManifests := *manifestName == "all"
 
 	switch cmd {
 	case "seed":
@@ -95,7 +96,19 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "sync-convex":
+		name := *manifestName
+		if syncAllManifests {
+			name = ""
+		}
+		if err := arxiv.SyncConvexRepo(repoRoot, name); err != nil {
+			fmt.Fprintf(os.Stderr, "sync-convex error: %v\n", err)
+			os.Exit(1)
+		}
+
 	case "upload":
+		arxiv.EnsureConvexSyncEnv(repoRoot)
+		arxiv.WarnIfConvexSyncDisabled()
 		fmt.Printf("Uploading manifest: %s\n", manifestPath)
 		fmt.Printf("Network: %s  Signer: %s\n\n", *network, *signer)
 		if err := arxiv.UploadAll(manifestPath, repoRoot, *network, *signer, *contract); err != nil {
@@ -104,6 +117,8 @@ func main() {
 		}
 
 	case "upload-books":
+		arxiv.EnsureConvexSyncEnv(repoRoot)
+		arxiv.WarnIfConvexSyncDisabled()
 		fmt.Printf("Uploading books manifest: %s\n", manifestPath)
 		fmt.Printf("Network: %s  Signer: %s\n\n", *network, *signer)
 		if err := arxiv.UploadBooksAll(manifestPath, repoRoot, *network, *signer, *contract); err != nil {
@@ -118,6 +133,33 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Printf("Reset %d failed entries to ready in %s\n", n, manifestPath)
+
+	case "reset-fetch":
+		n, err := arxiv.ResetFetchFailures(manifestPath)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "reset-fetch error: %v\n", err)
+			os.Exit(1)
+		}
+		fmt.Printf("Reset %d fetch-failed entries to pending in %s\n", n, manifestPath)
+
+	case "prune":
+		n, err := arxiv.PruneStrategySources(manifestPath)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "prune error: %v\n", err)
+			os.Exit(1)
+		}
+		fmt.Printf("Pruned %d ready entries to skipped in %s\n", n, manifestPath)
+		_ = arxiv.PrintStrategyGap(manifestPath, 100)
+
+	case "gap":
+		target := 100
+		if *limit > 0 {
+			target = *limit
+		}
+		if err := arxiv.PrintStrategyGap(manifestPath, target); err != nil {
+			fmt.Fprintf(os.Stderr, "gap error: %v\n", err)
+			os.Exit(1)
+		}
 
 	case "status":
 		m, err := arxiv.LoadManifest(manifestPath)
@@ -153,6 +195,7 @@ Commands:
   fetch         Fetch metadata from arXiv + Semantic Scholar for all pending papers
   upload        Send add_paper transactions for all ready papers
   upload-books  Send add_document transactions for all ready books
+  sync-convex   POST uploaded manifest rows (tx_id) to Convex; use --manifest all for every manifest
   reset         Set status failed -> ready for every failed manifest entry
   status        Print current status of every entry in the manifest
 
@@ -171,5 +214,6 @@ Examples:
   go run tasks/arxiv/cmd/main.go upload --manifest strategy_sources
   go run tasks/arxiv/cmd/main.go seed-books --manifest strategy_books --limit 8
   go run tasks/arxiv/cmd/main.go upload-books --manifest strategy_books
+  go run tasks/arxiv/cmd/main.go sync-convex --manifest all
   go run tasks/arxiv/cmd/main.go status`)
 }

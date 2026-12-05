@@ -11,8 +11,9 @@ import (
 
 // Manifest is the top-level philosophy (or other) queue file.
 type Manifest struct {
-	Version int             `json:"version"`
-	Entries []ManifestEntry `json:"entries"`
+	Version       int             `json:"version"`
+	UploadBlocker string          `json:"upload_blocker,omitempty"`
+	Entries       []ManifestEntry `json:"entries"`
 }
 
 // ManifestEntry is one Gutenberg book row.
@@ -25,7 +26,11 @@ type ManifestEntry struct {
 	Summary           string  `json:"summary,omitempty"`
 	Language          string  `json:"language,omitempty"`
 	Subjects          string  `json:"subjects,omitempty"`
-	Source            string  `json:"source,omitempty"`
+	Source              string `json:"source,omitempty"`
+	InternetArchiveID   string `json:"internet_archive_id,omitempty"`
+	PublicDomainNote    string `json:"public_domain_note,omitempty"`
+	PublicationYear     int    `json:"publication_year,omitempty"`
+	AuthorDeathYear     int    `json:"author_death_year,omitempty"`
 	// Status controls pipeline and bulk upload (see ShouldUploadManifestEntry).
 	// Common values: "split" (ready), "needs_review" (manual QA), "deferred_repair"
 	// (known bad cache/on-chain; fix + re-split + upload -repair later), "pending" or empty (not queued).
@@ -35,6 +40,28 @@ type ManifestEntry struct {
 	Error             string  `json:"error,omitempty"`
 	ResumeFromSection int     `json:"resume_from_section,omitempty"`
 	SectionPrefix     string  `json:"section_prefix,omitempty"`
+	TxID              string  `json:"tx_id,omitempty"`
+}
+
+// PDDocumentID is the AlexandriaV3_1 document id for a public-domain strategy book row.
+func (e ManifestEntry) PDDocumentID() string {
+	return fmt.Sprintf("pd-%d", e.GutenbergID)
+}
+
+// ParseSubjectsKeywords splits manifest subjects on ";" into trimmed keywords.
+func (e ManifestEntry) ParseSubjectsKeywords() []string {
+	if strings.TrimSpace(e.Subjects) == "" {
+		return []string{"strategy-source", "public-domain-fulltext"}
+	}
+	parts := strings.Split(e.Subjects, ";")
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		p = strings.TrimSpace(p)
+		if p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
 }
 
 // LoadManifest reads and parses a manifest JSON file.
