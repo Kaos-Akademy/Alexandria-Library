@@ -83,7 +83,13 @@ export function normalizePaperDocument(raw: unknown): PaperDocument | null {
   }
 }
 
-function arxivCategoryFromKeywords(keywords: string[]): string | null {
+function categoryLabelForDocument(
+  contentType: string,
+  keywords: string[]
+): string | null {
+  if (contentType.toLowerCase() === 'book') {
+    return 'Book'
+  }
   const cat = keywords.find((k) => /^(cs\.|q-fin|astro-ph|math)/i.test(k))
   return cat ?? null
 }
@@ -270,7 +276,7 @@ export async function fetchPaperCardData(id: string): Promise<PaperCardData | nu
     ...doc,
     citesCount: graph?.cites.length ?? 0,
     citedByCount: graph?.citedBy.length ?? 0,
-    categoryLabel: arxivCategoryFromKeywords(doc.keywords),
+    categoryLabel: categoryLabelForDocument(doc.contentType, doc.keywords),
   }
 }
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { FlowProvider } from '@onflow/react-sdk'
+import ConvexClientProvider from '@/components/ConvexClientProvider'
 
 const appUrl = typeof window !== 'undefined'
   ? window.location.origin
@@ -8,6 +9,7 @@ const appUrl = typeof window !== 'undefined'
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
+    <ConvexClientProvider>
     <FlowProvider
       config={{
         accessNodeUrl: 'https://rest-mainnet.onflow.org',
@@ -23,5 +25,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     >
       {children}
     </FlowProvider>
+    </ConvexClientProvider>
   )
 }

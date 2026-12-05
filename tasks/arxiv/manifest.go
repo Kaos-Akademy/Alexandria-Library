@@ -38,8 +38,15 @@ type ArxivEntry struct {
 	Version       string   `json:"version,omitempty"`        // e.g., "v5"
 
 	// Populated by upload step
-	TxID  string `json:"tx_id,omitempty"`
-	Error string `json:"error,omitempty"`
+	TxID         string        `json:"tx_id,omitempty"`
+	CitationTxs  []CitationTx  `json:"citation_txs,omitempty"`
+	Error        string        `json:"error,omitempty"`
+}
+
+// CitationTx records one sealed add_citation transaction for Convex sync.
+type CitationTx struct {
+	CitedID string `json:"cited_id"`
+	TxID    string `json:"tx_id"`
 }
 
 // LoadManifest reads and parses a manifest JSON file.

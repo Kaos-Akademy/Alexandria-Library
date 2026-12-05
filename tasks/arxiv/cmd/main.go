@@ -43,6 +43,8 @@ func main() {
 	network      := fs.String("network", "mainnet", "Flow network")
 	contract     := fs.String("contract", "AlexandriaV3_1", "transaction namespace (AlexandriaV2, AlexandriaV3, or AlexandriaV3_1)")
 	repoRootFlag := fs.String("repo-root", "", "absolute path to repo root (defaults to cwd)")
+	limit        := fs.Int("limit", 0, "max entries to seed (papers default 15, books default 8)")
+	maxCitations := fs.Int("max-citations", arxiv.DefaultMaxCitations, "max citation edges per paper on fetch")
 	_ = fs.Parse(os.Args[2:])
 
 	// Resolve repo root
@@ -64,9 +66,31 @@ func main() {
 	manifestPath := arxiv.ManifestPath(repoRoot, *manifestName)
 
 	switch cmd {
+	case "seed":
+		seedLimit := *limit
+		if seedLimit <= 0 {
+			seedLimit = 15
+		}
+		fmt.Printf("Seeding papers into %s (limit %d)\n\n", manifestPath, seedLimit)
+		if _, err := arxiv.SeedStrategySources(manifestPath, seedLimit, nil); err != nil {
+			fmt.Fprintf(os.Stderr, "seed error: %v\n", err)
+			os.Exit(1)
+		}
+
+	case "seed-books":
+		bookLimit := *limit
+		if bookLimit <= 0 {
+			bookLimit = 8
+		}
+		fmt.Printf("Seeding strategy books into %s (limit %d)\n\n", manifestPath, bookLimit)
+		if _, err := arxiv.SeedStrategyBooks(manifestPath, bookLimit, nil); err != nil {
+			fmt.Fprintf(os.Stderr, "seed-books error: %v\n", err)
+			os.Exit(1)
+		}
+
 	case "fetch":
 		fmt.Printf("Fetching manifest: %s\n\n", manifestPath)
-		if err := arxiv.FetchAll(manifestPath); err != nil {
+		if err := arxiv.FetchAll(manifestPath, *maxCitations); err != nil {
 			fmt.Fprintf(os.Stderr, "fetch error: %v\n", err)
 			os.Exit(1)
 		}
@@ -76,6 +100,14 @@ func main() {
 		fmt.Printf("Network: %s  Signer: %s\n\n", *network, *signer)
 		if err := arxiv.UploadAll(manifestPath, repoRoot, *network, *signer, *contract); err != nil {
 			fmt.Fprintf(os.Stderr, "upload error: %v\n", err)
+			os.Exit(1)
+		}
+
+	case "upload-books":
+		fmt.Printf("Uploading books manifest: %s\n", manifestPath)
+		fmt.Printf("Network: %s  Signer: %s\n\n", *network, *signer)
+		if err := arxiv.UploadBooksAll(manifestPath, repoRoot, *network, *signer, *contract); err != nil {
+			fmt.Fprintf(os.Stderr, "upload-books error: %v\n", err)
 			os.Exit(1)
 		}
 
@@ -116,19 +148,28 @@ func printUsage() {
 	fmt.Println(`arXiv ingestion pipeline for the Alexandria Library
 
 Commands:
-  fetch   Fetch metadata from arXiv + Semantic Scholar for all pending papers
-  upload  Send add_paper transactions to mainnet for all ready papers
-  reset   Set status failed -> ready for every failed manifest entry
-  status  Print current status of every entry in the manifest
+  seed          Query arXiv q-fin categories and append pending ids to a manifest
+  seed-books    Query Gutendex for strategy-relevant books (status=ready)
+  fetch         Fetch metadata from arXiv + Semantic Scholar for all pending papers
+  upload        Send add_paper transactions for all ready papers
+  upload-books  Send add_document transactions for all ready books
+  reset         Set status failed -> ready for every failed manifest entry
+  status        Print current status of every entry in the manifest
 
 Flags (all optional):
-  --manifest    manifest name under tasks/arxiv/manifests/ (default: first_batch)
-  --signer      flow.json account alias                   (default: mainnet-Alexandria-II)
-  --network     Flow network                              (default: mainnet)
-  --repo-root   absolute path to repo root                (default: cwd)
+  --manifest       manifest name under tasks/arxiv/manifests/ (default: first_batch)
+  --signer         flow.json account alias                   (default: mainnet-Alexandria-II)
+  --network        Flow network                              (default: mainnet)
+  --contract       Cadence tx folder name                    (default: AlexandriaV3_1)
+  --limit          seed / seed-books cap                     (default: 15 papers / 8 books)
+  --max-citations  citation cap per paper on fetch           (default: 100)
+  --repo-root      absolute path to repo root                (default: cwd)
 
 Examples:
-  go run tasks/arxiv/main.go fetch
-  go run tasks/arxiv/cmd/main.go upload --signer mainnet-Alexandria-II
-  go run tasks/arxiv/main.go status`)
+  go run tasks/arxiv/cmd/main.go seed --manifest strategy_sources --limit 15
+  go run tasks/arxiv/cmd/main.go fetch --manifest strategy_sources --max-citations 20
+  go run tasks/arxiv/cmd/main.go upload --manifest strategy_sources
+  go run tasks/arxiv/cmd/main.go seed-books --manifest strategy_books --limit 8
+  go run tasks/arxiv/cmd/main.go upload-books --manifest strategy_books
+  go run tasks/arxiv/cmd/main.go status`)
 }

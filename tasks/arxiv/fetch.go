@@ -91,14 +91,28 @@ var categoryKeywords = map[string][]string{
 	"stat.ML":  {"machine-learning", "statistics"},
 }
 
+var qFinFamilyTag = map[string]string{
+	"q-fin.TR": "trading",
+	"q-fin.PM": "portfolio",
+	"q-fin.ST": "statistical-finance",
+	"q-fin.CP": "computational-finance",
+}
+
 // keywordsForCategory returns a keyword set for an arXiv primary category.
 // Always includes the raw category string itself (e.g., "cs.CL").
 func keywordsForCategory(cat string) []string {
 	// Normalize: "astro-ph.CO" → look for "astro-ph.CO" then "astro-ph"
 	kws := []string{cat}
+	if strings.HasPrefix(cat, "q-fin") {
+		kws = append(kws, "q-fin", "strategy-source")
+		if tag, ok := qFinFamilyTag[cat]; ok {
+			kws = append(kws, tag)
+		}
+		return dedupeStrings(kws)
+	}
 	if mapped, ok := categoryKeywords[cat]; ok {
 		kws = append(kws, mapped...)
-		return kws
+		return dedupeStrings(kws)
 	}
 	// Try parent category (e.g., "astro-ph.CO" → "astro-ph")
 	if idx := strings.Index(cat, "."); idx != -1 {
@@ -107,7 +121,21 @@ func keywordsForCategory(cat string) []string {
 			kws = append(kws, mapped...)
 		}
 	}
-	return kws
+	return dedupeStrings(kws)
+}
+
+func dedupeStrings(ss []string) []string {
+	out := make([]string, 0, len(ss))
+	seen := map[string]bool{}
+	for _, s := range ss {
+		s = strings.TrimSpace(s)
+		if s == "" || seen[s] {
+			continue
+		}
+		seen[s] = true
+		out = append(out, s)
+	}
+	return out
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -155,7 +183,7 @@ func primaryCategory(cats []arxivCategory) string {
 
 // ── HTTP helpers ──────────────────────────────────────────────────────────────
 
-var httpClient = &http.Client{Timeout: 30 * time.Second}
+var httpClient = &http.Client{Timeout: 60 * time.Second}
 
 func get(url string) ([]byte, error) {
 	resp, err := httpClient.Get(url)
@@ -167,6 +195,24 @@ func get(url string) ([]byte, error) {
 		return nil, fmt.Errorf("GET %s: status %d", url, resp.StatusCode)
 	}
 	return io.ReadAll(resp.Body)
+}
+
+func getWithRetry(url string, attempts int) ([]byte, error) {
+	if attempts < 1 {
+		attempts = 1
+	}
+	var last error
+	for i := 0; i < attempts; i++ {
+		body, err := get(url)
+		if err == nil {
+			return body, nil
+		}
+		last = err
+		if i+1 < attempts {
+			time.Sleep(time.Duration(i+1) * 2 * time.Second)
+		}
+	}
+	return nil, last
 }
 
 // ── arXiv fetch ───────────────────────────────────────────────────────────────
@@ -191,14 +237,17 @@ func FetchArxiv(id string) (arxivEntry, error) {
 
 // ── Semantic Scholar citations ─────────────────────────────────────────────────
 
-// maxCitations is the upper bound on citation IDs stored per paper.
+// DefaultMaxCitations is the upper bound on citation IDs stored per paper when not overridden.
 // Each citation ID is ~15 chars; 100 citations ≈ 1,500 chars — well within tx limit.
-const maxCitations = 100
+const DefaultMaxCitations = 100
 
 // FetchCitations retrieves arXiv IDs of papers cited by the given paper.
 // Uses the Semantic Scholar public API (no key required, ~1 req/sec).
 // Returns only references that have an arXiv ID; non-arXiv refs are skipped.
-func FetchCitations(arxivID string) ([]string, error) {
+func FetchCitations(arxivID string, limit int) ([]string, error) {
+	if limit <= 0 {
+		limit = DefaultMaxCitations
+	}
 	url := fmt.Sprintf(
 		"https://api.semanticscholar.org/graph/v1/paper/arXiv:%s?fields=references.externalIds",
 		arxivID,
@@ -226,7 +275,7 @@ func FetchCitations(arxivID string) ([]string, error) {
 			ids = append(ids, cid)
 			seen[cid] = true
 		}
-		if len(ids) >= maxCitations {
+		if len(ids) >= limit {
 			break
 		}
 	}
@@ -239,7 +288,10 @@ func FetchCitations(arxivID string) ([]string, error) {
 // It calls the arXiv Atom API first (always succeeds for valid IDs) and then
 // Semantic Scholar for citation data (failure is non-fatal).
 // Callers should call time.Sleep(1 * time.Second) between calls to respect rate limits.
-func FetchPaper(id string) (ArxivEntry, error) {
+func FetchPaper(id string, maxCitations int) (ArxivEntry, error) {
+	if maxCitations <= 0 {
+		maxCitations = DefaultMaxCitations
+	}
 	// 1. arXiv metadata
 	raw, err := FetchArxiv(id)
 	if err != nil {
@@ -264,15 +316,21 @@ func FetchPaper(id string) (ArxivEntry, error) {
 	// Year
 	year := parseYear(raw.Published)
 
-	// Category / keywords
+	// Category / keywords (prefer primary; also index any q-fin secondary category)
 	cat := primaryCategory(raw.Categories)
 	keywords := keywordsForCategory(cat)
+	for _, c := range raw.Categories {
+		term := strings.TrimSpace(c.Term)
+		if strings.HasPrefix(term, "q-fin") && term != cat {
+			keywords = dedupeStrings(append(keywords, keywordsForCategory(term)...))
+		}
+	}
 
 	// Version from the abs URL (the feed <id> element)
 	version := versionFromAbsURL(raw.ID)
 
 	// 2. Semantic Scholar citations (1 sec rate limit — caller handles sleep)
-	citeIDs, citErr := FetchCitations(id)
+	citeIDs, citErr := FetchCitations(id, maxCitations)
 	if citErr != nil {
 		// Non-fatal: log and continue without citations
 		fmt.Printf("    [warn] citations for %s: %v\n", id, citErr)
@@ -296,7 +354,10 @@ func FetchPaper(id string) (ArxivEntry, error) {
 // FetchAll fetches metadata for all "pending" entries in the manifest.
 // Saves progress to disk after each successful fetch (so a partial run is resumable).
 // Obeys a 1-second inter-request delay to respect both APIs' rate limits.
-func FetchAll(manifestPath string) error {
+func FetchAll(manifestPath string, maxCitations int) error {
+	if maxCitations <= 0 {
+		maxCitations = DefaultMaxCitations
+	}
 	m, err := LoadManifest(manifestPath)
 	if err != nil {
 		return err
@@ -318,7 +379,7 @@ func FetchAll(manifestPath string) error {
 		}
 
 		fmt.Printf("[%d/%d] Fetching %s...\n", done+1, pending, e.ID)
-		paper, err := FetchPaper(e.ID)
+		paper, err := FetchPaper(e.ID, maxCitations)
 		if err != nil {
 			fmt.Printf("    [FAIL] %v\n", err)
 			e.Status = "failed"

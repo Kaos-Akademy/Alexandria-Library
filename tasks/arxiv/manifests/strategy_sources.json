@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "2612.05866",
+      "status": "uploaded",
+      "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+      "authors": [
+        "Yiyao Yang"
+      ],
+      "abstract": "Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchronizing order flows across the market. Exploiting the public launch of GPT4 as an exogenous shock in a 24/7 digital asset market free of trading halts, we employ a triple-difference (DDD) design across 20 major digital assets, comparing news-intensive to news-sparse digital assets during acute information arrivals. We uncover a fundamental efficiency-fragility trade-off: while foundation LLMs compress effective bid-ask spreads and accelerate intraday price discovery during news shocks, they simultaneously trigger a 48.30% surge in intraday flash crash tail risk. Using explainable machine learning, including Extreme Gradient Boosting (XGBoost) and Shapley Additive Explanations (SHAP), along with non-parametric bootstrap mediation, we show that non-linear cross-asset algorithmic crowding mediates 47.22% of the tail-risk amplification, whereas granular order splitting acts as a benign liquidity-provision mechanism. At the systemic level, unsupervised regime-switching and network structure analyses reveal that AI-driven synchronization increases latent contagion-regime occupancy, intensifies cross-group return co-movement, and expands multi-asset co-crash breadth by 54.57%. These findings remain robust to macroeconomic confounders, placebo falsifications, and alternative microstructure specifications. Finally, a friction-adjusted out-of-sample backtest demonstrates that conditioning market-making exposure on real-time crowding signals substantially mitigates flash-crash drawdowns. Overall, model homogeneity in AI trading acts as a novel channel of endogenous systemic fragility, underscoring the need for crowding-aware risk controls.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "stat.AP"
+      ],
+      "arxiv_category": "stat.AP",
+      "version": "v1",
+      "tx_id": "6df40cd05a71797352a505b74e689e59db8f08744cc3d18bdf51a893fadbbf9b"
+    },
+    {
+      "id": "2612.02319",
+      "status": "uploaded",
+      "title": "Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test",
+      "authors": [
+        "Henry Zhang"
+      ],
+      "abstract": "Spot bitcoin and ether ETFs trade options during US market hours, while the coins they hold trade all weekend. Does Friday's options flow in these ETFs predict the weekend crypto move? We test this with the printed flow that retail traders see: notable prints recorded by a commercial flow provider on IBIT, ETHA, FBTC, GBTC, ARKB and BITO, labelled bullish or bearish by the usual aggressor and type rules. A pre-specified grid of 12 Friday signals against seven weekend targets, on 60 weekends from July 2025 to September 2026, finds nothing: the lowest p-value among 84 cells is 0.011 against a Bonferroni bar of 0.0006, the flow's direction call is right 50% of the time at 48 hours, and the lowest raw p-values belong to two naive baselines. Sixty weekends can only detect a rank correlation above about 0.43, so this rules out a large effect, not a moderate one. A second grid, written after the first was read, pools flow over 1 to 20 days and looks up to two weeks ahead. The sign is contrarian almost everywhere, but most of the apparent strength is a regime: the 20-day call share trends strongly over the sample, and its predictive correlation shrinks from -0.26 to about -0.11 once both series are detrended. One cell stands out: 20-day basket bull share against the two-week ETH return (Spearman -0.42, -0.41 detrended, present in both halves). It does not clear the grid's bar (Bonferroni-adjusted p about 0.3), though robust to overlapping two-week returns (Hansen-Hodrick t = -3.3; -0.46 and -0.37 on two non-overlapping halves). Found in-sample, on one asset, with no known mechanism, it is hypothesis generation. We froze it as a rule with fixed acceptance criteria, judged once after 25 resolved non-overlapping Friday calls from 9 October 2026. That takes about two years. By simulation the criteria pass a null signal in under 2% of paths and a signal half the in-sample size in about a third.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "version": "v1",
+      "tx_id": "3251adc0a544e8c1e66fb18a08f2cf1ade6993669c6220d45e0c1020b99778d1"
+    },
+    {
+      "id": "2612.02302",
+      "status": "uploaded",
+      "title": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
+      "authors": [
+        "Henry Zhang"
+      ],
+      "abstract": "The most popular technical-analysis scripts on retail charting platforms are not textbook indicators but drawn constructs: Fibonacci retracements, regression channels, moving-average ribbons, recency-weighted support levels and pivot-anchored channels. Testing each script would test its author. We instead extract the small number of falsifiable premises the scripts share and test each one, at its conventional parameters, with one frozen rule and no parameter search. We add eight textbook oscillator claims, the volatility-squeeze premise, five pivot-anchored channel claims at a published script's defaults, a 232-cell grid of single-condition daily rules, and a hidden-Markov-model (HMM) regime trading system. Every test was pre-registered, run through one open-source engine with a fixed battery of nine gates, judged on a session-weighted portfolio mean, and compared with simply being long. Nothing is supported. One premise, a rising regression channel bought at its lower band, passed all nine discovery gates and then lost 22 bps per session in validation. In validation every drawn-construct premise did worse than being long, the 0.618 Fibonacci decile was beaten by both of its neighbours in both windows, the squeeze preceded moves half the size of an ordinary session, and channel breakouts reverted on both sides at once. All four discovery passers in the rule grid were one feature in both directions, an artifact of a window in which being invested paid. We report every rule, and we explain why several holdouts were deliberately left unread.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "version": "v1",
+      "tx_id": "bb72cd55c1c881b3e697ba13283953e864c86d8b9b051eddcb1a5002374c2f45"
+    },
+    {
+      "id": "2612.01811",
+      "status": "uploaded",
+      "title": "Augmenting LSTM performance on financial time series forecasting via architecture search",
+      "authors": [
+        "Gianluca Peri",
+        "Francesco D'Angelo",
+        "Andrea Nocentini",
+        "Pier Paolo Panti",
+        "Duccio Fanelli"
+      ],
+      "abstract": "Modern machine learning models for financial time series forecasting, e.g. DeepLOB, leverage ad hoc architectures, characterized by strong inductive biases, to achieve state-of-the-art performance. We show that the architectural tailoring can be avoided, with minimal performance losses, by deploying appropriate NAS (Neural Architecture Search) techniques on LSTM (Long Short-Term Memory) models. The result of this novel paradigm is a machine learning framework capable of working on diverse kinds of financial time series data (e.g. top-of-the-book data, full LOB, etc.) without any adjustments. Furthermore, our benchmarking efforts employ the lens of classification-with-rejection, that to the best of the authors' knowledge has not been used before in this context, despite its relevance for it.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "cs.LG",
+        "machine-learning",
+        "deep-learning",
+        "artificial-intelligence"
+      ],
+      "arxiv_category": "cs.LG",
+      "version": "v2"
+    },
+    {
+      "id": "2612.01403",
+      "status": "uploaded",
+      "title": "The critical transaction cost in market impact games: a proof for convex decay kernels, and counterexamples",
+      "authors": [
+        "Akash Deep",
+        "Svetlozar T. Rachev"
+      ],
+      "abstract": "We study critical quadratic transaction costs in discrete-time market impact games with transient price impact. Equilibrium strategies are linear combinations of two basis vectors, one for the common part of the traders' inventories and one for their differences, and for small costs these vectors can contain trades of opposite signs. For nonnegative, convex, nonincreasing, nonconstant decay kernels we prove that both vectors are nonnegative on arbitrary trading grids at and above universal cost levels, which settles conjectures of Schied and Zhang and of Luo and Schied for such kernels. If the kernel is continuous at the origin, the levels are sharp: below them, negative components appear on grids with a sufficiently short first or last step. The result for the common-inventory vector allows several traders and a common risk aversion with a convex variance function. For the other vector a backward recursion needs only monotone decay and a nondecreasing variance function, and it gives the exact level of a fixed grid when the last step is binding. Rational counterexamples show that positive definiteness alone does not ensure nonnegativity, and that monotonicity alone does not suffice for the common-inventory vector. We characterise when nonnegative basis vectors produce one-directional individual trades and exhibit buy-backs above the universal level. The proof applies the second-difference operator of the grid and a nonnegative null-vector argument. Exact-arithmetic checks and a documented Lean formalisation support specified parts of the analysis; analytic inputs and the limits of the verification are stated separately.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "version": "v1",
+      "tx_id": "d55df7144ea277d6fab980786fab055d3e52335a3ee0af5935e1f2e8bb90e050"
+    },
+    {
+      "id": "2612.01108",
+      "status": "uploaded",
+      "title": "Settlement Observability under CFTC Section 16.03: Part I: What the Disclosure Record Can Identify",
+      "authors": [
+        "Maksym Nechepurenko"
+      ],
+      "abstract": "The Commodity Futures Trading Commission (CFTC) has adopted new reporting requirements for certain event contracts. We audit Section 16.03 against three duration targets: source publication to exchange determination, its collector-relative counterpart, and determination to a venue settlement state. The settlement items added by Section 16.03(b)(2) name the event's time and date, conditional on occurrence, and a determining source. They do not themselves supply the source-publication, determination, or settlement-state timestamps needed for these targets. The mandate therefore does not guarantee direct evaluation. Identification depends on additional records and their semantic binding. We bind endpoints to predicates, retain precision and observation assumptions, and compute compatible duration ranges using classical difference constraints. Outputs distinguish points, finite intervals, one-sided bounds, unbounded ranges, and targets that cannot yet be evaluated. Observationally equivalent histories show why public records need not identify account cash availability without an additional link. Constructed examples address stale negative observations, shared clock error, reduced timestamp precision, and inconsistent evidence. Exact-arithmetic calculations are checked by exhaustive assignment enumeration within 120 sampled closed systems and 2,300 sampled strict systems. No venue latency is estimated. A proposed, unregistered protocol specifies a small Consumer Price Index (CPI) contract case series after 29 January 2027. The contribution is an auditable application of established identification and temporal-reasoning methods to the disclosure regime, with a prospective test of its practical information content.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.TR",
+        "q-fin",
+        "strategy-source",
+        "trading"
+      ],
+      "arxiv_category": "q-fin.TR",
+      "citations": [
+        "2610.00183",
+        "2609.16642",
+        "2610.00165",
+        "2609.15373"
+      ],
+      "version": "v1",
+      "tx_id": "35c005af27d1ab8630e3e4b1f3f92ef0541cad758ed00f6cff260e4c57dc938e"
+    },
+    {
+      "id": "2611.41813",
+      "status": "uploaded",
+      "title": "NoLBERT Calls It: What Managers Will Say, and When the Market Knows It",
+      "authors": [
+        "Kevin Foley",
+        "Jonathan Hartadi",
+        "Shivesh Prakash",
+        "Hino Wirachapong Suwanphibun",
+        "Swapnil Vatsal"
+      ],
+      "abstract": "Kalshi sells contracts that pay a dollar if a company's executives say a given word on their next earnings call. We show that a language model with no view of the future can forecast these words, and that a week before the call it knows something the market does not. NoLBERT-Mentions reads a firm's two previous calls through NoLBERT-Calls, an encoder pretrained on text from 1976 to 1995 and adapted to calls up to 2023, and adds the word's mention history. On 70,231 contracts from 2025-26 calls it improves on a history-only model by 2.7% in Brier score, level with encoders pretrained on modern financial and web text. Added to the Kalshi price a week before the call, it cuts the price's Brier score by 2.3%; the price then moves a third of the way toward the model, as far as the outcomes justify, and has caught up by the hour of the call. Trading on the disagreement earns +5.4 cents per contract after fees on later calls (t = 3.7), against +0.3 cents for the same rule on the price alone. Backtests on the years an encoder has read flatter FinBERT-Calls 5.5 times as much as NoLBERT-Calls.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.GN",
+        "q-fin",
+        "strategy-source"
+      ],
+      "arxiv_category": "q-fin.GN",
+      "version": "v1",
+      "tx_id": "99154e2a70f6ad5380be6ec6d051085eac6c3c2da5505b7d30508400813dcf70"
+    },
+    {
+      "id": "2611.41626",
+      "status": "uploaded",
+      "title": "A Portfolio Underwriting AMM for Tail Liquidity in Rare-Event Prediction Markets",
+      "authors": [
+        "Weilin Li",
+        "Stefanos Chaliasos",
+        "Jiahua Xu"
+      ],
+      "abstract": "Prediction market prices are read as probability forecasts, but for rare events they are expensive to back: selling a claim on a low-probability outcome locks nearly its full payout as collateral, so block-sized depth is scarce. Pooling the capital alone does not solve this: a price-bounded, never-default provider serves at most $O(K)$ claims per reserve $K$. To lift this ceiling, we introduce puAMM, an AMM that sells rare-event claims on $n$ markets and underwrites their aggregate liability with one shared reserve, given a joint distribution of outcomes. Two CVaR protections define the mechanism: premiums must cover the average payout over the worst $σ_2$-fraction of outcomes, and premiums plus reserve must cover it over the rarer $σ_1$-fraction, while traders bear a proportional haircut with probability at most $σ_1$. It is provably the frontier of the two protections, and it certifies $Ω(\\sqrt{n})K$ notional per reserve $K$ across $n$ independent rare-event markets, with markup vanishing as $n$ grows. Numerical experiments show that at $(n,p)=(100,0.02)$ one reserve dollar backs 55.34 dollars of claims, 54.2 times the full-collateral ceiling, and that leverage tracks how rarely rare events coincide, not merely how rare they are. On Polymarket order books outside the most liquid quartile, where 10K shares cost 6.6 times the mid, puAMM is the cheaper or only venue in 64% of markets at 10K shares and in nearly every market at 100K. A replay on 907 rare-event markets is consistent with independence and shows no insolvency.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "cs.GT"
+      ],
+      "arxiv_category": "cs.GT",
+      "version": "v1",
+      "tx_id": "3bb3f914ac6edab5784b10d3303d03286cfcb0db82ee3b7085d9dd260e196368"
+    },
+    {
+      "id": "2612.04137",
+      "status": "uploaded",
+      "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+      "authors": [
+        "Joshua Rosaler",
+        "Keiko Kimura",
+        "Hanyi Chen",
+        "Guanchao Feng",
+        "Dan Mbanga"
+      ],
+      "abstract": "While most work on reinforcement learning for portfolio optimization assumes an action space of next-timestep portfolio weights, this study explores a novel approach in which the action space consists of recommended active weights with respect to a given benchmark. By asking the RL agent to learn only tilts with respect to a given set of benchmark weights rather than full portfolio weights, this approach reduces the burden placed on the RL agent in its goal to surpass the benchmark. Focusing on information ratio as the central measure of out-of-sample performance, we introduce the differential information ratio - a straightforward generalization to the context of active management of (Moody \u0026 Saffell, 1998)'s differential Sharpe ratio - as our reward function. Like (Sood et al, 2026), who use the differential Sharpe ratio for their RL reward, we compare our RL approach to strategies based on traditional mean-variance-optimization (MVO) methods, but within the context of an active management approach, where the RL agent learns active weights with respect to a given benchmark and the reward is defined specifically with respect to the benchmark. As a proof of concept, we implement our study on a universe of 11 SPY GICs sector ETFs for both a cap-weighted benchmark (SPY), and an equal-weighted benchmark, showing that our active RL-based methodology surpasses both benchmarks and the corresponding active MVO-based strategies.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.CP",
+        "q-fin",
+        "strategy-source",
+        "computational-finance"
+      ],
+      "arxiv_category": "q-fin.CP",
+      "citations": [
+        "2602.17098",
+        "2003.06497",
+        "2002.05780",
+        "1911.10107",
+        "1907.01503",
+        "1811.07522",
+        "1707.06347"
+      ],
+      "version": "v1",
+      "tx_id": "bfc81cfc02e8c987dbb69848ef1292f15087cc2acf469a008588bb2b44127c95"
+    },
+    {
+      "id": "2612.04096",
+      "status": "uploaded",
+      "title": "Diffusion of the correlation matrix of stock returns: empirical patterns and a model driven by the volatility of risk factors",
+      "authors": [
+        "Sebastien Valeyre"
+      ],
+      "abstract": "Measuring how the correlation matrix of stock returns changes over time is difficult, because the changes of the true matrix are hidden by measurement noise. We use five minute returns and reduce the matrix of 500 stocks to 23 market-neutral risk factors built from financial information, which makes it possible to measure the increments of the matrix. We characterise them by two patterns: the growth with the time lag of their largest eigenvalue, and the distribution of their eigenvalues. We consider a model in which only the volatilities of the risk factors are stochastic, a stochastic volatility model with constant correlations applied to the factors instead of the assets. Because the factors are not orthogonal, this is sufficient to make the eigenvectors diffuse: the leading eigenvectors are invested, at each date, in the factors that are the most volatile at that date. We compare this model with five standard models, based on Wishart processes, on the Wright-Fisher diffusion and on random walks on rotation matrices. Each model is calibrated on a single parameter, and the models are judged on the quantities that were not used in the calibration. The model driven by the factor volatilities is the closest to the measurements",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1",
+      "tx_id": "7cf494adf3faae89eaf2d96179f3313210d6be856585fb998cecfcb6d945fd9f"
+    },
+    {
+      "id": "2612.03106",
+      "status": "uploaded",
+      "title": "Scaling Past Memorization",
+      "authors": [
+        "Bradford Levy",
+        "Humzah Merchant"
+      ],
+      "abstract": "A burgeoning literature highlights that AI models exhibit look-ahead bias when evaluated on tasks involving information prior to their knowledge cutoffs. However, this literature largely examines models developed under a scaling paradigm different from that used for modern models. We explore whether this concern is still relevant under the current model development regime. Using a controlled experiment and an observational study of more than 160 model checkpoints, we find that the answer is nuanced. Specifically, scaling training data size for a fixed model capacity attenuates memorization but does so comparatively slowly such that memorization is not fully diminished even at extreme ratios of data to model capacity. Consequently, content or themes that appear repeatedly---such as macro trends, major events, or headline financial results---are very likely to be memorized by models.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "cs.AI",
+        "artificial-intelligence",
+        "machine-learning"
+      ],
+      "arxiv_category": "cs.AI",
+      "version": "v1",
+      "tx_id": "a8acb70b492c4bf1c55315fbc05a0f5f93aae12520253a93b38fcf6ef69342fb"
+    },
+    {
+      "id": "2612.02021",
+      "status": "uploaded",
+      "title": "Does End-to-End Portfolio Optimization Always Need Constrained Decision-Focused Learning?",
+      "authors": [
+        "Christian Abou Hamad",
+        "Dorian Delacour",
+        "Theodore Gourgues-Nassans",
+        "Carl Handouka",
+        "Lucien Pena",
+        "Christian Bongiorno"
+      ],
+      "abstract": "End-to-end portfolio learning trains a covariance model directly on the realized risk of the portfolio it produces. When an investor cannot sell short, it feels natural to train with the same long-only optimizer used in practice. We test whether this alignment actually helps or whether forbidding short sales instead blocks the learning signal. Because a long-only minimum-variance portfolio holds only a small fraction of the stocks in a large market, small changes to the predicted risk or correlations of excluded stocks do not move the weights; as a result, most entries of the covariance matrix receive zero direct gradient during training. We test this effect over 26 years of US equities (2000-2025, 1,000 stocks per rebalance), comparing identical covariance networks trained under three rules: unconstrained (allowing short sales), long-only, and an intermediate limit allowing short exposure of up to 5% of capital. When tested on long-only portfolios, all three networks achieve nearly the same risk, with unconstrained and long-only training differing by less than 1% in variance. When tested on long-short portfolios, however, the long-only-trained network performs poorly, increasing realized variance by about 30% and trailing in 24 of 26 years. Allowing a total short exposure of up to 5% of capital during just ten additional training epochs removes approximately half of this excess variance, with little change in long-only risk. Comparing the learned matrices on simple long-short stock spreads shows that long-only training distorts how the model prices market risk (high- versus low-beta stocks), an error that stays hidden while constraints clamp the weights and surfaces as soon as short sales are allowed. Training a single covariance network using the simple unconstrained formula therefore works across mandates without the extra cost or blind spots of constrained-optimization layers.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1"
+    },
+    {
+      "id": "2612.01559",
+      "status": "uploaded",
+      "title": "The construction premium",
+      "authors": [
+        "Christoph Scheuch",
+        "Stefan Voigt"
+      ],
+      "abstract": "Factors that sort on the same characteristic earn different alphas, depending on how they are constructed. Across 23,040 specifications of each of 170 characteristics, a Bayesian hierarchical model separates the alpha of a characteristic from the construction premium of each choice. Out of sample, the factors with the largest construction premium earn a CAPM alpha 3.5% per year higher than those with the smallest, with a Sharpe ratio of 1.56. The factors earn this construction premium in microcaps and through frequent trades. Trading costs absorb the premium from microcaps, and the premium from frequent trades when the characteristic changes fast.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1",
+      "tx_id": "e9669c8a038eb36520cb0b54cd158789bec6c9dff9394a0058baca689c453561"
+    },
+    {
+      "id": "2612.01061",
+      "status": "uploaded",
+      "title": "Uniform Estimation of Portfolio Fourth Moments in a Basis of Sign Symmetry",
+      "authors": [
+        "Xiaoyu Li",
+        "Zhizhou Sha",
+        "Shuozhe Li"
+      ],
+      "abstract": "We study uniform estimation of the portfolio fourth moment $m_4(w) = \\mathbb{E}\\langle w,x\\rangle^4$ over weights $w\\in\\mathbb{R}^n$ of $n$ assets from $T$ i.i.d. observations. Without structure, the minimax rate $\\sqrt{n/T}$ is attained only by exponential-time estimators, the sample cokurtosis tensor needs $T$ of order $n^2$ (sub-Gaussian case), and no polynomial-time procedure is known to succeed when $T$ is of order $n$. Motivated by even-core estimators, we analyze laws sign-symmetric in an orthogonal basis. In a known basis, normalizing $m_4(w)$ by the squared variance gives a quadratic form on the probability simplex, reducing uniform tensor control to entrywise matrix control: an $O(n^2T)$ median-of-means estimator attains uniform relative error $\\sqrt{μ\\log n/T}$ under eighth moments bounded by $μ$, matched by minimax lower bounds in $(n,T)$ for fixed $μ$ and jointly in $(n,μ,T)$ for $T\\geμ\\log n$. For an eigenbasis of an independent covariance estimate $\\widehatΣ$ in a factor model with $r$ sign-symmetric factors and a rotation-invariant bulk, only the $r$ factor directions matter, adding error $\\sqrt{μ_* r}\\|\\widehatΣ-Σ\\|_{\\mathrm{op}}/g$ on the scale $\\|Σ\\|_{\\mathrm{op}}^2\\|w\\|^4$ ($g$ the eigengap). A one-factor Gaussian lower bound of order $\\sqrt{nσ^2/(θT)}$ (for $T$ above a threshold of order $nσ^2θ/g^2$) links the rate to effective rank. We also derive the exact expectation of the HOSVD Gram matrix. Simulations confirm the contrast between relative and absolute scales and the bias floor without bulk rotation invariance, while studies on 49 daily industry portfolios show how non-stationarity and extreme-day concentration keep Gaussian and elliptical baselines competitive at moderate $T$.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "math.ST"
+      ],
+      "arxiv_category": "math.ST",
+      "version": "v1",
+      "tx_id": "4a23d167c6c3a7022e89fd5920eae43ea5c2b5954962fe24cac53bf0892bbe80"
+    },
+    {
+      "id": "2611.41189",
+      "status": "uploaded",
+      "title": "Anchored Identification of Market Regimes for Dynamic Asset Allocation",
+      "authors": [
+        "Antoine Allain",
+        "Florian Kogelbauer"
+      ],
+      "abstract": "A portfolio manager who allocates assets depending on market regimes needs the regimes to retain their economic meaning when the underlying model is re-estimated. We develop a semi-supervised procedure that uses economic templates and fourteen historical months selected as clear examples of crisis, inflation, expansion, or fragile market conditions to guide the identification of these regimes. Using twelve monthly macro-financial indicators from 1971 to 2026, we evaluate the procedure in Gaussian and Student-$t$ mixture models and hidden Markov models, with Hungarian matching and constrained expectation-maximization as benchmarks. From January 1990 through April 2026, the same three-asset allocation rule applied to the Student-$t$ hidden Markov model produced annualized sample Sharpe ratios of 1.19 under anchored identification, 0.98 under Hungarian matching, and 0.83 under constrained EM. The anchored strategy compounded at 9.16\\% per year with a maximum drawdown of 17.08\\%, compared with 7.01\\% growth and a 33.15\\% drawdown for equal weighting of the same three assets. Buy-and-hold US equities earned more, at 11.07\\% per year, and experienced a maximum drawdown of 50.95\\%.",
+      "year": 2026,
+      "language": "en",
+      "keywords": [
+        "q-fin.PM",
+        "q-fin",
+        "strategy-source",
+        "portfolio"
+      ],
+      "arxiv_category": "q-fin.PM",
+      "version": "v1",
+      "tx_id": "4bc19a854bf1643edf396379b31068d9918687ab8d45908103aa00349b54d5af"
+    }
+  ]
+}

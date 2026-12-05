@@ -42,14 +42,20 @@ func cadenceStrings(ss []string) cadence.Value {
 
 // ── UploadPaper ───────────────────────────────────────────────────────────────
 
+// UploadPaperResult is the outcome of uploading one paper entry.
+type UploadPaperResult struct {
+	PaperTxID    string
+	CitationTxs  []CitationTx
+}
+
 // UploadPaper sends add_paper, citations, and index shard txs for one entry.
 // contract is the flow transactions folder name (e.g. "AlexandriaV3").
-func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string, entry ArxivEntry) (string, error) {
+func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string, entry ArxivEntry) (UploadPaperResult, error) {
 	if contract == "" {
 		contract = "AlexandriaV3_1"
 	}
 	if entry.Title == "" {
-		return "", fmt.Errorf("entry %s has no title — run fetch first", entry.ID)
+		return UploadPaperResult{}, fmt.Errorf("entry %s has no title — run fetch first", entry.ID)
 	}
 
 	// Clamp abstract to 2000 chars to avoid bloated transactions.
@@ -88,9 +94,10 @@ func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string,
 		Args: args,
 	})
 	if result.Err != nil {
-		return "", result.Err
+		return UploadPaperResult{}, result.Err
 	}
 	paperTxID := result.TxID.Hex()
+	var citationTxs []CitationTx
 
 	for _, citedID := range entry.Citations {
 		citedID = strings.TrimSpace(citedID)
@@ -105,8 +112,12 @@ func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string,
 			},
 		})
 		if citResult.Err != nil {
-			return paperTxID, fmt.Errorf("add_citation %s -> %s: %w", entry.ID, citedID, citResult.Err)
+			return UploadPaperResult{PaperTxID: paperTxID, CitationTxs: citationTxs}, fmt.Errorf("add_citation %s -> %s: %w", entry.ID, citedID, citResult.Err)
 		}
+		citationTxs = append(citationTxs, CitationTx{
+			CitedID: citedID,
+			TxID:    citResult.TxID.Hex(),
+		})
 	}
 
 	indexTx := func(indexType, value string) error {
@@ -128,20 +139,20 @@ func UploadPaper(ctx context.Context, sender *sdksender.Sender, contract string,
 	}
 
 	if err := indexTx("type", "paper"); err != nil {
-		return paperTxID, err
+		return UploadPaperResult{PaperTxID: paperTxID, CitationTxs: citationTxs}, err
 	}
 	for _, author := range entry.Authors {
 		if err := indexTx("author", strings.TrimSpace(author)); err != nil {
-			return paperTxID, err
+			return UploadPaperResult{PaperTxID: paperTxID, CitationTxs: citationTxs}, err
 		}
 	}
 	for _, kw := range entry.Keywords {
 		if err := indexTx("keyword", strings.TrimSpace(kw)); err != nil {
-			return paperTxID, err
+			return UploadPaperResult{PaperTxID: paperTxID, CitationTxs: citationTxs}, err
 		}
 	}
 
-	return paperTxID, nil
+	return UploadPaperResult{PaperTxID: paperTxID, CitationTxs: citationTxs}, nil
 }
 
 // ── UploadAll ─────────────────────────────────────────────────────────────────
@@ -186,18 +197,26 @@ func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
 		fmt.Printf("[%d/%d] Uploading %q (%s)...\n", done+1, ready, e.Title, e.ID)
 
 		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
-		txID, uploadErr := UploadPaper(ctx, sender, contract, *e)
+		uploadResult, uploadErr := UploadPaper(ctx, sender, contract, *e)
 		cancel()
 
 		if uploadErr != nil {
-			fmt.Printf("    [FAIL] %v\n", uploadErr)
-			e.Status = "failed"
-			e.Error = uploadErr.Error()
+			if isDuplicateDocumentErr(uploadErr) {
+				fmt.Printf("    [SKIP] already on-chain\n")
+				e.Status = "uploaded"
+				e.Error = ""
+			} else {
+				fmt.Printf("    [FAIL] %v\n", uploadErr)
+				e.Status = "failed"
+				e.Error = uploadErr.Error()
+			}
 		} else {
-			fmt.Printf("    [OK] tx=%s\n", txID)
+			fmt.Printf("    [OK] tx=%s\n", uploadResult.PaperTxID)
 			e.Status = "uploaded"
-			e.TxID = txID
+			e.TxID = uploadResult.PaperTxID
+			e.CitationTxs = uploadResult.CitationTxs
 			e.Error = ""
+			NotifyConvexSync(*e, uploadResult.CitationTxs)
 		}
 
 		// Save after every entry
@@ -212,4 +231,8 @@ func UploadAll(manifestPath, repoRoot, network, signer, contract string) error {
 	fmt.Printf("\nUpload complete. uploaded=%d  failed=%d\n",
 		counts["uploaded"], counts["failed"])
 	return nil
+}
+
+func isDuplicateDocumentErr(err error) bool {
+	return err != nil && strings.Contains(err.Error(), "Document already exists")
 }
