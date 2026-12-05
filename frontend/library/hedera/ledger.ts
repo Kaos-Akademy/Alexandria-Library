@@ -1,4 +1,5 @@
 import {
+  Client,
   Status,
   TopicId,
   TopicMessageSubmitTransaction,
@@ -46,6 +47,37 @@ export type LedgerEntry =
   | HypothesisEntry
   | OutcomeEntry
 
+async function submitOne(
+  client: Client,
+  topicId: string,
+  entry: LedgerEntry
+): Promise<string> {
+  const json = JSON.stringify(entry)
+  const bytes = Buffer.byteLength(json, 'utf8')
+  if (bytes > HCS_MESSAGE_MAX_BYTES) {
+    throw new Error(
+      `HCS message exceeds ${HCS_MESSAGE_MAX_BYTES} bytes (got ${bytes})`
+    )
+  }
+
+  const tx = await new TopicMessageSubmitTransaction()
+    .setTopicId(TopicId.fromString(topicId))
+    .setMessage(json)
+    .execute(client)
+
+  const receipt = await tx.getReceipt(client)
+  if (receipt.status !== Status.Success) {
+    throw new Error(
+      `HCS submit failed: ${receipt.status.toString() ?? receipt.status}`
+    )
+  }
+  const seq = receipt.topicSequenceNumber
+  if (seq == null) {
+    throw new Error('HCS submit succeeded but topicSequenceNumber is missing')
+  }
+  return seq.toString()
+}
+
 /**
  * Submits a JSON ledger entry to the shared HCS topic.
  * @returns Topic sequence number as a string.
@@ -58,32 +90,31 @@ export async function writeLedgerEntry(entry: LedgerEntry): Promise<string> {
     )
   }
 
-  const json = JSON.stringify(entry)
-  const bytes = Buffer.byteLength(json, 'utf8')
-  if (bytes > HCS_MESSAGE_MAX_BYTES) {
+  const client = createHederaClient()
+  try {
+    return await submitOne(client, topicId, entry)
+  } finally {
+    client.close()
+  }
+}
+
+/** Submit earn then spend on one Hedera client (one connection per hop). */
+export async function writeLedgerEntryPair(
+  earn: TransactionEntry,
+  spend: TransactionEntry
+): Promise<{ earnSequence: string; spendSequence: string }> {
+  const topicId = process.env.HEDERA_TOPIC_ID?.trim()
+  if (!topicId) {
     throw new Error(
-      `HCS message exceeds ${HCS_MESSAGE_MAX_BYTES} bytes (got ${bytes})`
+      'Missing HEDERA_TOPIC_ID — run npm run hedera:setup and add the topic to .env.local'
     )
   }
 
   const client = createHederaClient()
   try {
-    const tx = await new TopicMessageSubmitTransaction()
-      .setTopicId(TopicId.fromString(topicId))
-      .setMessage(json)
-      .execute(client)
-
-    const receipt = await tx.getReceipt(client)
-    if (receipt.status !== Status.Success) {
-      throw new Error(
-        `HCS submit failed: ${receipt.status.toString() ?? receipt.status}`
-      )
-    }
-    const seq = receipt.topicSequenceNumber
-    if (seq == null) {
-      throw new Error('HCS submit succeeded but topicSequenceNumber is missing')
-    }
-    return seq.toString()
+    const earnSequence = await submitOne(client, topicId, earn)
+    const spendSequence = await submitOne(client, topicId, spend)
+    return { earnSequence, spendSequence }
   } finally {
     client.close()
   }

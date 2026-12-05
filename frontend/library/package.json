@@ -10,8 +10,11 @@
     "lint": "eslint .",
     "convex:dev": "convex dev",
     "sync:papers": "tsx scripts/sync-papers-to-convex.mts",
+    "test": "tsx --test hedera/**/*.test.ts app/**/*.test.ts",
     "hedera:setup": "tsx hedera/setup.ts",
-    "hedera:verify": "tsx hedera/verify.ts"
+    "hedera:verify": "tsx hedera/verify.ts",
+    "hedera:pay-verify": "tsx hedera/pay-verify.ts",
+    "hop:verify": "tsx hedera/hop-verify.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.34",
@@ -24,6 +27,8 @@
     "@onflow/react-sdk": "^0.20.0",
     "@radix-ui/react-dialog": "^1.1.15",
     "@tailwindcss/postcss": "^4.1.14",
+    "@x402/core": "^2.33.0",
+    "@x402/hedera": "^2.33.0",
     "ai": "^6.0.105",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

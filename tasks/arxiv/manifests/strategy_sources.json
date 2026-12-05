@@ -469,7 +469,7 @@
     },
     {
       "id": "2611.38503",
-      "status": "failed",
+      "status": "ready",
       "title": "Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree",
       "authors": [
         "Qiyu Zhang"
@@ -506,12 +506,11 @@
         "2408.06361",
         "2309.17322"
       ],
-      "version": "v1",
-      "error": "add_to_index type=\"paper\": context deadline exceeded"
+      "version": "v1"
     },
     {
       "id": "2611.37390",
-      "status": "failed",
+      "status": "ready",
       "title": "Don't Model the Price, Model the Investors: Price Forecasting through Agent Role Learning with On-Policy Distillation",
       "authors": [
         "Kelvin J. L. Koa",
@@ -537,8 +536,7 @@
         "trading"
       ],
       "arxiv_category": "cs.AI",
-      "version": "v1",
-      "error": "add_to_index keyword=\"trading\": context deadline exceeded"
+      "version": "v1"
     },
     {
       "id": "2611.35740",
@@ -2292,7 +2290,7 @@
     },
     {
       "id": "2610.36491",
-      "status": "ready",
+      "status": "uploaded",
       "title": "Simple Portfolios that Deliver Consistent Decent Returns",
       "authors": [
         "Oskar Edén Wallberg",
@@ -2308,7 +2306,8 @@
         "portfolio"
       ],
       "arxiv_category": "q-fin.PM",
-      "version": "v1"
+      "version": "v1",
+      "tx_id": "d5273d2687e05a8024053431ce8ac616132a20ee1a1500d0efdafb554ebde8ec"
     },
     {
       "id": "2610.34153",
@@ -3356,7 +3355,7 @@
     },
     {
       "id": "2407.16103",
-      "status": "failed",
+      "status": "uploaded",
       "title": "Reinforcement Learning Pair Trading: A Dynamic Scaling approach",
       "authors": [
         "Hongshen Yang",
@@ -3387,7 +3386,7 @@
         "1812.05905"
       ],
       "version": "v2",
-      "error": "add_to_index keyword=\"trading\": context deadline exceeded"
+      "tx_id": "9485ad217bcb1c609e42c2cd6e7169352ba243549ebac558fe4e728b24e1f5f7"
     },
     {
       "id": "1701.03960",
@@ -3432,7 +3431,7 @@
     },
     {
       "id": "2601.03927",
-      "status": "ready",
+      "status": "uploaded",
       "title": "A comprehensive review and analysis of different modeling approaches for financial index tracking problem",
       "authors": [
         "Vrinda Dhingra",
@@ -3449,11 +3448,12 @@
         "portfolio"
       ],
       "arxiv_category": "q-fin.PM",
-      "version": "v1"
+      "version": "v1",
+      "tx_id": "1de27c652e70aa33992d1416b33fd88ef7ddc5758c0073264ff14a875a473056"
     },
     {
       "id": "2601.17021",
-      "status": "ready",
+      "status": "uploaded",
       "title": "Regret-Driven Portfolios: LLM-Guided Smart Clustering for Optimal Allocation",
       "authors": [
         "Muhammad Abro",
@@ -3469,11 +3469,12 @@
         "portfolio"
       ],
       "arxiv_category": "q-fin.PM",
-      "version": "v1"
+      "version": "v1",
+      "tx_id": "ea96f38edc472ee22886e1e67291ffc605b5e7731e90599fd1443d7dba9979ad"
     },
     {
       "id": "2607.20093",
-      "status": "ready",
+      "status": "uploaded",
       "title": "Retail Trader's Ruin: An Anatomy of Popular Signal Failure",
       "authors": [
         "Adam Darmanin"
@@ -3491,7 +3492,8 @@
         "trading"
       ],
       "arxiv_category": "q-fin.ST",
-      "version": "v1"
+      "version": "v1",
+      "tx_id": "9e7ecd54bf21055ac3e416620d4fa280691135ae0cc42e6e2ae6441f68a188d0"
     }
   ]
 }

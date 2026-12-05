@@ -62,7 +62,7 @@ export function hashscanBase(network = hederaNetwork()): string {
   return `https://hashscan.io/${segment}`
 }
 
-function parseOperatorPrivateKey(hexKey: string): PrivateKey {
+export function parseOperatorPrivateKey(hexKey: string): PrivateKey {
   const normalized = hexKey.trim()
   try {
     return PrivateKey.fromStringECDSA(normalized)

@@ -23,3 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+hedera/.staging-account.json
