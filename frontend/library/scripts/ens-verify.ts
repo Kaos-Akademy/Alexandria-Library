@@ -1,10 +1,11 @@
 /**
- * Read-only: resolve ENSIP-26 text records on mainnet.
+ * Read-only: resolve ENSIP-26 text records on mainnet (Universal Resolver).
  *
  *   npm run ens:verify
  */
-import { createPublicClient, http, namehash } from 'viem'
+import { createPublicClient } from 'viem'
 import { mainnet } from 'viem/chains'
+import { normalize } from 'viem/ens'
 import { loadLibraryEnv, requireEnv } from '../hedera/env.js'
 import { hederaCaip2Network } from '../hedera/x402.js'
 import {
@@ -12,36 +13,9 @@ import {
   buildAlexandriaEnsTextRecords,
   PRODUCTION_ORIGIN,
 } from './ens-records.js'
+import { ethMainnetHttpTransport } from './ens-mainnet-rpc.js'
 
 loadLibraryEnv()
-
-const textResolverAbi = [
-  {
-    name: 'text',
-    type: 'function',
-    stateMutability: 'view',
-    inputs: [
-      { name: 'node', type: 'bytes32' },
-      { name: 'key', type: 'string' },
-    ],
-    outputs: [{ name: '', type: 'string' }],
-  },
-] as const
-
-async function readEnsText(
-  publicClient: ReturnType<typeof createPublicClient>,
-  resolver: `0x${string}`,
-  key: string
-): Promise<string> {
-  const node = namehash(ALEXANDRIA_ENS_NAME)
-  const value = await publicClient.readContract({
-    address: resolver,
-    abi: textResolverAbi,
-    functionName: 'text',
-    args: [node, key],
-  })
-  return value
-}
 
 async function main(): Promise<void> {
   const operatorId = requireEnv('HEDERA_OPERATOR_ID')
@@ -53,19 +27,14 @@ async function main(): Promise<void> {
 
   const publicClient = createPublicClient({
     chain: mainnet,
-    transport: http(process.env.ETH_MAINNET_RPC_URL?.trim() || undefined),
+    transport: ethMainnetHttpTransport(),
   })
 
-  const resolver = await publicClient.getEnsResolver({
-    name: ALEXANDRIA_ENS_NAME,
-  })
-  if (!resolver) {
-    throw new Error(`No resolver for ${ALEXANDRIA_ENS_NAME}`)
-  }
-
+  const name = normalize(ALEXANDRIA_ENS_NAME)
   const keys = Object.keys(expected) as (keyof typeof expected)[]
+
   for (const key of keys) {
-    const onChain = await readEnsText(publicClient, resolver, key)
+    const onChain = await publicClient.getEnsText({ name, key })
     if (onChain !== expected[key]) {
       throw new Error(
         `ENS ${key} mismatch.\n  on-chain: ${onChain}\n  expected: ${expected[key]}`

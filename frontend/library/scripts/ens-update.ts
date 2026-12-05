@@ -2,15 +2,18 @@
  * One-time ENSIP-26 text record update on Ethereum mainnet.
  * Run only after production /api/mcp returns real x402 payment errors.
  *
+ * Uses ENSv2 Permissioned Resolver setText(bytes dnsName, ...) when applicable.
+ *
  * Requires:
- *   ENS_OWNER_PRIVATE_KEY  — holder of alexandrialibrary.eth
- *   ETH_MAINNET_RPC_URL      — optional (viem default if unset)
+ *   ENS_OWNER_PRIVATE_KEY  — must hold ROLE_SET_TEXT on the name's resolver
+ *   ETH_MAINNET_RPC_URL      — optional
  *
  *   npm run ens:update
  */
-import { createPublicClient, createWalletClient, http, namehash } from 'viem'
+import { createPublicClient, createWalletClient, toHex } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { mainnet } from 'viem/chains'
+import { normalize, packetToBytes } from 'viem/ens'
 import { loadLibraryEnv, requireEnv } from '../hedera/env.js'
 import { hederaCaip2Network } from '../hedera/x402.js'
 import {
@@ -18,22 +21,10 @@ import {
   buildAlexandriaEnsTextRecords,
   PRODUCTION_ORIGIN,
 } from './ens-records.js'
+import { ethMainnetHttpTransport } from './ens-mainnet-rpc.js'
+import { permissionedResolverSetTextAbi } from './ens-v2-resolver-abi.js'
 
 loadLibraryEnv()
-
-const resolverAbi = [
-  {
-    name: 'setText',
-    type: 'function',
-    stateMutability: 'nonpayable',
-    inputs: [
-      { name: 'node', type: 'bytes32' },
-      { name: 'key', type: 'string' },
-      { name: 'value', type: 'string' },
-    ],
-    outputs: [],
-  },
-] as const
 
 async function main(): Promise<void> {
   const pk = requireEnv('ENS_OWNER_PRIVATE_KEY')
@@ -47,7 +38,7 @@ async function main(): Promise<void> {
     origin: PRODUCTION_ORIGIN,
   })
 
-  const transport = http(process.env.ETH_MAINNET_RPC_URL?.trim() || undefined)
+  const transport = ethMainnetHttpTransport()
   const publicClient = createPublicClient({ chain: mainnet, transport })
   const walletClient = createWalletClient({
     account,
@@ -62,21 +53,22 @@ async function main(): Promise<void> {
     throw new Error(`No resolver for ${ALEXANDRIA_ENS_NAME}`)
   }
 
-  const node = namehash(ALEXANDRIA_ENS_NAME)
+  const dnsName = toHex(packetToBytes(normalize(ALEXANDRIA_ENS_NAME)))
   const keys = Object.keys(records) as (keyof typeof records)[]
 
   for (const key of keys) {
     const hash = await walletClient.writeContract({
       address: resolver,
-      abi: resolverAbi,
+      abi: permissionedResolverSetTextAbi,
       functionName: 'setText',
-      args: [node, key, records[key]],
+      args: [dnsName, key, records[key]],
     })
     await publicClient.waitForTransactionReceipt({ hash })
     console.log(`set ${key}`)
   }
 
   console.log(`\nDONE  ens:update  ${ALEXANDRIA_ENS_NAME}\n`)
+  console.log(`Resolver ${resolver}`)
   console.log('Run npm run ens:verify to confirm.')
 }
 

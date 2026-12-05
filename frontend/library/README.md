@@ -30,6 +30,21 @@ flowchart LR
 
 MCP calls **`handleHop` in-process** (no loopback). Payment headers: `PAYMENT-SIGNATURE` or `X-PAYMENT`. Unpaid requests return **x402 `PaymentRequired`** (HTTP 402 on hop; MCP tool error JSON on MCP).
 
+### MCP clients (Cursor, Claude, custom agents)
+
+- **URL:** `https://www.alexandrialib.online/api/mcp`
+- **Transport:** Streamable HTTP (official MCP SDK `StreamableHTTPClientTransport` sets `Accept: application/json, text/event-stream`).
+- **Auth:** none (not Hedera Network MCP; no OAuth/wallet).
+- **Tool:** `getSourcedPassage` (`readOnlyHint: false` — it settles HBAR).
+
+**Payment loop for MCP** (differs from `/api/hop`):
+
+1. `callTool` `getSourcedPassage` without payment → result **`isError: true`**; first `text` content is **x402 `PaymentRequired` JSON** (not HTTP 402).
+2. Build payload with the same Hedera client as hop (`ExactHederaScheme`, `createPaymentPayload` / `encodePaymentSignatureHeader`).
+3. **Repeat the MCP HTTP request** (same JSON-RPC `tools/call`) with header **`PAYMENT-SIGNATURE`** or **`X-PAYMENT`** on the POST to `/api/mcp`.
+
+Smoke test: `npm run mcp:public` (production, unpaid tool only).
+
 ### Economics (defaults, override via env)
 
 | Variable | Meaning |
@@ -62,6 +77,7 @@ From this directory (`frontend/library`):
 | `npm run hop:verify` | Full hop + HCS earn &gt; spend + inference transfer on mirror |
 | `npm run mcp:verify` | Same via `getSourcedPassage` / MCP deps |
 | `npm run prod:402` | Production `/api/hop` returns 402 (after deploy) |
+| `npm run mcp:public` | Production MCP client: unpaid `getSourcedPassage` → tool error + PaymentRequired JSON |
 | `npm run ens:verify` | Mainnet ENS text records match production URLs |
 
 Staging signer: `hedera/.staging-account.json` (gitignored). **Not** valid as hackathon “external payer.”
@@ -84,9 +100,10 @@ const http = new x402HTTPClient(
     .register('hedera:*', new ExactHederaScheme(signer))
 )
 
-// 1) Unpaid POST → read PaymentRequired JSON (402 on /api/hop)
-// 2) const header = encodePaymentSignatureHeader(await http.createPaymentPayload(pr))
-// 3) Retry with header PAYMENT-SIGNATURE or X-PAYMENT
+// Hop: unpaid POST /api/hop → HTTP 402 body is PaymentRequired.
+// MCP: unpaid callTool → isError true; parse tool content[0].text as PaymentRequired.
+// const header = encodePaymentSignatureHeader(await http.createPaymentPayload(pr))
+// Retry hop POST or MCP POST with PAYMENT-SIGNATURE or X-PAYMENT
 ```
 
 ### Deploy
@@ -111,7 +128,7 @@ Vercel **Root Directory** should stay `frontend/library`.
 
 3. **`npm run prod:402`** (from `frontend/library`) — unpaid hop must return **402** x402 JSON.
 
-4. **ENS** — `npm run ens:update` (needs `ENS_OWNER_PRIVATE_KEY` + `ETH_MAINNET_RPC_URL`), then `npm run ens:verify`.
+4. **ENS** — `npm run ens:update` (`ENS_OWNER_PRIVATE_KEY`; optional `ETH_MAINNET_RPC_URL`). Names on ENSv2 use Permissioned Resolver `setText(bytes dnsName, …)` — the script handles that. Then `npm run ens:verify`.
 
 5. **Optional prize track** — non-builder testnet wallet pays once; paste `settlementTransactionId` / HashScan link in this README.
 

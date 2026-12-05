@@ -18,7 +18,8 @@
     "mcp:verify": "tsx hedera/mcp-verify.ts",
     "prod:402": "tsx scripts/prod-402.ts",
     "ens:verify": "tsx scripts/ens-verify.ts",
-    "ens:update": "tsx scripts/ens-update.ts"
+    "ens:update": "tsx scripts/ens-update.ts",
+    "mcp:public": "tsx scripts/mcp-public-smoke.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.34",

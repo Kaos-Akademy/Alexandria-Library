@@ -23,5 +23,8 @@ describe('ENS record shape (offline)', () => {
       `${PRODUCTION_ORIGIN}/api/mcp`
     )
     assert.equal(records['agent-endpoint[web]'], PRODUCTION_ORIGIN)
+    assert.ok(records['agent-context'].includes('tool error'))
+    assert.ok(records['agent-context'].includes('PaymentRequired'))
+    assert.ok(records['agent-context'].includes('PAYMENT-SIGNATURE'))
   })
 })
