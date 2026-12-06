@@ -94,7 +94,7 @@ export default function PaperSectionReader({ paperId }: { paperId: string }) {
       <article className="max-w-[680px] space-y-6">
         <header className="space-y-2 border-b border-[#e5e4dc] pb-5">
           <p className="font-['Space_Mono'] text-[12px] font-bold tracking-wide text-[#1e7e48]">
-            On-chain section · Flow mainnet
+            On-chain section
           </p>
           <h2 className="font-['Playfair_Display'] text-[28px] font-bold leading-[1.2] text-[#111118] md:text-[36px]">
             {activeSection ?? 'Section'}

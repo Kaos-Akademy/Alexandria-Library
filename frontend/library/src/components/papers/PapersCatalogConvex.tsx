@@ -125,13 +125,13 @@ export default function PapersCatalogConvex({ onFallback }: { onFallback: () => 
       <section className="w-full border-b border-[#e5e4dc] bg-[#f8f7f3]">
         <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-8 md:px-6 lg:px-8 lg:pt-12">
           <p className="mb-3 font-['Space_Mono'] text-[12px] font-bold uppercase tracking-[0.14em] text-[#1e7e48]">
-            INDEXED · FLOW-VERIFIED · {ALEXANDRIA_V3_1_ADDRESS}
+            INDEXED · VERIFIED · {ALEXANDRIA_V3_1_ADDRESS}
           </p>
           <h1 className="mb-3 font-['Playfair_Display'] text-[32px] font-bold leading-[1.15] tracking-tight text-[#111118] md:text-[44px]">
             Scientific papers
           </h1>
           <p className="max-w-2xl text-pretty text-[17px] leading-[1.5] text-[#52525b]">
-            Corpus indexed for fast browse. Every listing links to the sealed Flow transaction that
+            Corpus indexed for fast browse. Every listing links to the sealed transaction that
             wrote it.
           </p>
         </div>

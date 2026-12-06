@@ -9,14 +9,31 @@ type ToolRow = {
   live: boolean
 }
 
+type TestnetProfile = {
+  network: string
+  caip2: string
+  operatorId: string
+  topicId: string
+  facilitatorUrl: string
+  hashscanTopicUrl: string
+}
+
 type AgentsContentProps = {
   tools: ToolRow[]
   networkLabel: string
+  testnetProfile: TestnetProfile | null
+  testnetSignerSnippet: string
   origin: string
+  holRegistryProfileUrl: string
+  holTrustBadgeImageUrl: string
+  holStatusBadgeImageUrl: string
   sampleReceipt: string
   mcpJson: string
   tryItArgs: string
 }
+
+const chipClassName =
+  "rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-['Share_Tech_Mono'] text-gray-300"
 
 function CopyBlock({ label, text }: { label: string; text: string }) {
   const [copied, setCopied] = useState(false)
@@ -50,7 +67,12 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
 export default function AgentsContent({
   tools,
   networkLabel,
+  testnetProfile,
+  testnetSignerSnippet,
   origin,
+  holRegistryProfileUrl,
+  holTrustBadgeImageUrl,
+  holStatusBadgeImageUrl,
   sampleReceipt,
   mcpJson,
   tryItArgs,
@@ -63,19 +85,50 @@ export default function AgentsContent({
             Give your agent sources it can prove.
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl">
-            Paid MCP tools on Flow-sealed documents. Every successful call returns a
+            Paid MCP tools on sealed archive documents. Every successful call returns a
             receipt listing exactly which archive rows were opened and their sealed
             transaction ids.
           </p>
           <div className="flex flex-wrap gap-2">
             {['alexandrialibrary.eth', 'POST /api/mcp', networkLabel].map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-['Share_Tech_Mono'] text-gray-300"
-              >
+              <span key={chip} className={chipClassName}>
                 {chip}
               </span>
             ))}
+            <a
+              href={holRegistryProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${chipClassName} text-[#2ecc71] hover:text-[#27ae60] transition-colors`}
+            >
+              HOL Registry
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={holRegistryProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block opacity-95 hover:opacity-100 transition-opacity"
+            >
+              <img
+                src={holTrustBadgeImageUrl}
+                alt="Alexandria Librarian trust badge"
+                height={28}
+              />
+            </a>
+            <a
+              href={holRegistryProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block opacity-95 hover:opacity-100 transition-opacity"
+            >
+              <img
+                src={holStatusBadgeImageUrl}
+                alt="Alexandria Librarian status badge"
+                height={28}
+              />
+            </a>
           </div>
           <div className="flex flex-wrap gap-4 text-sm">
             <a href="#connect" className="text-[#2ecc71] hover:underline">
@@ -146,7 +199,7 @@ export default function AgentsContent({
         <p className="text-gray-400 text-sm max-w-2xl">
           <code className="text-gray-300">docId</code> is the archive id (for example{' '}
           <code className="text-gray-300">1706.03762</code>).{' '}
-          <code className="text-gray-300">txId</code> is the sealed Flow transaction on
+          <code className="text-gray-300">txId</code> is the sealed transaction on
           the Convex document row — never invented server-side.
         </p>
         <CopyBlock label="Example success receipt" text={sampleReceipt} />
@@ -158,12 +211,62 @@ export default function AgentsContent({
       >
         <h2 className="text-2xl font-semibold text-white">Connect &amp; pay</h2>
         <CopyBlock label="Cursor mcp.json" text={mcpJson} />
+        {testnetProfile ? (
+          <div className="space-y-4 rounded-xl border border-[#2ecc71]/25 bg-[#2ecc71]/5 p-6">
+            <h3 className="text-lg font-semibold text-white">Testnet (hackathon / dev)</h3>
+            <p className="text-sm text-gray-400">
+              Same MCP URL as production. Unpaid responses include x402{' '}
+              <code className="text-gray-300">accepts</code> for both mainnet and testnet —
+              sign against{' '}
+              <code className="text-gray-300">{testnetProfile.caip2}</code> with testnet HBAR.
+            </p>
+            <dl className="grid gap-2 text-sm text-gray-300 font-['Share_Tech_Mono']">
+              <div>
+                <dt className="text-xs uppercase text-gray-500">Network</dt>
+                <dd>{testnetProfile.caip2}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase text-gray-500">payTo</dt>
+                <dd>{testnetProfile.operatorId}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase text-gray-500">HCS topic</dt>
+                <dd>
+                  <a
+                    href={testnetProfile.hashscanTopicUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2ecc71] hover:underline"
+                  >
+                    {testnetProfile.topicId}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase text-gray-500">Facilitator</dt>
+                <dd className="break-all">{testnetProfile.facilitatorUrl}</dd>
+              </div>
+            </dl>
+            {testnetSignerSnippet ? (
+              <CopyBlock label="Testnet payer snippet" text={testnetSignerSnippet} />
+            ) : null}
+          </div>
+        ) : null}
         <div className="text-sm text-gray-400 space-y-2">
           <p>
-            Cadence and archive contracts:{' '}
+            Smart contracts and archive:{' '}
             <Link href="/docs" className="text-[#2ecc71] hover:underline">
               /docs
             </Link>
+            {' · '}
+            <a
+              href={holRegistryProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2ecc71] hover:underline"
+            >
+              HOL Registry
+            </a>
           </p>
           <ol className="list-decimal list-inside space-y-2 text-gray-300">
             <li>Call an MCP tool without a payment header — the tool error body is x402 JSON.</li>

@@ -65,7 +65,7 @@ export default function WritersContext() {
               </div>
               <div className="pt-6 mt-6 flex items-center justify-between">
                 <span className="font-['Share_Tech_Mono'] text-xs text-[#2ecc71]">
-                  FLOW // HASH {author.hash}
+                  ON-CHAIN // HASH {author.hash}
                 </span>
                 <BookOpen className="w-5 h-5 text-[#2ecc71]" />
               </div>

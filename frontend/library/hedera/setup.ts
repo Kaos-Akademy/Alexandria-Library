@@ -11,13 +11,13 @@ import {
   TopicCreateTransaction,
 } from '@hiero-ledger/sdk'
 import {
-  createHederaClient,
   hederaNetwork,
   loadLibraryEnv,
   mirrorGet,
   parseOperatorPrivateKey,
   requireEnv,
 } from './env.js'
+import { createHederaClient } from './profiles.js'
 
 loadLibraryEnv()
 

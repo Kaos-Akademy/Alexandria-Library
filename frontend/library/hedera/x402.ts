@@ -2,55 +2,61 @@ import { HTTPFacilitatorClient, x402ResourceServer } from '@x402/core/server'
 import { decodePaymentSignatureHeader } from '@x402/core/http'
 import type { PaymentRequired } from '@x402/core/types'
 import { ExactHederaScheme } from '@x402/hedera/exact/server'
-import {
-  HBAR_ASSET_ID,
-  HEDERA_MAINNET_CAIP2,
-  HEDERA_TESTNET_CAIP2,
-} from '@x402/hedera'
+import { HBAR_ASSET_ID, HEDERA_TESTNET_CAIP2 } from '@x402/hedera'
 import { hopPriceTinybars } from './payment.js'
-import { hederaNetwork, loadLibraryEnv, requireEnv } from './env.js'
+import { hederaNetwork, loadLibraryEnv, type HederaNet } from './env.js'
+import {
+  facilitatorUrlForNetwork,
+  hederaCaip2ForNetwork,
+  hederaNetFromCaip2,
+  listHederaProfiles,
+} from './profiles.js'
 
 const X402_VERSION = 2
 const MAX_TIMEOUT_SECONDS = 180
 
-let resourceServerPromise: Promise<x402ResourceServer> | null = null
+const resourceServerByNetwork = new Map<
+  HederaNet,
+  Promise<x402ResourceServer>
+>()
 
 export function hederaCaip2Network(): `${string}:${string}` {
-  const net = hederaNetwork()
-  if (net === 'mainnet') return HEDERA_MAINNET_CAIP2
-  return HEDERA_TESTNET_CAIP2
+  return hederaCaip2ForNetwork(hederaNetwork())
 }
-
-const X402_FACILITATOR_TESTNET = 'https://x402.org/facilitator'
-const X402_FACILITATOR_MAINNET = 'https://api.blocky402.com'
 
 export function facilitatorUrl(): string {
-  const explicit = process.env.X402_FACILITATOR_URL?.trim()
-  if (explicit) return explicit
-  return hederaNetwork() === 'mainnet'
-    ? X402_FACILITATOR_MAINNET
-    : X402_FACILITATOR_TESTNET
+  return facilitatorUrlForNetwork(hederaNetwork())
 }
 
-async function getResourceServer(): Promise<x402ResourceServer> {
-  if (!resourceServerPromise) {
-    resourceServerPromise = (async () => {
+async function getResourceServer(network: HederaNet): Promise<x402ResourceServer> {
+  let pending = resourceServerByNetwork.get(network)
+  if (!pending) {
+    pending = (async () => {
       loadLibraryEnv()
-      const facilitator = new HTTPFacilitatorClient({ url: facilitatorUrl() })
+      const facilitator = new HTTPFacilitatorClient({
+        url: facilitatorUrlForNetwork(network),
+      })
       const server = new x402ResourceServer(facilitator)
-      const network = hederaCaip2Network()
-      server.register(network, new ExactHederaScheme())
+      const caip2 = hederaCaip2ForNetwork(network)
+      server.register(caip2, new ExactHederaScheme())
       await server.initialize()
       return server
     })()
+    resourceServerByNetwork.set(network, pending)
   }
-  return resourceServerPromise
+  return pending
+}
+
+/** Clear cached resource servers (tests). */
+export function resetX402ResourceServers(): void {
+  resourceServerByNetwork.clear()
 }
 
 export type HopSettlementOk = {
   ok: true
   transactionId: string
   payer: string
+  network: HederaNet
 }
 
 export type HopSettlementFail = {
@@ -64,27 +70,37 @@ export async function createHopPaymentRequired(
   description = 'Alexandria paid hop — Hedera x402 exact scheme (native HBAR)'
 ): Promise<PaymentRequired> {
   loadLibraryEnv()
-  const operatorId = requireEnv('HEDERA_OPERATOR_ID')
-  const network = hederaCaip2Network()
+  const profiles = listHederaProfiles()
+  if (profiles.length === 0) {
+    throw new Error('No Hedera profiles configured')
+  }
+
   const amount = String(amountTinybars)
-  const server = await getResourceServer()
+  const acceptChunks: Awaited<
+    ReturnType<x402ResourceServer['buildPaymentRequirementsFromOptions']>
+  > = []
 
-  const accepts = await server.buildPaymentRequirementsFromOptions(
-    [
-      {
-        scheme: 'exact',
-        network,
-        payTo: operatorId,
-        price: { amount, asset: HBAR_ASSET_ID },
-        maxTimeoutSeconds: MAX_TIMEOUT_SECONDS,
-        extra: {},
-      },
-    ],
-    {}
-  )
+  for (const profile of profiles) {
+    const server = await getResourceServer(profile.network)
+    const built = await server.buildPaymentRequirementsFromOptions(
+      [
+        {
+          scheme: 'exact',
+          network: profile.caip2,
+          payTo: profile.operatorId,
+          price: { amount, asset: HBAR_ASSET_ID },
+          maxTimeoutSeconds: MAX_TIMEOUT_SECONDS,
+          extra: {},
+        },
+      ],
+      {}
+    )
+    acceptChunks.push(...built)
+  }
 
-  return server.createPaymentRequiredResponse(
-    accepts,
+  const primaryServer = await getResourceServer(profiles[0].network)
+  return primaryServer.createPaymentRequiredResponse(
+    acceptChunks,
     {
       url: resourceUrl,
       description,
@@ -99,7 +115,10 @@ export async function settleHopPayment(
 ): Promise<HopSettlementOk | HopSettlementFail> {
   try {
     const paymentPayload = decodePaymentSignatureHeader(paymentHeader)
-    const server = await getResourceServer()
+    const acceptedNetwork =
+      paymentPayload.accepted?.network ?? HEDERA_TESTNET_CAIP2
+    const network = hederaNetFromCaip2(String(acceptedNetwork))
+    const server = await getResourceServer(network)
     const settle = await server.settlePayment(
       paymentPayload,
       paymentPayload.accepted
@@ -115,7 +134,7 @@ export async function settleHopPayment(
     if (!transactionId || !payer) {
       return { ok: false, reason: 'incomplete_settlement' }
     }
-    return { ok: true, transactionId, payer }
+    return { ok: true, transactionId, payer, network }
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err)
     return { ok: false, reason: msg }

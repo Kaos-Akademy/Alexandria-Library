@@ -20,7 +20,7 @@ export default function Roadmap() {
 
           <div className="space-y-4 sm:space-y-5 md:space-y-6 text-sm sm:text-base text-gray-700 leading-relaxed">
             <p>
-              The goal of Alexandria Library for 2026 is to grow the on-chain collection to <strong className="text-gray-900">1,000 books</strong>. Every book added is permanently preserved on the Flow blockchain — free to read, impossible to erase, and verifiable by anyone.
+              The goal of Alexandria Library for 2026 is to grow the on-chain collection to <strong className="text-gray-900">1,000 books</strong>. Every book added is permanently preserved on-chain — free to read, impossible to erase, and verifiable by anyone.
             </p>
 
             <p>

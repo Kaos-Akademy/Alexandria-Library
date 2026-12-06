@@ -33,7 +33,7 @@ export default function TermsOfService() {
             <section>
               <h2 className="text-lg sm:text-xl font-bold text-gray-900 mt-6 mb-3">2. Description of Service</h2>
               <p>
-                Alexandria Library is a decentralized digital library built on the Flow blockchain that provides free, permanent access to books and written works. The Service includes a donation platform that allows users to contribute FLOW tokens to support the library's infrastructure and operations.
+                Alexandria Library is a decentralized digital library that stores works on-chain and provides free, permanent access to books and written works. The Service includes a donation platform that allows users to contribute FLOW tokens to support the library's infrastructure and operations.
               </p>
             </section>
 
@@ -56,7 +56,7 @@ export default function TermsOfService() {
               <p className="mb-3">When making donations:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>All donations are voluntary and non-refundable</li>
-                <li>Donations are processed on the Flow blockchain and are irreversible</li>
+                <li>Donations are processed on-chain and are irreversible</li>
                 <li>Donation amounts and wallet addresses are publicly visible on the blockchain</li>
                 <li>Donations contribute toward the library's goal of operating a Flow verification node</li>
                 <li>Contributors may be eligible to receive Zenodotus NFTs based on contribution amounts</li>

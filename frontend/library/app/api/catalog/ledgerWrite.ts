@@ -1,10 +1,12 @@
 import type { TransactionEntry } from '../../../hedera/ledger'
+import type { HederaNet } from '../../../hedera/env'
 import { tinybarsToHbarString } from '../../../hedera/payment'
 
 export async function writeCatalogLedger(
   writeLedgerPair: (
     earn: TransactionEntry,
-    spend: TransactionEntry
+    spend: TransactionEntry,
+    network?: HederaNet
   ) => Promise<{ earnSequence: string; spendSequence: string }>,
   input: {
     hopId: string
@@ -15,7 +17,11 @@ export async function writeCatalogLedger(
     inferenceCostTinybars: number
     docIds: string[]
     flowDocId?: string
-    payInference?: (hopId: string) => Promise<
+    network?: HederaNet
+    payInference?: (
+      hopId: string,
+      network?: HederaNet
+    ) => Promise<
       | { ok: true; transactionId: string }
       | { ok: false; reason: string }
     >
@@ -44,7 +50,10 @@ export async function writeCatalogLedger(
 
   let inferenceTransactionId: string | null = null
   if (input.inferenceCostTinybars > 0 && input.payInference) {
-    const inferencePaid = await input.payInference(input.hopId)
+    const inferencePaid = await input.payInference(
+      input.hopId,
+      input.network
+    )
     if (!inferencePaid.ok) {
       return { ok: false, reason: inferencePaid.reason }
     }
@@ -65,7 +74,8 @@ export async function writeCatalogLedger(
 
   const { earnSequence, spendSequence } = await writeLedgerPair(
     earnEntry,
-    spendEntry
+    spendEntry,
+    input.network
   )
 
   return {

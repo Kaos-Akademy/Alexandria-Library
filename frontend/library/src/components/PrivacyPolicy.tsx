@@ -69,7 +69,7 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="text-lg sm:text-xl font-bold text-gray-900 mt-6 mb-3">5. Blockchain and On-Chain Data</h2>
               <p>
-                Alexandria Library operates on the Flow blockchain. All transactions, including donations and NFT mints, are recorded on-chain and are publicly visible and permanent. Wallet addresses and transaction amounts are part of the public blockchain record and cannot be deleted or modified. By using our services, you acknowledge that blockchain transactions are irreversible and publicly accessible.
+                Alexandria Library operates on-chain. All transactions, including donations and NFT mints, are recorded on the public blockchain and are visible and permanent. Wallet addresses and transaction amounts are part of the public blockchain record and cannot be deleted or modified. By using our services, you acknowledge that blockchain transactions are irreversible and publicly accessible.
               </p>
             </section>
 

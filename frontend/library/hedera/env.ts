@@ -35,7 +35,9 @@ export function requireEnv(name: string): string {
   return value
 }
 
-export function hederaNetwork(): 'testnet' | 'mainnet' | 'previewnet' {
+export type HederaNet = 'testnet' | 'mainnet' | 'previewnet'
+
+export function hederaNetwork(): HederaNet {
   const raw = (process.env.HEDERA_NETWORK ?? 'testnet').toLowerCase()
   if (raw === 'mainnet') return 'mainnet'
   if (raw === 'previewnet') return 'previewnet'
@@ -71,20 +73,6 @@ export function parseOperatorPrivateKey(hexKey: string): PrivateKey {
       'HEDERA_OPERATOR_KEY must be a HEX-encoded ECDSA private key (0x...)'
     )
   }
-}
-
-export function createHederaClient(): Client {
-  const operatorId = AccountId.fromString(requireEnv('HEDERA_OPERATOR_ID'))
-  const operatorKey = parseOperatorPrivateKey(requireEnv('HEDERA_OPERATOR_KEY'))
-  const network = hederaNetwork()
-  const client =
-    network === 'mainnet'
-      ? Client.forMainnet()
-      : network === 'previewnet'
-        ? Client.forPreviewnet()
-        : Client.forTestnet()
-  client.setOperator(operatorId, operatorKey)
-  return client
 }
 
 export async function mirrorGet(

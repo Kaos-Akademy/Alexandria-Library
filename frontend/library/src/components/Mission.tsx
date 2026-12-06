@@ -36,7 +36,7 @@ export default function Mission() {
             </p>
 
             <p>
-              Alexandria Library was created as a response to this fragility. By using the Flow blockchain, the library ensures that texts are not stored behind institutional walls or controlled by a single entity. Once a book is uploaded, it becomes part of a shared, verifiable ledger that anyone can access and independently verify.
+              Alexandria Library was created as a response to this fragility. By storing texts on-chain, the library ensures they are not held behind institutional walls or controlled by a single entity. Once a book is uploaded, it becomes part of a shared, verifiable ledger that anyone can access and independently verify.
             </p>
 
             <p>

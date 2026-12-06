@@ -184,13 +184,14 @@ export async function handleRecord(
 
   const ledger = await writeCatalogLedger(deps.writeLedgerPair, {
     hopId: job.jobId,
-    operatorId: deps.operatorId,
-    inferencePayeeAccountId: deps.inferencePayeeAccountId,
+    operatorId: gate.operatorId,
+    inferencePayeeAccountId: gate.inferencePayeeAccountId,
     payerAccountId: gate.payerAccountId,
     earnTinybars: gate.amountTinybars,
     inferenceCostTinybars: deps.inferenceCostTinybars,
     docIds,
     flowDocId: paper.docId,
+    network: gate.network,
   })
   if (!ledger.ok) {
     const base = await deps.getPaymentRequired()

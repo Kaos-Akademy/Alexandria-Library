@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded bg-[#0d0d14] px-3 py-1">
               <span className="w-2 h-2 rounded-full bg-[#2ecc71] animate-ping" />
               <span className="font-['Share_Tech_Mono'] text-[11px] uppercase text-[#2ecc71] tracking-wider">
-                Built on Flow blockchain
+                On-chain · Mainnet verifiable
               </span>
               <span className="font-['Share_Tech_Mono'] text-xs text-gray-500">• Mainnet Verifiable</span>
             </div>
@@ -70,7 +70,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/docs" className="text-gray-400 hover:text-white transition-colors">
-                  Cadence Smart Contracts
+                  Smart Contracts
                 </Link>
               </li>
               <li>

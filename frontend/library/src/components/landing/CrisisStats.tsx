@@ -127,7 +127,7 @@ export default function CrisisStats() {
         <div className="mt-12 text-center">
           <span className="font-['Share_Tech_Mono'] mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded bg-[#1f1f26] px-4 py-2 text-center text-xs text-[#4ae183] shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#2ecc71] animate-pulse" />
-            [Live telemetry from Flow ledger: Preserving real-time challenges as immutable records]
+            [Live telemetry from the ledger: Preserving real-time challenges as immutable records]
           </span>
         </div>
       </div>

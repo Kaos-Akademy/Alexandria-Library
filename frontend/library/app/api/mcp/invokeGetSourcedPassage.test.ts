@@ -38,14 +38,17 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps {
       ok: true as const,
       transactionId: '0.0.1@1.1',
       payer: '0.0.payer',
+      network: 'testnet' as const,
     }),
     verifyMirror: async () => ({
       ok: true as const,
       payment: {
-        ok: true as const,
         payerAccountId: '0.0.payer',
         amountTinybars: PRICE,
       },
+      network: 'testnet' as const,
+      operatorId: OPERATOR,
+      inferencePayeeAccountId: '0.0.inf',
     }),
     findEarn: async () => null,
     fetchBook: async () => ({
@@ -76,6 +79,7 @@ function stubCatalogDeps(): CatalogDeps {
       ok: true as const,
       transactionId: '0.0.1@1.1',
       payer: '0.0.payer',
+      network: 'testnet' as const,
     }),
     verifyMirror: async () => ({
       ok: true as const,
@@ -83,6 +87,9 @@ function stubCatalogDeps(): CatalogDeps {
         payerAccountId: '0.0.payer',
         amountTinybars: PRICE,
       },
+      network: 'testnet' as const,
+      operatorId: OPERATOR,
+      inferencePayeeAccountId: '0.0.inf',
     }),
     findEarn: async () => null,
     writeLedgerPair: async () => ({
@@ -137,7 +144,12 @@ describe('getSourcedPassage MCP tool', () => {
     const deps = makeDeps({
       settlePayment: async () => {
         settleCalls++
-        return { ok: true, transactionId: 'x', payer: 'p' }
+        return {
+          ok: true,
+          transactionId: 'x',
+          payer: 'p',
+          network: 'testnet' as const,
+        }
       },
     })
     const r = await invokeGetSourcedPassage(

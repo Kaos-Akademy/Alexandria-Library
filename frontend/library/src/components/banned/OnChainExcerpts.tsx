@@ -98,7 +98,7 @@ export default function OnChainExcerpts({ book }: OnChainExcerptsProps) {
               <p className="mb-4 text-sm text-zinc-400">{excerpt.label}</p>
               {excerpt.loading && (
                 <p className="animate-pulse font-mono text-sm text-zinc-600">
-                  Fetching from Flow blockchain…
+                  Fetching from the archive…
                 </p>
               )}
               {excerpt.error && !excerpt.loading && (

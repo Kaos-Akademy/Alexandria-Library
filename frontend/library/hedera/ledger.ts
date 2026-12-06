@@ -4,7 +4,8 @@ import {
   TopicId,
   TopicMessageSubmitTransaction,
 } from '@hiero-ledger/sdk'
-import { createHederaClient } from './env.js'
+import { createHederaClient, getHederaProfile } from './profiles.js'
+import type { HederaNet } from './env.js'
 
 export const HCS_MESSAGE_MAX_BYTES = 1024
 
@@ -83,15 +84,20 @@ async function submitOne(
  * Submits a JSON ledger entry to the shared HCS topic.
  * @returns Topic sequence number as a string.
  */
-export async function writeLedgerEntry(entry: LedgerEntry): Promise<string> {
-  const topicId = process.env.HEDERA_TOPIC_ID?.trim()
+export async function writeLedgerEntry(
+  entry: LedgerEntry,
+  network?: HederaNet
+): Promise<string> {
+  const topicId = network
+    ? getHederaProfile(network).topicId
+    : process.env.HEDERA_TOPIC_ID?.trim()
   if (!topicId) {
     throw new Error(
       'Missing HEDERA_TOPIC_ID — run npm run hedera:setup and add the topic to .env.local'
     )
   }
 
-  const client = createHederaClient()
+  const client = createHederaClient(network)
   try {
     return await submitOne(client, topicId, entry)
   } finally {
@@ -102,16 +108,19 @@ export async function writeLedgerEntry(entry: LedgerEntry): Promise<string> {
 /** Submit earn then spend on one Hedera client (one connection per hop). */
 export async function writeLedgerEntryPair(
   earn: TransactionEntry,
-  spend: TransactionEntry
+  spend: TransactionEntry,
+  network?: HederaNet
 ): Promise<{ earnSequence: string; spendSequence: string }> {
-  const topicId = process.env.HEDERA_TOPIC_ID?.trim()
+  const topicId = network
+    ? getHederaProfile(network).topicId
+    : process.env.HEDERA_TOPIC_ID?.trim()
   if (!topicId) {
     throw new Error(
       'Missing HEDERA_TOPIC_ID — run npm run hedera:setup and add the topic to .env.local'
     )
   }
 
-  const client = createHederaClient()
+  const client = createHederaClient(network)
   try {
     const earnSequence = await submitOne(client, topicId, earn)
     const spendSequence = await submitOne(client, topicId, spend)

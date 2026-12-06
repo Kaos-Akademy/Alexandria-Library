@@ -241,7 +241,7 @@ export default function Donation() {
                       rel="noopener noreferrer"
                       className="underline hover:text-amber-300"
                     >
-                      Flowscan
+                      block explorer
                     </a>{' '}
                     for current balance.
                   </span>
@@ -359,7 +359,7 @@ export default function Donation() {
                   {status === 'pending' ? 'Processing…' : 'Contribute'}
                 </button>
                 {status === 'success' && (
-                  <p className="text-sm text-emerald-400 font-mono">Thank you. Your contribution has been recorded on Flow.</p>
+                  <p className="text-sm text-emerald-400 font-mono">Thank you. Your contribution has been recorded on-chain.</p>
                 )}
                 {status === 'error' && error && (
                   <p className="text-sm text-red-400 font-mono break-words">Error: {error}</p>
@@ -459,7 +459,7 @@ export default function Donation() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-emerald-300 hover:text-emerald-200 transition-colors underline decoration-emerald-400/50 hover:decoration-emerald-300 font-semibold"
-                  title="View on Flowscan"
+                  title="View account on explorer"
                 >
                   {LIBRARY_ADDRESS} →
                 </a>

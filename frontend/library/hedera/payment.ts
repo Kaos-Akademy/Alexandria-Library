@@ -172,9 +172,10 @@ type MirrorTransactionsResponse = {
 export async function verifyHopPaymentOnce(
   txId: string,
   operatorId: string,
-  minTinybars: number
+  minTinybars: number,
+  network?: import('./env.js').HederaNet
 ): Promise<AssessPaymentResult> {
-  const res = await mirrorGet(mirrorTransactionQueryPath(txId))
+  const res = await mirrorGet(mirrorTransactionQueryPath(txId), network)
   if (!res.ok) {
     return { ok: false, reason: 'not_success' }
   }
@@ -191,16 +192,22 @@ export async function verifyHopPayment(
   operatorId: string,
   minTinybars = hopPriceTinybars(),
   maxAttempts = 24,
-  delayMs = 2500
+  delayMs = 2500,
+  network?: import('./env.js').HederaNet
 ): Promise<AssessPaymentResult> {
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const result = await verifyHopPaymentOnce(txId, operatorId, minTinybars)
+    const result = await verifyHopPaymentOnce(
+      txId,
+      operatorId,
+      minTinybars,
+      network
+    )
     if (result.ok) return result
     if (attempt < maxAttempts - 1) {
       await new Promise((r) => setTimeout(r, delayMs))
     }
   }
-  return verifyHopPaymentOnce(txId, operatorId, minTinybars)
+  return verifyHopPaymentOnce(txId, operatorId, minTinybars, network)
 }
 
 type MirrorTopicMessage = {
@@ -235,11 +242,13 @@ export function findEarnInMessages(
 /** Paginate topic messages until hopId earn is found or pages are exhausted. */
 export async function findEarnByHopId(
   hopId: string,
-  topicId: string
+  topicId: string,
+  network?: import('./env.js').HederaNet
 ): Promise<TransactionEntry | null> {
   const topicPath = encodeURIComponent(topicId)
+  const net = network ?? hederaNetwork()
   let url: string | null =
-    `${mirrorApiBase(hederaNetwork())}/topics/${topicPath}/messages?limit=100&order=desc`
+    `${mirrorApiBase(net)}/topics/${topicPath}/messages?limit=100&order=desc`
 
   while (url) {
     const res = await fetch(url, { headers: { Accept: 'application/json' } })
@@ -251,7 +260,7 @@ export async function findEarnByHopId(
     url = next
       ? next.startsWith('http')
         ? next
-        : `${mirrorApiBase(hederaNetwork())}${next}`
+        : `${mirrorApiBase(net)}${next}`
       : null
   }
   return null

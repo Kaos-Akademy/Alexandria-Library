@@ -61,7 +61,12 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
     settlePayment: async () => {
       counts.settle++
       order.push('settle')
-      return { ok: true, transactionId: TX, payer: '0.0.payer' }
+      return {
+        ok: true,
+        transactionId: TX,
+        payer: '0.0.payer',
+        network: 'testnet',
+      }
     },
     verifyMirror: async () => {
       counts.verifyMirror++
@@ -69,10 +74,12 @@ function makeDeps(overrides: Partial<HopDeps> = {}): HopDeps & {
       return {
         ok: true,
         payment: {
-          ok: true,
           payerAccountId: '0.0.payer',
           amountTinybars: PRICE,
         },
+        network: 'testnet',
+        operatorId: OPERATOR,
+        inferencePayeeAccountId: INFERENCE_PAYEE,
       }
     },
     findEarn: async () => {

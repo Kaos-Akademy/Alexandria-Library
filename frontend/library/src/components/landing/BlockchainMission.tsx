@@ -5,7 +5,7 @@ const FEATURES = [
   {
     title: 'Immutable',
     description:
-      'Every book stored on Flow is permanent. No library board can pull it from the chain.',
+      'Every book stored on-chain is permanent. No library board can pull it from the ledger.',
     icon: Lock,
     iconBg: 'bg-[#2ecc71]/10',
     iconColor: 'text-[#2ecc71]',
@@ -70,7 +70,7 @@ export default function BlockchainMission() {
 
         <div className="mt-10 flex items-center justify-center gap-2 font-['Share_Tech_Mono'] text-xs text-gray-400">
           <span className="w-2 h-2 rounded-full bg-[#2ecc71] animate-pulse" />
-          <span>Built on Flow · Cadence v1.0 · Censorship-Resistant Protocol</span>
+          <span>On-chain · Censorship-resistant protocol</span>
         </div>
       </div>
     </section>

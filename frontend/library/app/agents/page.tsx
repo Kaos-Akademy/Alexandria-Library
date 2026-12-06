@@ -1,10 +1,16 @@
 import AgentsContent from '@/components/agents/AgentsContent'
 import {
+  HOL_REGISTRY_PROFILE_URL,
+  HOL_STATUS_BADGE_IMAGE_URL,
+  HOL_TRUST_BADGE_IMAGE_URL,
+} from '@/lib/holRegistry'
+import {
   CATALOG_TOOL_DESCRIPTIONS,
   CATALOG_TOOL_IDS,
   catalogToolPriceHbarLabel,
 } from '../../hedera/catalog'
 import { hederaCaip2Network } from '../../hedera/x402'
+import { listPublicHederaProfiles } from '../../hedera/profiles'
 
 export const metadata = {
   title: 'Agent API & MCP | Alexandria Library',
@@ -73,11 +79,38 @@ export default function AgentsPage() {
     2
   )
 
+  const publicProfiles = listPublicHederaProfiles()
+  const testnetProfile = publicProfiles.find((p) => p.network === 'testnet')
+  const testnetSignerSnippet = testnetProfile
+    ? `import { PrivateKey } from '@hiero-ledger/sdk'
+import { x402Client } from '@x402/core/client'
+import { x402HTTPClient } from '@x402/core/http'
+import { createClientHederaSigner } from '@x402/hedera'
+import { ExactHederaScheme } from '@x402/hedera/exact/client'
+
+const signer = createClientHederaSigner(accountId, privateKey, {
+  network: '${testnetProfile.caip2}',
+})
+const http = new x402HTTPClient(
+  new x402Client()
+    .setSpendControls(false)
+    .register('hedera:*', new ExactHederaScheme(signer))
+)
+// Unpaid MCP call → parse PaymentRequired from tool error.
+// Pick accepts[] where network === '${testnetProfile.caip2}' (not mainnet accepts[0]).
+// Retry POST ${origin}/api/mcp with PAYMENT-SIGNATURE or X-PAYMENT.`
+    : ''
+
   return (
     <AgentsContent
       tools={tools}
       networkLabel={networkLabel}
+      testnetProfile={testnetProfile ?? null}
+      testnetSignerSnippet={testnetSignerSnippet}
       origin={origin}
+      holRegistryProfileUrl={HOL_REGISTRY_PROFILE_URL}
+      holTrustBadgeImageUrl={HOL_TRUST_BADGE_IMAGE_URL}
+      holStatusBadgeImageUrl={HOL_STATUS_BADGE_IMAGE_URL}
       sampleReceipt={sampleReceipt}
       mcpJson={mcpJson}
       tryItArgs={tryItArgs}

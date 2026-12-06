@@ -14,10 +14,9 @@ import {
   createHopPaymentRequired,
   settleHopPayment,
 } from '../../../hedera/x402'
-import {
-  loadLibraryEnv,
-  requireEnv,
-} from '../../../hedera/env'
+import type { HederaNet } from '../../../hedera/env'
+import { loadLibraryEnv } from '../../../hedera/env'
+import { getHederaProfile, listHederaProfiles } from '../../../hedera/profiles'
 import { lookupDocumentTxId } from './convexCatalog'
 import { MCP_RESOURCE_URL } from '../hop/wire'
 import type { ResolveDeps } from './resolve'
@@ -58,15 +57,15 @@ function buildPaidGateDeps(
   lookupDocumentTxId: (docId: string) => Promise<string | null>
 } {
   loadLibraryEnv()
-  const operatorId = requireEnv('HEDERA_OPERATOR_ID')
-  const topicId = requireEnv('HEDERA_TOPIC_ID')
+  const primary = listHederaProfiles()[0]
+  const operatorId = primary?.operatorId ?? ''
   const { priceTinybars, inferenceCostTinybars } = catalogToolPricing(tool)
 
   return {
     operatorId,
     priceTinybars,
     inferenceCostTinybars,
-    inferencePayeeAccountId: hopInferencePayeeAccountId(),
+    inferencePayeeAccountId: primary?.inferencePayeeAccountId ?? hopInferencePayeeAccountId(),
     getPaymentRequired: () =>
       createHopPaymentRequired(
         resourceUrl,
@@ -74,18 +73,38 @@ function buildPaidGateDeps(
         TOOL_RESOURCE_DESCRIPTION[tool]
       ),
     settlePayment: settleHopPayment,
-    verifyMirror: async (transactionId) => {
-      const result = await verifyHopPayment(
-        transactionId,
-        operatorId,
-        priceTinybars
-      )
-      if (result.ok) return { ok: true, payment: result }
-      return { ok: false, reason: result.reason }
+    verifyMirror: async (transactionId, hintNetwork?: HederaNet) => {
+      const profiles = hintNetwork
+        ? [getHederaProfile(hintNetwork)]
+        : listHederaProfiles()
+      for (const profile of profiles) {
+        const result = await verifyHopPayment(
+          transactionId,
+          profile.operatorId,
+          priceTinybars,
+          hintNetwork ? 24 : 1,
+          2500,
+          profile.network
+        )
+        if (result.ok) {
+          return {
+            ok: true as const,
+            payment: result,
+            network: profile.network,
+            operatorId: profile.operatorId,
+            inferencePayeeAccountId: profile.inferencePayeeAccountId,
+          }
+        }
+      }
+      return { ok: false as const, reason: 'not_success' }
     },
-    findEarn: (jobId) => findEarnByHopId(jobId, topicId),
-    writeLedgerPair: writeLedgerEntryPair,
-    payInference: payHopInference,
+    findEarn: (jobId, network) => {
+      const profile = getHederaProfile(network)
+      return findEarnByHopId(jobId, profile.topicId, network)
+    },
+    writeLedgerPair: (earn, spend, network) =>
+      writeLedgerEntryPair(earn, spend, network),
+    payInference: (hopId, network) => payHopInference(hopId, network),
     lookupDocumentTxId,
   }
 }

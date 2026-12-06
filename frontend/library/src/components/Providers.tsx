@@ -17,7 +17,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         appDetailTitle: 'Alexandria Library',
         appDetailUrl: appUrl,
         appDetailIcon: `${appUrl}/owl.jpeg`,
-        appDetailDescription: "Preserving humanity's knowledge on the Flow blockchain",
+        appDetailDescription: "Preserving humanity's knowledge on-chain",
         discoveryWallet: 'https://fcl-discovery.onflow.org/authn',
         discoveryAuthnEndpoint: 'https://fcl-discovery.onflow.org/api/authn',
         walletconnectProjectId: 'cb5fcfa20a2aab5a35103fcae74109e4',

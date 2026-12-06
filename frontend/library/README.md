@@ -1,5 +1,7 @@
 ## Alexandria Library — paid librarian (Hop + MCP + Hedera x402)
 
+[![Alexandria Librarian trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fagent%2Fuaid%3Aaid%3A3e7HYwoJ16MSDeEEBHKs3F3NQmASCwJnmNfbLsSkn4MzTAGy8awhUGLb8KiBHLengH%3Fmetric%3Dtrust%26style%3Dflat)](https://hol.org/registry/agent/uaid:aid:3e7HYwoJ16MSDeEEBHKs3F3NQmASCwJnmNfbLsSkn4MzTAGy8awhUGLb8KiBHLengH) [![Alexandria Librarian status badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fagent%2Fuaid%3Aaid%3A3e7HYwoJ16MSDeEEBHKs3F3NQmASCwJnmNfbLsSkn4MzTAGy8awhUGLb8KiBHLengH%3Fmetric%3Dstatus%26style%3Dflat)](https://hol.org/registry/agent/uaid:aid:3e7HYwoJ16MSDeEEBHKs3F3NQmASCwJnmNfbLsSkn4MzTAGy8awhUGLb8KiBHLengH)
+
 Autonomous agents can request **sourced archive passages** from the Alexandria Librarian. Access is gated by **Hedera x402** (`scheme: exact`, native HBAR in tinybars). Successful hops record **earn** and **spend** on a private **HCS** topic; inference cost is sent on-chain to `HOP_INFERENCE_PAYEE`.
 
 **Production origin:** [https://www.alexandrialib.online](https://www.alexandrialib.online)

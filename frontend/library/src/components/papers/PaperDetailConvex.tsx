@@ -81,7 +81,7 @@ export default function PaperDetailConvex({
           <p className="mb-3 font-['Space_Mono'] text-[12px] font-bold tracking-wide text-[#1e7e48]">
             {doc.contentType === 'book' ? 'Book' : `arXiv ${doc.docId}`}
             {doc.year != null ? ` · ${doc.year}` : ''}
-            {cat ? ` · ${cat}` : ''} · Sealed on Flow
+            {cat ? ` · ${cat}` : ''} · Sealed on-chain
           </p>
           <h1 className="mb-4 text-balance font-['Playfair_Display'] text-[30px] font-bold leading-[1.18] tracking-tight text-[#111118] md:text-[40px]">
             {doc.title}
@@ -127,7 +127,7 @@ export default function PaperDetailConvex({
 
       <section className="mx-auto max-w-[1280px] border-t border-[#e5e4dc] px-4 py-10 md:px-6 lg:px-8">
         <p className="mb-4 font-['Space_Mono'] text-[12px] font-bold uppercase tracking-[0.12em] text-[#52525b]">
-          On-chain sections (Flow)
+          On-chain sections
         </p>
         <PaperSectionReader paperId={paperId} />
       </section>

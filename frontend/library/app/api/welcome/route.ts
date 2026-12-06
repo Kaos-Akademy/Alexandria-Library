@@ -69,7 +69,7 @@ export async function GET() {
 
     const identityBlob = contextResult.error
       ? ''
-      : `## Your on-chain identity (Flow)
+      : `## Your on-chain identity
 **Name:** ${contextResult.name?.trim() || '(not set yet)'}
 **Mission:** ${contextResult.missionStatement}
 

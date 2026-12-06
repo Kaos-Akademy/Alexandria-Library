@@ -1,4 +1,5 @@
 import type { PaymentRequired } from '@x402/core/types'
+import type { HederaNet } from '../../../hedera/env'
 
 export const CATALOG_JOB_ID_MAX_BYTES = 100
 
@@ -7,16 +8,23 @@ export type PaidGateDeps = {
   settlePayment: (
     paymentHeader: string
   ) => Promise<
-    | { ok: true; transactionId: string; payer: string }
+    | { ok: true; transactionId: string; payer: string; network: HederaNet }
     | { ok: false; reason: string }
   >
   verifyMirror: (
-    transactionId: string
+    transactionId: string,
+    hintNetwork?: HederaNet
   ) => Promise<
-    | { ok: true; payment: { payerAccountId: string; amountTinybars: number } }
+    | {
+        ok: true
+        payment: { payerAccountId: string; amountTinybars: number }
+        network: HederaNet
+        operatorId: string
+        inferencePayeeAccountId: string
+      }
     | { ok: false; reason: string }
   >
-  findEarn: (jobId: string) => Promise<unknown | null>
+  findEarn: (jobId: string, network: HederaNet) => Promise<unknown | null>
 }
 
 export type PaidGatePaidMiss = {
@@ -34,6 +42,9 @@ export type RunPaidGateResult =
       payerAccountId: string
       amountTinybars: number
       jobId: string
+      network: HederaNet
+      operatorId: string
+      inferencePayeeAccountId: string
     }
 
 function jobIdByteLength(jobId: string): number {
@@ -78,6 +89,7 @@ export async function runPaidGate(
   const settledTransactionId = input.settledTransactionId?.trim()
 
   let transactionId: string
+  let hintNetwork: HederaNet | undefined
 
   if (paymentHeader) {
     const settled = await deps.settlePayment(paymentHeader)
@@ -85,18 +97,19 @@ export async function runPaidGate(
       return paymentRequired402(deps, settled.reason)
     }
     transactionId = settled.transactionId
+    hintNetwork = settled.network
   } else if (settledTransactionId) {
     transactionId = settledTransactionId
   } else {
     return paymentRequired402(deps)
   }
 
-  const verified = await deps.verifyMirror(transactionId)
+  const verified = await deps.verifyMirror(transactionId, hintNetwork)
   if (!verified.ok) {
     return paymentRequired402(deps, verified.reason)
   }
 
-  const existing = await deps.findEarn(jobId)
+  const existing = await deps.findEarn(jobId, verified.network)
   if (existing) {
     return {
       ok: false,
@@ -111,5 +124,8 @@ export async function runPaidGate(
     payerAccountId: verified.payment.payerAccountId,
     amountTinybars: verified.payment.amountTinybars,
     jobId,
+    network: verified.network,
+    operatorId: verified.operatorId,
+    inferencePayeeAccountId: verified.inferencePayeeAccountId,
   }
 }

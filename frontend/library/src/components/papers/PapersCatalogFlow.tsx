@@ -109,7 +109,7 @@ export default function PapersCatalogFlow() {
             Scientific papers
           </h1>
           <p className="max-w-2xl text-pretty text-[17px] leading-[1.5] text-[#52525b]">
-            Permanent arXiv corpus. Free to read. Citations verified on Flow.
+            Permanent arXiv corpus. Free to read. Citations verified on-chain.
           </p>
         </div>
       </section>
@@ -157,7 +157,7 @@ export default function PapersCatalogFlow() {
         {error && !loading && (
           <div className="rounded-lg border border-[#e2e1dc] bg-white px-6 py-14 text-center">
             <p className="font-['Space_Mono'] text-[12px] font-bold uppercase tracking-[0.12em] text-[#52525b]">
-              UNABLE TO REACH FLOW MAINNET
+              UNABLE TO REACH THE ARCHIVE
             </p>
             <p className="mt-3 text-[15px] leading-[1.6] text-[#52525b]">
               Could not query{' '}

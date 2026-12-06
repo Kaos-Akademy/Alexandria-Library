@@ -19,7 +19,10 @@ export type CheckClaimDeps = PaidGateDeps & {
   operatorId: string
   inferencePayeeAccountId: string
   inferenceCostTinybars: number
-  payInference: (hopId: string) => Promise<
+  payInference: (
+    hopId: string,
+    network?: import('../../../hedera/env').HederaNet
+  ) => Promise<
     | { ok: true; transactionId: string }
     | { ok: false; reason: string }
   >
@@ -131,12 +134,13 @@ export async function handleCheckClaim(
   const docIds = documents.map((d) => d.docId)
   const ledger = await writeCatalogLedger(deps.writeLedgerPair, {
     hopId: job.jobId,
-    operatorId: deps.operatorId,
-    inferencePayeeAccountId: deps.inferencePayeeAccountId,
+    operatorId: gate.operatorId,
+    inferencePayeeAccountId: gate.inferencePayeeAccountId,
     payerAccountId: gate.payerAccountId,
     earnTinybars: gate.amountTinybars,
     inferenceCostTinybars: deps.inferenceCostTinybars,
     docIds,
+    network: gate.network,
     payInference: deps.payInference,
   })
   if (!ledger.ok) {

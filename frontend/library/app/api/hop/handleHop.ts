@@ -65,14 +65,18 @@ export type HopDeps = PaidGateDeps & {
     author: string
     title: string
   }) => Promise<{ passage: string; citation: HopCitation }>
-  payInference: (hopId: string) => Promise<
+  payInference: (
+    hopId: string,
+    network?: import('../../../hedera/env').HederaNet
+  ) => Promise<
     | { ok: true; transactionId: string }
     | { ok: false; reason: string }
   >
   inferencePayeeAccountId: string
   writeLedgerPair: (
     earn: TransactionEntry,
-    spend: TransactionEntry
+    spend: TransactionEntry,
+    network?: import('../../../hedera/env').HederaNet
   ) => Promise<{ earnSequence: string; spendSequence: string }>
 }
 
@@ -198,7 +202,7 @@ export async function handleHop(
 
   const generated = await deps.generate({ excerpt, flowDocId, author, title })
 
-  const inferencePaid = await deps.payInference(hopId)
+  const inferencePaid = await deps.payInference(hopId, gate.network)
   if (!inferencePaid.ok) {
     return paymentRequired402(deps, inferencePaid.reason)
   }
@@ -210,7 +214,7 @@ export async function handleHop(
     type: 'earn',
     hopId,
     timestamp: now,
-    agentId: deps.operatorId,
+    agentId: gate.operatorId,
     amount: earnTinybars,
     hbar: tinybarsToHbarString(earnTinybars),
     counterparty: payer,
@@ -222,16 +226,17 @@ export async function handleHop(
     type: 'spend',
     hopId,
     timestamp: now,
-    agentId: deps.operatorId,
+    agentId: gate.operatorId,
     amount: deps.inferenceCostTinybars,
     hbar: tinybarsToHbarString(deps.inferenceCostTinybars),
-    counterparty: deps.inferencePayeeAccountId,
+    counterparty: gate.inferencePayeeAccountId,
     flowDocId,
   }
 
   const { earnSequence, spendSequence } = await deps.writeLedgerPair(
     earnEntry,
-    spendEntry
+    spendEntry,
+    gate.network
   )
 
   return {

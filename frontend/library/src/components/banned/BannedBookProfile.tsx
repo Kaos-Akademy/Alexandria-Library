@@ -98,7 +98,7 @@ export default function BannedBookProfileView({ book }: BannedBookProfileViewPro
               {book.banHistory.length !== 1 ? 's' : ''}
             </span>
             <span className="font-mono text-xs text-zinc-600">
-              Archived with full challenge documentation on Flow
+              Archived with full challenge documentation on-chain
             </span>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function BannedBookProfileView({ book }: BannedBookProfileViewPro
             Read {book.title} On-Chain
           </h2>
           <p className="mb-8 text-zinc-400">
-            This book was silenced. It now lives permanently on the Flow blockchain — free to read,
+            This book was silenced. It now lives permanently on-chain — free to read,
             impossible to erase.
           </p>
           <Link

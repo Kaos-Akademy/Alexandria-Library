@@ -77,7 +77,7 @@ export default function PaperDetailFlow({ paperId }: { paperId: string }) {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#f8f7f3] px-4 py-16 text-center text-[#52525b]">
-        Loading paper from Flow…
+        Loading paper from the archive…
       </div>
     )
   }
@@ -148,7 +148,7 @@ export default function PaperDetailFlow({ paperId }: { paperId: string }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-['Space_Mono'] text-[12px] text-[#1e7e48] hover:text-[#111118]"
             >
-              View on Flow
+              View account
               <span className="text-[#52525b]">
                 {ALEXANDRIA_V3_1_ADDRESS.slice(0, 6)}…{ALEXANDRIA_V3_1_ADDRESS.slice(-4)}
               </span>
@@ -263,7 +263,7 @@ export default function PaperDetailFlow({ paperId }: { paperId: string }) {
       <section className="mx-auto max-w-[1280px] border-t border-[#e5e4dc] px-4 py-10 md:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="font-['Space_Mono'] text-[12px] font-bold uppercase tracking-[0.12em] text-[#52525b]">
-            On-chain sections (Flow)
+            On-chain sections
           </p>
           {graphCollapsed && (
             <button

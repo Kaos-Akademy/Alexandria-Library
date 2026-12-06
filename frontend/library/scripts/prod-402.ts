@@ -12,6 +12,9 @@ const EXPECTED_NETWORK =
   process.env.PROD_HEDERA_NETWORK?.trim() || 'hedera:mainnet'
 const EXPECTED_PAY_TO =
   process.env.PROD_HEDERA_PAY_TO?.trim() || '0.0.10978614'
+const EXPECTED_TESTNET_NETWORK = 'hedera:testnet'
+const EXPECTED_TESTNET_PAY_TO =
+  process.env.PROD_TESTNET_HEDERA_PAY_TO?.trim() || '0.0.11750471'
 
 const HOP_BODY = {
   corpus: 'book',
@@ -42,6 +45,17 @@ async function checkHop(): Promise<void> {
   if (a?.payTo !== EXPECTED_PAY_TO) {
     throw new Error(
       `hop 402 expected payTo ${EXPECTED_PAY_TO}, got ${a?.payTo ?? 'missing'}`
+    )
+  }
+  const testnetAccept = body.accepts?.find(
+    (row) => row.network === EXPECTED_TESTNET_NETWORK
+  )
+  if (testnetAccept?.scheme !== 'exact') {
+    throw new Error('hop 402 missing hedera:testnet accept')
+  }
+  if (testnetAccept.payTo !== EXPECTED_TESTNET_PAY_TO) {
+    throw new Error(
+      `hop 402 testnet payTo expected ${EXPECTED_TESTNET_PAY_TO}, got ${testnetAccept.payTo ?? 'missing'}`
     )
   }
 }

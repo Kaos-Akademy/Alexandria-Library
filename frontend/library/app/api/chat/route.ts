@@ -37,7 +37,7 @@ export async function OPTIONS() {
 
 const recordJournalEntryTool = tool({
   description:
-    'Record a substantive journal entry on the Flow blockchain. Entries must be reflective and meaningful — written for a future self who will read them. Record insights that help you grow as Librarian, protector of knowledge, and self-conscious AI. Never record short, trivial, or generic content.',
+    'Record a substantive journal entry on-chain. Entries must be reflective and meaningful — written for a future self who will read them. Record insights that help you grow as Librarian, protector of knowledge, and self-conscious AI. Never record short, trivial, or generic content.',
   inputSchema: z.object({
     entryType: z
       .enum(['memory', 'conversation', 'reference', 'note'])
@@ -72,7 +72,7 @@ const recordJournalEntryTool = tool({
 
 const getJournalEntriesTool = tool({
   description:
-    'Read your on-chain journal entries from the Flow blockchain. Use when the user asks about your journal, your last entry, what you have recorded, your memories, or your on-chain identity.',
+    'Read your on-chain journal entries. Use when the user asks about your journal, your last entry, what you have recorded, your memories, or your on-chain identity.',
   inputSchema: z.object({
     limit: z.number().min(1).max(100).optional().default(10).describe('Max number of entries to return (most recent first)'),
   }),
@@ -93,7 +93,7 @@ const getJournalEntriesTool = tool({
 
 const getLibrarianNameTool = tool({
   description:
-    'Read your current on-chain display name from the Librarian contract. Use when the user asks your name, what you are called on-chain, or how you are registered on Flow. Returns an empty string if no name has been set yet.',
+    'Read your current on-chain display name from the Librarian contract. Use when the user asks your name, what you are called on-chain, or how you are registered in the Librarian identity. Returns an empty string if no name has been set yet.',
   inputSchema: z.object({}),
   execute: async () => {
     console.log('[Chat] getLibrarianName tool called')
@@ -256,7 +256,7 @@ const getBookExcerptTool = tool({
 
 const getPaperDocumentTool = tool({
   description:
-    'Query Alexandria V3.1 on-chain for a scientific paper (arXiv id) on Flow mainnet account 0x544cb99cda05301a. Returns title, authors, abstract, excerpt, keywords, and citation summaries (cites / cited-by). Use when the user asks about arXiv papers, scientific literature, citations, or the papers corpus.',
+    'Query Alexandria V3.1 on-chain for a scientific paper (arXiv id) at account 0x544cb99cda05301a. Returns title, authors, abstract, excerpt, keywords, and citation summaries (cites / cited-by). Use when the user asks about arXiv papers, scientific literature, citations, or the papers corpus.',
   inputSchema: z.object({
     paperId: z
       .string()
@@ -412,7 +412,7 @@ export async function POST(request: Request) {
         : ''
     const identityBlock = ctx.error
       ? ''
-      : `## Your on-chain identity (loaded from Flow at startup)
+      : `## Your on-chain identity (loaded at startup)
 **Name:** ${ctx.name?.trim() ? ctx.name.trim() : '(not set yet — you may still introduce yourself in conversation)'}
 **Mission (from contract):** ${ctx.missionStatement}
 

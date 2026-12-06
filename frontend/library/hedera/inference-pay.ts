@@ -4,7 +4,9 @@ import {
   Status,
   TransferTransaction,
 } from '@hiero-ledger/sdk'
-import { createHederaClient, requireEnv } from './env.js'
+import type { HederaNet } from './env.js'
+import { requireEnv } from './env.js'
+import { createHederaClient, getHederaProfile } from './profiles.js'
 import { hopInferenceCostTinybars, hopInferencePayeeAccountId } from './payment.js'
 
 export type InferencePaymentResult =
@@ -15,17 +17,23 @@ export type InferencePaymentResult =
  * Sends HBAR from the operator to the inference payee (real on-chain spend).
  */
 export async function payHopInference(
-  hopId: string
+  hopId: string,
+  network?: HederaNet
 ): Promise<InferencePaymentResult> {
-  const payee = hopInferencePayeeAccountId()
+  const profile = network ? getHederaProfile(network) : undefined
+  const payee = profile
+    ? profile.inferencePayeeAccountId
+    : hopInferencePayeeAccountId()
   const tinybars = hopInferenceCostTinybars()
   void hopId
 
-  const client = createHederaClient()
+  const operatorId = profile ? profile.operatorId : requireEnv('HEDERA_OPERATOR_ID')
+
+  const client = createHederaClient(network)
   try {
     const tx = await new TransferTransaction()
       .addHbarTransfer(
-        AccountId.fromString(requireEnv('HEDERA_OPERATOR_ID')),
+        AccountId.fromString(operatorId),
         Hbar.fromTinybars(-tinybars)
       )
       .addHbarTransfer(AccountId.fromString(payee), Hbar.fromTinybars(tinybars))

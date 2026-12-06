@@ -13,11 +13,11 @@ import {
   Status,
 } from '@hiero-ledger/sdk'
 import {
-  createHederaClient,
   hederaNetwork,
   loadLibraryEnv,
   requireEnv,
 } from './env.js'
+import { createHederaClient } from './profiles.js'
 
 loadLibraryEnv()
 

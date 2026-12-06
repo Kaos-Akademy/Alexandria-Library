@@ -1,5 +1,5 @@
 import { Hbar, Status, TransferTransaction } from '@hiero-ledger/sdk'
-import { createHederaClient } from './env.js'
+import { createHederaClient } from './profiles.js'
 
 export async function ensureStagingFunded(
   operatorId: string,

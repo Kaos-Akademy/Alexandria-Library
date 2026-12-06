@@ -50,7 +50,7 @@ export default function AlexandriaMission() {
 
           <div className="md:col-span-7 space-y-6 text-lg text-gray-200 leading-relaxed">
             <p className="bg-[#1f1f26]/40 p-5 rounded">
-              Alexandria is a decentralized library built on the Flow blockchain. Every book is stored
+              Alexandria is a decentralized library. Every book is stored
               immutably on-chain — no server, no company, no government can remove it.
             </p>
             <p className="text-gray-400">
